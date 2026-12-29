@@ -5,6 +5,10 @@ import unittest
 from unittest.mock import patch
 
 from scripts.verify_paired_results import DEFAULT_FOLDERS, checked_passes, paired_changes
+from scripts.verify_external_baseline import check_pass as check_external
+from scripts.verify_open3d_calibration import (EXPECTED as EXPECTED_CAPS, FOLDERS, load_folder,
+                                               pooled as pooled_calibration, recommendation)
+from scripts.verify_unseen_scenes import check_pass as check_unseen
 from shomei.failure_audit import _check_protocol, _trial_groups
 
 
@@ -44,3 +48,41 @@ class EvidenceTests(unittest.TestCase):
                     _trial_groups([path], "native_soft_rank")
             with self.assertRaisesRegex(ValueError, "distinct"):
                 _trial_groups([path, path], "native_soft_rank")
+
+
+class FollowUpEvidenceTests(unittest.TestCase):
+    def test_external_baseline_passes_and_documented_totals(self):
+        first = check_external(Path("results/open3d_baseline"))
+        replay = check_external(Path("results/open3d_baseline_replay"))
+        totals = {}
+        for method in first:
+            rows = [*first[method].values(), *replay[method].values()]
+            totals[method] = (sum(row[0] and row[1] <= 2.9 for row in rows),
+                              sum(row[1] > 2.9 for row in rows))
+        self.assertEqual(totals, {
+            "mutual": (3074, 20),
+            "native_shortlist_refit_large": (3924, 0),
+            "open3d_ransac": (295, 757),
+            "open3d_ransac_edge": (1735, 955),
+            "open3d_ransac_pool_edge": (2928, 11),
+            "open3d_fgr": (158, 2634),
+        })
+
+    def test_open3d_calibration_pooled_selection(self):
+        table = pooled_calibration([load_folder(folder) for folder in FOLDERS])
+        self.assertEqual(recommendation(table), EXPECTED_CAPS)
+        self.assertEqual(EXPECTED_CAPS,
+                         {"open3d_ransac": 20, "open3d_ransac_edge": 4096, "open3d_ransac_pool_edge": 5120})
+
+    def test_unseen_scene_passes_and_documented_totals(self):
+        first, first_pairs = check_unseen(Path("results/unseen_scenes"))
+        replay, replay_pairs = check_unseen(Path("results/unseen_scenes_replay"))
+        self.assertEqual(first_pairs, replay_pairs)
+        self.assertEqual(len(first_pairs), 325)
+        totals = {}
+        for method in first:
+            rows = [*first[method].values(), *replay[method].values()]
+            totals[method] = (sum(row[0] and row[1] <= 2.9 for row in rows),
+                              sum(row[1] > 2.9 for row in rows))
+        self.assertEqual(totals, {"mutual": (116, 8), "fast_filter": (197, 415),
+                                  "native_shortlist_refit_large": (624, 2)})

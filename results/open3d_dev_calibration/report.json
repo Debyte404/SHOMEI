@@ -1,0 +1,251 @@
+{
+  "settings": {
+    "archive": "data\\3DMatch-dev-full.zip",
+    "metadata": "data\\overlap-predator\\OverlapPredator-8c78f125fc58d62ad7d149adf1fed43ed54937e4\\configs\\benchmarks",
+    "output": "results\\open3d_dev_calibration",
+    "split": "dev",
+    "queries": 768,
+    "targets": 5000,
+    "epsilon_m": 0.1,
+    "budget_ms": 2.9,
+    "seeds": [
+      42
+    ],
+    "feature_seed": 42,
+    "reserve_ms": 0.65,
+    "tail_margin_ms": 1.75,
+    "shared_queries": true,
+    "open3d_version": "0.20.0",
+    "open3d_threads": 24,
+    "edge_similarity": 0.9,
+    "numpy": "2.5.5",
+    "torch": "2.10.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "calibration_grids": {
+      "open3d_ransac": [
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "open3d_ransac_edge": [
+        2048,
+        3072,
+        3584,
+        4096,
+        4608,
+        5120
+      ],
+      "open3d_ransac_pool_edge": [
+        1536,
+        2048,
+        3072,
+        4096,
+        5120,
+        6144
+      ]
+    },
+    "iterations": null,
+    "native_library": null,
+    "runs_per_pair": 1,
+    "selection_rule": "highest dev on-time success rate with median <= budget",
+    "elapsed_seconds": 22.76015980000375,
+    "rows": 9450
+  },
+  "recommendation": {
+    "open3d_ransac": 20,
+    "open3d_ransac_edge": 4096,
+    "open3d_ransac_pool_edge": 5120
+  },
+  "summary": {
+    "open3d_ransac": {
+      "16": {
+        "runs": 525,
+        "on_time_successes": 18,
+        "on_time_success_rate": 0.03428571428571429,
+        "pose_success_rate": 0.03428571428571429,
+        "deadline_misses": 1,
+        "median_verify_ms": 1.813899987610057,
+        "p95_verify_ms": 2.2707799857016653,
+        "max_verify_ms": 3.060099988942966
+      },
+      "20": {
+        "runs": 525,
+        "on_time_successes": 21,
+        "on_time_success_rate": 0.04,
+        "pose_success_rate": 0.0419047619047619,
+        "deadline_misses": 11,
+        "median_verify_ms": 2.191900013713166,
+        "p95_verify_ms": 2.6757200073916465,
+        "max_verify_ms": 4.0243999974336475
+      },
+      "24": {
+        "runs": 525,
+        "on_time_successes": 19,
+        "on_time_success_rate": 0.03619047619047619,
+        "pose_success_rate": 0.049523809523809526,
+        "deadline_misses": 66,
+        "median_verify_ms": 2.5409000227227807,
+        "p95_verify_ms": 3.061740007251501,
+        "max_verify_ms": 3.7404999893624336
+      },
+      "28": {
+        "runs": 525,
+        "on_time_successes": 14,
+        "on_time_success_rate": 0.02666666666666667,
+        "pose_success_rate": 0.05333333333333334,
+        "deadline_misses": 212,
+        "median_verify_ms": 2.788799989502877,
+        "p95_verify_ms": 3.484300011768937,
+        "max_verify_ms": 4.695900017395616
+      },
+      "32": {
+        "runs": 525,
+        "on_time_successes": 16,
+        "on_time_success_rate": 0.030476190476190476,
+        "pose_success_rate": 0.06476190476190476,
+        "deadline_misses": 278,
+        "median_verify_ms": 2.964999992400408,
+        "p95_verify_ms": 3.9832400158047663,
+        "max_verify_ms": 5.026700004236773
+      }
+    },
+    "open3d_ransac_edge": {
+      "2048": {
+        "runs": 525,
+        "on_time_successes": 149,
+        "on_time_success_rate": 0.2838095238095238,
+        "pose_success_rate": 0.2838095238095238,
+        "deadline_misses": 0,
+        "median_verify_ms": 1.2602999922819436,
+        "p95_verify_ms": 1.751199999125674,
+        "max_verify_ms": 2.4591999826952815
+      },
+      "3072": {
+        "runs": 525,
+        "on_time_successes": 164,
+        "on_time_success_rate": 0.31238095238095237,
+        "pose_success_rate": 0.3142857142857143,
+        "deadline_misses": 2,
+        "median_verify_ms": 1.5859999984968454,
+        "p95_verify_ms": 2.1490600018296386,
+        "max_verify_ms": 3.279099997598678
+      },
+      "3584": {
+        "runs": 525,
+        "on_time_successes": 162,
+        "on_time_success_rate": 0.30857142857142855,
+        "pose_success_rate": 0.3238095238095238,
+        "deadline_misses": 13,
+        "median_verify_ms": 1.7980000120587647,
+        "p95_verify_ms": 2.518579998286441,
+        "max_verify_ms": 4.53080001170747
+      },
+      "4096": {
+        "runs": 525,
+        "on_time_successes": 166,
+        "on_time_success_rate": 0.3161904761904762,
+        "pose_success_rate": 0.3314285714285714,
+        "deadline_misses": 24,
+        "median_verify_ms": 2.028200018685311,
+        "p95_verify_ms": 2.8447199903894216,
+        "max_verify_ms": 4.038000013679266
+      },
+      "4608": {
+        "runs": 525,
+        "on_time_successes": 165,
+        "on_time_success_rate": 0.3142857142857143,
+        "pose_success_rate": 0.34476190476190477,
+        "deadline_misses": 34,
+        "median_verify_ms": 2.155299996957183,
+        "p95_verify_ms": 2.9929000069387257,
+        "max_verify_ms": 4.1739000007510185
+      },
+      "5120": {
+        "runs": 525,
+        "on_time_successes": 147,
+        "on_time_success_rate": 0.28,
+        "pose_success_rate": 0.3504761904761905,
+        "deadline_misses": 80,
+        "median_verify_ms": 2.355099975829944,
+        "p95_verify_ms": 3.2170400023460384,
+        "max_verify_ms": 4.972700000507757
+      }
+    },
+    "open3d_ransac_pool_edge": {
+      "1536": {
+        "runs": 525,
+        "on_time_successes": 208,
+        "on_time_success_rate": 0.3961904761904762,
+        "pose_success_rate": 0.3961904761904762,
+        "deadline_misses": 0,
+        "median_verify_ms": 0.7708999910391867,
+        "p95_verify_ms": 0.9858999983407556,
+        "max_verify_ms": 1.2654000020120293
+      },
+      "2048": {
+        "runs": 525,
+        "on_time_successes": 220,
+        "on_time_success_rate": 0.41904761904761906,
+        "pose_success_rate": 0.41904761904761906,
+        "deadline_misses": 0,
+        "median_verify_ms": 0.8828999998513609,
+        "p95_verify_ms": 1.1928399908356362,
+        "max_verify_ms": 1.584000012371689
+      },
+      "3072": {
+        "runs": 525,
+        "on_time_successes": 222,
+        "on_time_success_rate": 0.4228571428571429,
+        "pose_success_rate": 0.4228571428571429,
+        "deadline_misses": 0,
+        "median_verify_ms": 1.0946000111289322,
+        "p95_verify_ms": 1.4062399801332501,
+        "max_verify_ms": 1.6651000187266618
+      },
+      "4096": {
+        "runs": 525,
+        "on_time_successes": 221,
+        "on_time_success_rate": 0.42095238095238097,
+        "pose_success_rate": 0.42095238095238097,
+        "deadline_misses": 0,
+        "median_verify_ms": 1.3481999922078103,
+        "p95_verify_ms": 1.7640199919696888,
+        "max_verify_ms": 2.532799990149215
+      },
+      "5120": {
+        "runs": 525,
+        "on_time_successes": 227,
+        "on_time_success_rate": 0.43238095238095237,
+        "pose_success_rate": 0.43238095238095237,
+        "deadline_misses": 0,
+        "median_verify_ms": 1.4445999986492097,
+        "p95_verify_ms": 1.9312400138005612,
+        "max_verify_ms": 2.3939999809954315
+      },
+      "6144": {
+        "runs": 525,
+        "on_time_successes": 220,
+        "on_time_success_rate": 0.41904761904761906,
+        "pose_success_rate": 0.41904761904761906,
+        "deadline_misses": 0,
+        "median_verify_ms": 1.562499994179234,
+        "p95_verify_ms": 2.242699998896569,
+        "max_verify_ms": 2.8833999822381884
+      }
+    },
+    "open3d_fgr": {
+      "0": {
+        "runs": 525,
+        "on_time_successes": 24,
+        "on_time_success_rate": 0.045714285714285714,
+        "pose_success_rate": 0.1676190476190476,
+        "deadline_misses": 133,
+        "median_verify_ms": 1.643399999011308,
+        "p95_verify_ms": 9.517140017123888,
+        "max_verify_ms": 98.47759999684058
+      }
+    }
+  }
+}

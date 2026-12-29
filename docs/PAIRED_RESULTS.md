@@ -36,6 +36,10 @@ It improved the pooled rate in each of the seven scenes. The two passes scored
 seed 42, in the first pass. The final refit stage occupied 3.97 ms of the
 4.745 ms verification. This trial also failed the pose criterion.
 
+See [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) for Open3D 0.20 correspondence RANSAC
+and FGR on these same matches and deadline, and [UNSEEN_SCENES.md](UNSEEN_SCENES.md) for a
+training-split transfer check with FPFH descriptors.
+
 ## How to interpret the numbers
 
 - **Data.** RedKitchen served as a development scene. The other seven scenes

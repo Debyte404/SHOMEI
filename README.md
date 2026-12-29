@@ -35,6 +35,10 @@ The seven scenes were reused during development. These measurements describe
 this protocol and machine. They use a different metric from official 3DMatch
 registration recall. [All seven methods, timings, limitations and reproduction](docs/PAIRED_RESULTS.md)
 
+Follow-up checks compare the native verifier with [Open3D correspondence RANSAC and FGR](docs/EXTERNAL_BASELINE.md)
+on the same matches and deadline, and test [unseen training-split scenes](docs/UNSEEN_SCENES.md)
+with FPFH descriptors.
+
 In the preprint's matched native ablation, screening improved on-time success
 from 42.06% to 50.85% with the same twelve-slot shortlist and refit. Three
 forward slots reached 50.88%. The split shortlist reached 50.38% in these
@@ -110,6 +114,10 @@ rule is provable. The sampling, ranking and refit policies are empirical.
   [denser matching](docs/DENSE_STREAM_SEARCH.md), [finalist evidence](docs/REVERSE_FINALIST_RANK.md)
   and [shortlist expansion](docs/SHORTLIST_EXPANSION.md) explain why the solver
   keeps multiple plausible poses.
+- [External solvers](docs/EXTERNAL_BASELINE.md) compare the native verifier with
+  Open3D 0.20 correspondence RANSAC variants and FGR on the same matches and deadline.
+  [Unseen scenes](docs/UNSEEN_SCENES.md) evaluate the pipeline on five 3DMatch
+  training-split scenes with FPFH descriptors.
 
 ## Attribution
 
