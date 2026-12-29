@@ -1,4 +1,5 @@
 import unittest
+import warnings
 import numpy as np
 from shomei.rgbd import build_pairs, evaluate_candidates
 
@@ -31,6 +32,16 @@ class RGBDTests(unittest.TestCase):
         k = np.array([[50.,0,31.5],[0,50.,23.5],[0,0,1.]])
         with self.assertRaises(ValueError):
             build_pairs(d,d,k,np.eye(4),0.001,0,4,32)
+
+    def test_extreme_projection_is_filtered_before_integer_cast(self):
+        k = np.array([[50.,0,31.5],[0,50.,23.5],[0,0,1.]])
+        t = np.eye(4); t[0,3] = 1.0
+        for depth in (1e-30, 1e-310):
+            d = np.full((48,64), depth)
+            with self.subTest(depth=depth), warnings.catch_warnings():
+                warnings.simplefilter("error", RuntimeWarning)
+                with self.assertRaisesRegex(ValueError, "Fewer than two unique reference matches"):
+                    build_pairs(d,d,k,t,0.001,0,4,32)
 
 if __name__ == "__main__":
     unittest.main()

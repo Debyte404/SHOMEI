@@ -1,0 +1,10 @@
+*.aux
+*.blg
+*.brf
+*.lbl
+*.log
+*.out
+*.synctex.gz
+*.bbl
+main.pdf
+SHOMEI-source.zip

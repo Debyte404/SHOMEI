@@ -6,7 +6,8 @@ import numpy as np
 
 from .certificate import _distance_violations, _residual_conflicts
 from .native_batch import FinalistEvidence, NativeBatch, OverlapGrid
-from .registration import RansacResult, _Consensus, _fit_weighted_rigid, _hypothesis_batch, _rank_poses, _sample_pool
+from .registration import (RansacResult, _Consensus, _fit_weighted_rigid, _hypothesis_batch, _rank_poses,
+                           _sample_pool, _solver_inputs)
 
 
 DRAW_METHODS = ("native_stream", "native_unique", "native_checkpoint")
@@ -18,10 +19,15 @@ EXPANDED_SHORTLISTS = {
     "native_shortlist_refit": (4, 4, 0.00034),
     "native_shortlist_refit_fast": (4, 4, 0.00026),
     "native_shortlist_refit_large": (6, 6, 0.00036),
+    "native_shortlist_refit_three": (3, 0, 0.00036),
+    "native_shortlist_refit_forward": (12, 0, 0.00036),
+    "native_shortlist_refit_unscreened": (12, 0, 0.00036),
     "native_shortlist_refit_pair": (4, 4, 0.00036),
 }
 REASSIGN_METHODS = ("native_shortlist_refit", "native_shortlist_refit_fast",
-                    "native_shortlist_refit_large", "native_shortlist_refit_pair")
+                    "native_shortlist_refit_large", "native_shortlist_refit_three",
+                    "native_shortlist_refit_forward", "native_shortlist_refit_unscreened",
+                    "native_shortlist_refit_pair")
 ALTERNATE_METHODS = {"native_alternate2": 2, "native_alternate4": 4, **dict.fromkeys(EXPANDED_SHORTLISTS, 4)}
 FINALIST_WEIGHTS = {**REVERSE_METHODS, **dict.fromkeys(ALTERNATE_METHODS, 0.75)}
 ON_DEMAND_METHODS = {"native_stream_dense": 512, "native_stream_768": 768, "native_stream_1024": 1024,
@@ -216,14 +222,14 @@ def bounded_ransac(source, target, epsilon, pool, draws, *, sampler, budget_ms=2
     elif evidence_weight:
         refit_reserve = finalist_reserve
     search_stop = work_stop - refit_reserve
-    pool = np.asarray(pool)
-    if pool.ndim != 1 or (pool.size and not np.issubdtype(pool.dtype, np.integer)):
-        raise ValueError("Expected a one-dimensional integer pool")
-    pool = pool.astype(int, copy=False)
-    if not on_demand and np.any((pool < 0) | (pool >= len(source))):
-        raise ValueError("Proposal index out of range")
+    # NativeBatch and prepare_draws validate the full arrays and pool for streamed fits.
+    if not on_demand:
+        source, target, pool = _solver_inputs(source, target, epsilon, pool)
     conflicts = None if on_demand else _residual_conflicts(source[pool], target[pool], epsilon)
     scorer = NativeBatch(native_kernel, source, target, epsilon) if native else None
+    if on_demand:
+        source, target = scorer.source, scorer.target
+        pool = np.asarray(pool)
     if overlap_weight:
         scorer.prepare_shortlist()
     elif evidence_weight:
@@ -243,7 +249,13 @@ def bounded_ransac(source, target, epsilon, pool, draws, *, sampler, budget_ms=2
             _, groups = np.unique(cells, axis=0, return_inverse=True)
         scorer.prepare_ranking(rank_mode, groups)
     if streamed:
+        if sampler == "native_shortlist_refit_unscreened":
+            # Matched control. Keep the stream, native fit, scorer, and refit
+            # unchanged and accept every distinct-index triple.
+            conflicts = np.zeros((len(pool), len(pool)), dtype=np.uint8)
         scorer.prepare_draws(pool, conflicts, unique=sampler == "native_unique")
+        if on_demand:
+            pool = pool.astype(int, copy=False)
     setup_end = perf_counter()
     if streamed:
         search = _search_draws(scorer, draws[:32768 if on_demand else 65536], search_stop, work_stop,

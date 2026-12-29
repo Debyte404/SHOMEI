@@ -47,10 +47,9 @@ are an official matched pair: https://pytorch.org/get-started/previous-versions/
 - Pretrained ResNet weights are downloaded from the official torchvision model zoo.
 - A handful of closely related frame pairs from two scenes are smoke tests, not
   independent test scenes. Candidate selection could be worse. Do not tune on
-  this pilot then report it as held-out performance. Next: fixed protocol on a
-  separate benchmark with partial overlap, pose noise, real learned point
-  descriptors, stronger matchers, coverage, and end-to-end latency.
+  this pilot then report it as held-out performance. The subsequent
+  [fragment benchmark](FRAGMENT_BENCHMARK.md) evaluates partial overlap
+  using pretrained point-cloud descriptors.
 
 `results/*_cpu_smoke` contains preliminary CPU run outputs and
-`results/*_gpu` contains results when the GPU run finishes. The JSON and CSV
-are the auditable source of all metrics.
+`results/*_gpu` contains the [GPU pilot results](PILOT_RESULTS.md).

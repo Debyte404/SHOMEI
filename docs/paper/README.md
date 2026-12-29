@@ -1,0 +1,91 @@
+# SHOMEI preprint
+
+[Read the paper](SHOMEI.pdf) · [LaTeX source](main.tex) · [References](refs.bib) · [Fixed-cap trials](fixed_work.csv)
+
+The manuscript uses the Computer Graphics Forum journal layout from the
+[Eurographics author package](https://www.eg.org/wp/wp-content/uploads/2024/12/egPublStyle-cgf.zip)
+with `egpubl.cls` v3.96. The manuscript sets its own preprint header and footer.
+No publication, acceptance, submission or journal license is implied.
+The Eurographics style files retain their original notices.
+
+## Build the PDF
+
+From `docs/paper`, use a LaTeX installation with pdfLaTeX and BibTeX.
+All figures are supplied. These steps need no GPU, Blender or scan archive.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+The result is `main.pdf`. The distributed copy is named `SHOMEI.pdf`.
+
+## Check the measurements
+
+From the **repository or extracted archive root**, run these two commands.
+They use only the Python standard library.
+
+```sh
+python -m scripts.verify_paired_results
+python -m docs.paper.tools.check
+```
+
+The first recomputes counts, gains, losses and timing statistics from the original two passes.
+The second checks the matched native passes, fixed-cap comparison, scene deletion analysis,
+threshold sweep, and geometric bounds. Each fixed-cap row represents one pair and seed.
+The suffixes `oracle`, `forward`, `ranked`, and `refit` indicate whether any
+retained pose, the best forward score, the combined score winner, and the final
+estimate respectively meet the pose thresholds. The `generated` columns apply the
+same test to every valid fit before retention. The fixed-cap study has no clock.
+All policies see a common stream, with at most 256 attempted fits. See the
+[timing protocol](../PAIRED_RESULTS.md) for the separate timed study.
+
+## Regenerate the figures and fixed-cap data
+
+Run the following from the repository root. The diagram script needs the
+optional plotting dependencies. It reads both timing passes and the fixed-cap CSV.
+
+```sh
+python -m docs.paper.tools.figures
+```
+
+To rerun the native experiment and recover the two illustrated pose pairs,
+follow the [data and build instructions](../PAIRED_RESULTS.md#run-the-timed-benchmark)
+first. They require the pinned pair lists, the full evaluation descriptor
+archive, the GPU environment and the Windows x64 library. The input data and
+precompiled binaries are excluded from the source bundle.
+
+```powershell
+.\.venv\Scripts\python.exe -m docs.paper.tools.fixed_work
+.\.venv\Scripts\python.exe -m docs.paper.tools.replay
+blender --background --factory-startup --python-exit-code 1 --python docs/paper/tools/render.py -- --final
+```
+
+The fixed-cap script writes `.cache/paper/fixed_work.csv`. The replay checks
+the scalar angle and translation errors against the logged values before saving
+the geometry for rendering. Exact replay can depend on hardware and library
+versions. A different number of available fits or a skipped refit can change a pose.
+The two illustrated pairs passed this check. The script does not reconstruct
+the time history of the benchmark. Blender 5.3 Cycles renders one sphere per
+sampled point. Orange indicates source and blue indicates target in the
+rendered panels. Add `--draft` after the argument separator for previews in
+`.cache/paper`. The final renders replace the JPEGs in `figures`.
+
+## Repeat the matched native timing comparison
+
+Use the same environment and data as for the original comparison. From the repository root:
+
+```powershell
+$metadata = 'data/overlap-predator/OverlapPredator-8c78f125fc58d62ad7d149adf1fed43ed54937e4/configs/benchmarks'
+$library = '.cache/deadline_native/rigid_batch.dll'
+foreach ($destination in '.cache/paper/native_review', '.cache/paper/native_review_replay') {
+    .\.venv\Scripts\python.exe -m shomei.timed_benchmark --metadata $metadata --budget-ms 2.9 --reserve-ms 0.65 --tail-margin-ms 1.75 --shared-queries --bounded-samplers native_shortlist_refit_unscreened native_shortlist_refit_three native_shortlist_refit_forward native_shortlist_refit_large --native-library $library --pause-gc --output $destination
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+```
+
+The recorded runs are under `results/native_review` and `results/native_review_replay`.
+The timing harness also runs four standard controls alongside the matched policies.
+Only the four matched native policies appear in the ablation table.

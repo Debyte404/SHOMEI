@@ -7,7 +7,7 @@ import numpy as np
 from shomei.adaptive_ransac import (
     _CertificateStream, _Expansion, _ReorderedStream, _certified_neighborhood, adaptive_ransac,
 )
-from shomei.registration import Pose, _hypothesis_batch, _score_pose
+from shomei.registration import Pose, _draw_index, _hypothesis_batch, _score_pose
 
 
 class AdaptiveRansacTests(unittest.TestCase):
@@ -104,6 +104,58 @@ class AdaptiveRansacTests(unittest.TestCase):
                                             np.array([4, 5, 6]), mutual_bonus=2)
         self.assertEqual(weighted.weighted_support, 9)
         np.testing.assert_array_equal(np.flatnonzero(weighted.mask), [4, 5, 6])
+
+    def test_guidance_accepts_boundary_draws(self):
+        rng = np.random.default_rng(5)
+        draws = np.vstack((rng.random((8192, 3)), np.ones((1024, 3))))
+        stream = _CertificateStream(np.zeros((12, 12), dtype=bool), draws, unique=True)
+        self.assertEqual(stream.guide(20, np.array([2, 4, 6]), mixed=True).shape, (0, 3))
+
+        source = rng.normal(size=(14, 3))
+        lengths = np.linalg.norm(source[:, None] - source[None], axis=2)
+        tail = rng.random((1024, 3))
+        tail[0::2, 1] = 1.0
+        conditioned = _CertificateStream(np.zeros((14, 14), dtype=bool), np.vstack((draws[:8192], tail)),
+                                         unique=True, distances=(lengths, lengths))
+        guided = conditioned.guide(8, np.arange(6), mixed=True)
+        self.assertEqual(len(guided), 8)
+        self.assertTrue(np.isin(guided[:, :2], np.arange(6)).all())
+        self.assertFalse((np.diff(np.sort(guided, axis=1), axis=1) == 0).any())
+
+        pose = Pose(np.eye(3), np.array([0.2, -0.5, 0.1]))
+        target = pose.apply(source)
+        target[9:] += 3
+        expansion = _Expansion(source, target, np.arange(5), draws, 0.10)
+        expansion.update(_score_pose(source, target, 0.10, pose))
+        self.assertEqual(expansion.guide(16).shape, (0, 3))
+
+    def test_adaptive_solver_handles_full_streams_at_the_draw_boundary(self):
+        rng = np.random.default_rng(6)
+        source = rng.normal(size=(10, 3))
+        target = source + [0.2, -0.4, 0.1]
+        draws = np.vstack((rng.random((8192, 3)), np.ones((8192, 3))))
+        for sampler, confidence in (("mutual_anchors", None), ("confidence_adaptive", np.linspace(1, 0, len(source)))):
+            with self.subTest(sampler=sampler):
+                ticks = count()
+                with patch("shomei.adaptive_ransac.perf_counter", side_effect=lambda: next(ticks) * 1e-6):
+                    result = adaptive_ransac(source, target, 0.1, np.arange(len(source)), draws,
+                                             sampler=sampler, confidence=confidence)
+                self.assertTrue(result.fit.inliers.all())
+
+    def test_invalid_draw_indices_and_confidence_are_rejected(self):
+        source = np.random.default_rng(7).normal(size=(6, 3))
+        draws = np.random.default_rng(8).random((256, 3))
+        np.testing.assert_array_equal(_draw_index(np.array([1.5, -1.0]), 4), [3, 0])
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            adaptive_ransac(source, source, 0.1, [-1, 0, 1, 2], draws, sampler="fast_filter")
+        with self.assertRaisesRegex(ValueError, "integer pool"):
+            adaptive_ransac(source, source, 0.1, [0.0, 1.0, 2.0], draws, sampler="fast_filter")
+        with self.assertRaisesRegex(ValueError, "one finite value per source point"):
+            adaptive_ransac(source, source, 0.1, np.arange(len(source)), draws, sampler="confidence_filter",
+                            confidence=np.ones(3))
+        with self.assertRaisesRegex(ValueError, "one finite value per source point"):
+            adaptive_ransac(source, source, 0.1, np.arange(len(source)), draws, sampler="confidence_filter",
+                            confidence=np.array([1.0, np.nan, 0.5, 0.5, 0.5, 0.5]))
 
 
 if __name__ == "__main__":

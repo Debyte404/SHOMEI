@@ -26,9 +26,19 @@ def _alternatives(values, count):
 
 def _pose_buffer(values):
     pose = np.ascontiguousarray(values, dtype=np.float64)
-    if pose.ndim != 1 or pose.size not in (12, 15):
+    if pose.ndim != 1 or pose.size not in (12, 15) or not np.isfinite(pose).all():
         raise ValueError("Expected a 12-value pose or 15-value scored pose")
     return pose
+
+
+def _triplet_indices(samples):
+    ids = np.asarray(samples)
+    if ids.ndim != 2 or ids.shape[1] != 3 or not np.issubdtype(ids.dtype, np.integer):
+        raise ValueError("Expected an N x 3 integer index array")
+    # The kernel skips out-of-bounds vertices. Never wrap one into a valid index.
+    if ids.dtype != np.int32 and ids.size and (int(ids.min()) < -(2**31) or int(ids.max()) >= 2**31):
+        raise ValueError("Triplet indices must fit in signed 32-bit integers")
+    return np.ascontiguousarray(ids, dtype=np.int32)
 
 
 class _AlternateShortlist(Structure):
@@ -48,6 +58,9 @@ def load_native_batch(library):
     score = handle.shomei_score_triplets
     score.argtypes = (c_void_p, c_void_p, c_int, c_void_p, c_int, c_double, c_void_p)
     score.restype = c_int
+    score.fit_triplets = handle.shomei_fit_triplets
+    score.fit_triplets.argtypes = (c_void_p, c_void_p, c_int, c_void_p, c_int, c_void_p)
+    score.fit_triplets.restype = c_int
     draw_score = handle.shomei_score_draws
     draw_score.argtypes = (c_void_p, c_void_p, c_int, c_void_p, c_int, c_void_p, c_void_p,
                            c_void_p, c_int, c_int, c_double, c_int, c_void_p, c_void_p, c_void_p, c_int,
@@ -117,11 +130,17 @@ class NativeBatch:
         self._alternate_argument = None
         self._rank_mode = mode
 
+    def fit_replay(self, samples):
+        """Return valid offline replay poses in proposal order."""
+        ids = _triplet_indices(samples)
+        poses = np.empty((len(ids), 12), dtype=np.float64)
+        valid = self._score.fit_triplets(self._source_address, self._target_address, len(self.source),
+                                         ids.ctypes.data, len(ids), poses.ctypes.data)
+        return poses[:valid]
+
     def evaluate(self, samples):
         """Update the reusable native result buffer and return the valid count."""
-        ids = np.ascontiguousarray(samples, dtype=np.int32)
-        if ids.ndim != 2 or ids.shape[1] != 3:
-            raise ValueError("samples must be an N x 3 index array")
+        ids = _triplet_indices(samples)
         if self._finalists is not None:
             valid = self._score.shortlist(
                 self._source_address, self._target_address, len(self.source), ids.ctypes.data, len(ids),

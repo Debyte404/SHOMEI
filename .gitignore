@@ -13,3 +13,4 @@ dist/
 *.lib
 .pytest_cache/
 .ruff_cache/
+.audit/

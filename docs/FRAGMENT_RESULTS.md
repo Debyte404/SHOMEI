@@ -7,6 +7,9 @@ had the highest pose success in both splits among the tested methods.
 
 The GPU run covered 1,117 3DMatch pairs and 1,256 3DLoMatch pairs across all seven
 held-out scenes, with three complete FCGF candidate mappings per pair.
+The two lists share 81 scene/source/target combinations. The 2,373 entries
+therefore cover 2,292 distinct fragment pairs. Each column below counts
+the entries on its own list. The later timed comparisons use 3DLoMatch alone.
 The [benchmark protocol](FRAGMENT_BENCHMARK.md) defines the 0.10 m inlier
 threshold and the 15°/0.30 m pose-success criterion.
 

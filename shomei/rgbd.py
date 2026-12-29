@@ -37,11 +37,15 @@ def build_pairs(depth_a, depth_b, k, relative, epsilon, seed, stride=16, limit=2
     moved = a @ relative[:3,:3].T + relative[:3,3]
     valid = np.isfinite(moved).all(axis=1) & (moved[:,2]>0)
     xy,a,moved = xy[valid],a[valid],moved[valid]
-    target_xy = np.rint(np.column_stack((k[0,0]*moved[:,0]/moved[:,2]+k[0,2],
-                                         k[1,1]*moved[:,1]/moved[:,2]+k[1,2]))).astype(int)
-    valid = ((target_xy[:,0]>=0)&(target_xy[:,0]<wb)&
-             (target_xy[:,1]>=0)&(target_xy[:,1]<hb))
-    xy,a,moved,target_xy = xy[valid],a[valid],moved[valid],target_xy[valid]
+    # A point arbitrarily close to the camera plane can project to infinity.
+    with np.errstate(over="ignore"):
+        projected = np.rint(np.column_stack((k[0,0]*moved[:,0]/moved[:,2]+k[0,2],
+                                             k[1,1]*moved[:,1]/moved[:,2]+k[1,2])))
+    # Filter in floating point before casting so overflow cannot wrap into a valid pixel.
+    valid = (np.isfinite(projected).all(axis=1) & (projected[:,0]>=0) & (projected[:,0]<wb) &
+             (projected[:,1]>=0) & (projected[:,1]<hb))
+    xy,a,moved,projected = xy[valid],a[valid],moved[valid],projected[valid]
+    target_xy = projected.astype(int)
     b = backproject(target_xy,depth_b,k)
     residual = np.linalg.norm(moved-b,axis=1)
     ok = np.flatnonzero(np.isfinite(residual)&(b[:,2]>0)&(residual<=epsilon))

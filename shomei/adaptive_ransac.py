@@ -5,7 +5,8 @@ from time import perf_counter
 import numpy as np
 
 from .certificate import _distance_conflicts, _distance_violations, _residual_conflicts, _residual_distances
-from .registration import Pose, RansacResult, _hypothesis_batch, _refine_consensus, _sample_pool, _score_pose, fit_rigid
+from .registration import (Pose, RansacResult, _draw_index, _hypothesis_batch, _refine_consensus, _sample_pool,
+                           _score_pose, _solver_inputs, fit_rigid)
 
 
 ADAPTIVE_METHODS = ("one_anchor", "mixed_anchors", "mutual_anchors", "mutual_local", "conditioned_triangles",
@@ -72,8 +73,8 @@ class _CertificateStream:
     def _random_guided(self, anchors):
         draws = self.draws[self.draw_offset:self.draw_offset + 128]
         self.draw_offset += len(draws)
-        proposed = (self.size * draws).astype(int)
-        proposed[:, 0] = anchors[(len(anchors) * draws[:, 0]).astype(int)]
+        proposed = _draw_index(draws, self.size)
+        proposed[:, 0] = anchors[_draw_index(draws[:, 0], len(anchors))]
         return proposed, draws
 
     def _conditioned_guided(self, anchors, count):
@@ -81,7 +82,7 @@ class _CertificateStream:
         self.draw_offset += len(draws)
         draws = draws[:len(draws) // 2 * 2]
         first, second = draws[::2], draws[1::2]
-        a, b = anchors[(len(anchors) * first[:, :2]).astype(int)].T
+        a, b = anchors[_draw_index(first[:, :2], len(anchors))].T
         valid = (a != b) & ~self.conflicts[a, b]
         a, b, first, second = a[valid], b[valid], first[valid], second[valid]
         adjacent = ~(self.conflicts[a] | self.conflicts[b])
@@ -91,7 +92,7 @@ class _CertificateStream:
         degree = cumulative[:, -1]
         valid = degree > 0
         a, b, cumulative, degree = a[valid], b[valid], cumulative[valid], degree[valid]
-        ranks = (np.column_stack((first[valid, 2], second[valid, 2])) * degree[:, None]).astype(int)
+        ranks = _draw_index(np.column_stack((first[valid, 2], second[valid, 2])), degree[:, None])
         c = np.argmax(cumulative[:, None, :] > ranks[:, :, None], axis=2)
         proposal_a = np.column_stack((a, b, c[:, 0]))
         proposal_b = np.column_stack((a, b, c[:, 1]))
@@ -107,9 +108,9 @@ class _CertificateStream:
             else:
                 proposed, draws = self._random_guided(anchors)
                 if prior is not None:
-                    proposed[::3, 0] = prior[(len(prior) * draws[::3, 0]).astype(int)]
+                    proposed[::3, 0] = prior[_draw_index(draws[::3, 0], len(prior))]
                 if mixed:
-                    proposed[1::2, 1] = anchors[(len(anchors) * draws[1::2, 1]).astype(int)]
+                    proposed[1::2, 1] = anchors[_draw_index(draws[1::2, 1], len(anchors))]
                 a, b, c = proposed.T
                 distinct = (a != b) & (a != c) & (b != c)
                 compatible = proposed[_compatible(proposed, distinct, self.conflicts)]
@@ -194,8 +195,8 @@ class _Expansion:
             return np.empty((0, 3), dtype=int)
         draws = self.draws[self.offset:self.offset + 4 * count]
         self.offset += len(draws)
-        a, b = self.anchors[(len(self.anchors) * draws[:, :2]).astype(int)].T
-        c = self.near[(len(self.near) * draws[:, 2]).astype(int)]
+        a, b = self.anchors[_draw_index(draws[:, :2], len(self.anchors))].T
+        c = self.near[_draw_index(draws[:, 2], len(self.near))]
         distinct = a != b
         proposed = np.column_stack((a[distinct], b[distinct], c[distinct]))
         points = self.source[proposed]
@@ -247,9 +248,16 @@ def adaptive_ransac(source, target, epsilon, pool, draws, *, sampler, budget_ms=
     if not np.isfinite(budget_ms) or not 0 < reserve_ms < budget_ms:
         raise ValueError("Require a positive reserve smaller than the finite budget")
     start = perf_counter()
+    source, target, pool = _solver_inputs(source, target, epsilon, pool)
+    draws = np.asarray(draws, dtype=np.float64)
+    if sampler in ("confidence_filter", "confidence_adaptive"):
+        if confidence is None:
+            raise ValueError("The confidence sampler requires descriptor confidence values")
+        confidence = np.asarray(confidence, dtype=np.float64)
+        if confidence.shape != (len(source),) or not np.isfinite(confidence).all():
+            raise ValueError("Confidence must contain one finite value per source point")
     deadline = start + budget_ms / 1000
     cutoff = deadline - reserve_ms / 1000
-    pool = np.asarray(pool, dtype=int)
     refit = sampler == "certificate_refit"
     adaptive = sampler in ADAPTIVE_METHODS and not refit
     reorder = sampler in ("reorder_support", "reorder_alternate")
@@ -277,8 +285,6 @@ def adaptive_ransac(source, target, epsilon, pool, draws, *, sampler, budget_ms=
     anchors = np.empty(0, dtype=int)
     prior = None
     if sampler in ("confidence_filter", "confidence_adaptive"):
-        if confidence is None:
-            raise ValueError("The confidence sampler requires descriptor confidence values")
         ranked = np.argsort(-confidence[pool], kind="stable")
         prior = ranked[:max(3, len(ranked) // 3)]
     guide_rank = (0, 0, 0.0)

@@ -180,17 +180,49 @@ def _score_triplets(source, target, epsilon, samples):
     return _refine_consensus(source, target, epsilon, winner, len(samples), scored)
 
 
+def _draw_index(draws, size):
+    """Clamp finite draws to [0, 1], with 1.0 selecting the last item."""
+    values = np.asarray(draws, dtype=np.float64)
+    if not np.isfinite(values).all():
+        raise ValueError("Draws must be finite")
+    values = np.clip(values, 0.0, 1.0)
+    sizes = np.asarray(size)
+    return np.minimum((sizes * values).astype(np.int64), sizes.astype(np.int64) - 1)
+
+
+def _validated_pool(pool, size):
+    pool = np.asarray(pool)
+    if pool.ndim != 1 or (pool.size and not np.issubdtype(pool.dtype, np.integer)):
+        raise ValueError("Expected a one-dimensional integer pool")
+    if np.any((pool < 0) | (pool >= size)):
+        raise ValueError("Proposal index out of range")
+    return pool.astype(int, copy=False)
+
+
+def _solver_inputs(source, target, epsilon, pool):
+    source = np.asarray(source, dtype=np.float64)
+    target = np.asarray(target, dtype=np.float64)
+    if source.ndim != 2 or source.shape[1] != 3 or target.shape != source.shape:
+        raise ValueError("Expected matching N x 3 source and target arrays")
+    if not np.isfinite(epsilon) or epsilon < 0 or not np.isfinite(source).all() or not np.isfinite(target).all():
+        raise ValueError("Coordinates and epsilon must be finite, with epsilon >= 0")
+    return source, target, _validated_pool(pool, len(source))
+
+
 def _sample_pool(triplets, size):
+    triplets = np.asarray(triplets, dtype=np.float64)
+    if triplets.ndim != 2 or triplets.shape[1] != 3:
+        raise ValueError("triplets must be an N x 3 array")
     if size < 3:
         return np.empty((0, 3), dtype=int), np.empty(0, dtype=bool)
-    samples = np.minimum((size * triplets).astype(int), size - 1)
+    samples = _draw_index(triplets, size)
     a, b, c = samples.T
     return samples, (a != b) & (a != c) & (b != c)
 
 
 def ransac_result(source, target, epsilon, triplets, pool):
     """Fit from fixed independent draws into pool and score on the full mapping."""
-    pool = np.asarray(pool, dtype=int)
+    source, target, pool = _solver_inputs(source, target, epsilon, pool)
     samples, distinct = _sample_pool(triplets, len(pool))
     return _score_triplets(source, target, epsilon, pool[samples[distinct]])
 
@@ -211,7 +243,7 @@ def certificate_ransac(source, target, epsilon, triplets, pool, *, fit_budget):
     """
     if not 0 < fit_budget <= len(triplets):
         raise ValueError("fit_budget must be positive and at most the number of draws")
-    pool = np.asarray(pool, dtype=int)
+    source, target, pool = _solver_inputs(source, target, epsilon, pool)
     conflicts = _residual_conflicts(source[pool], target[pool], epsilon)
     certificate = _pack_residual_conflicts(conflicts)
     samples, distinct = _sample_pool(triplets, len(pool))

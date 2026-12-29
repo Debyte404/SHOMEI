@@ -7,6 +7,11 @@ from shomei.budget_ransac import _compatible_triplets, _sample_batches, _samples
 
 
 class TimedRansacTests(unittest.TestCase):
+    def test_direct_sampler_rejects_nonfinite_and_malformed_draws(self):
+        for draws in ([[np.nan, 0.1, 0.2]], [[0.1, np.inf, 0.2]], [[0.1, 0.2]]):
+            with self.subTest(draws=draws), self.assertRaises(ValueError):
+                _compatible_triplets(np.zeros((3, 3), dtype=bool), draws, prefer_supported=True)
+
     def test_boundary_draw_selects_a_valid_triangle(self):
         conflict = np.zeros((3, 3), dtype=bool)
         for supported in (False, True):
@@ -56,6 +61,23 @@ class TimedRansacTests(unittest.TestCase):
         self.assertEqual(result.fitted_hypotheses, 128)
         self.assertEqual(result.scored_hypotheses, 64)
         np.testing.assert_array_equal(result.inliers, [True, True, True])
+
+    def test_invalid_pool_indices_are_rejected(self):
+        source = np.eye(3)
+        draws = np.random.default_rng(0).random((16, 3))
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            timed_ransac(source, source, 0.1, [-1, 0, 1], draws, sampler="mutual", budget_ms=5.3)
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            timed_ransac(source, source, 0.1, [0, 1, 3], draws, sampler="mutual", budget_ms=5.3)
+        with self.assertRaisesRegex(ValueError, "integer pool"):
+            timed_ransac(source, source, 0.1, [0.0, 1.0, 2.0], draws, sampler="mutual", budget_ms=5.3)
+
+    def test_boundary_draws_are_supported_by_direct_samplers(self):
+        conflict = np.zeros((3, 3), dtype=bool)
+        np.testing.assert_array_equal(_compatible_triplets(conflict, np.ones((2, 3)), prefer_supported=True),
+                                      [[0, 1, 2]])
+        np.testing.assert_array_equal(_compatible_triplets(conflict, np.full((2, 3), 2.0), prefer_supported=False),
+                                      [[0, 1, 2]])
 
 
 if __name__ == "__main__":

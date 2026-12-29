@@ -121,6 +121,17 @@ class NativeBatchTests(unittest.TestCase):
         self.assertEqual(rows.shape, (1, 15))
         self.assertEqual(rows[0, 12], 3)
 
+    def test_replay_and_scoring_reject_lossy_index_casts(self):
+        points = np.eye(3, dtype=np.float32)
+        batch = NativeBatch(self.kernel, points, points, 0.1)
+        for samples in ([[0, 1, 2**32 + 2]], [[0, 1, 2.5]], [[0, 1]]):
+            for method in (batch.evaluate, batch.fit_replay):
+                with self.subTest(samples=samples, method=method), self.assertRaises(ValueError):
+                    method(samples)
+        poses = batch.fit_replay([[0, 1, -1], [0, 1, 2]])
+        self.assertEqual(poses.shape, (1, 12))
+        np.testing.assert_allclose(poses[0, :9].reshape(3, 3), np.eye(3), atol=1e-12)
+
     def test_planar_three_point_solver_matches_the_reference_fit(self):
         rng = np.random.default_rng(74)
         source = rng.normal(size=(100, 3))
