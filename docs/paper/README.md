@@ -10,7 +10,8 @@ The Eurographics style files retain their original notices.
 
 ## Build the PDF
 
-From `docs/paper`, use a LaTeX installation with pdfLaTeX and BibTeX.
+From `docs/paper`, use a LaTeX installation with pdfLaTeX, BibTeX and the
+`flushend` package.
 All figures are supplied. These steps need no GPU, Blender or scan archive.
 
 ```sh
@@ -50,9 +51,12 @@ is [EVIDENCE.md](../EVIDENCE.md); the adversarial audit is
 [CRITIQUE.md](../CRITIQUE.md). The map of all documentation is
 [docs/README.md](../README.md). `python -m scripts.verify_claims` checks the
 claim/evidence cross-references and canonical values against the records.
-Section 7 of the paper discusses two separate follow-ups, the
+Section 7 of the paper discusses the
 [Open3D comparison](../EXTERNAL_BASELINE.md) and the
-[FPFH transfer study](../UNSEEN_SCENES.md). Their calls are excluded from the four tables.
+[FPFH transfer study](../UNSEEN_SCENES.md), then reports the
+[label-blind ETH experiment](../BLIND_ETH.md). To reproduce the ETH table
+from archived timing records and pose errors, install NumPy and run
+`python -m scripts.verify_blind_archive`.
 
 ## Controlled Blender room figures
 

@@ -4,6 +4,7 @@ from pathlib import Path
 from statistics import mean, median
 import csv
 import gzip
+import json
 import re
 
 from scripts.verify_paired_results import checked_passes, DEFAULT_FOLDERS, METHODS
@@ -19,6 +20,25 @@ PAPER = Path(__file__).resolve().parents[1]
 SYSTEM_LABELS = ("Mutual RANSAC", "Python filter", "Python filter with refit", "Native filter",
                  "Native single winner", "Native three finalists", "Native split shortlist + refit")
 LIST_LABELS = ("3 forward", "12 forward", "6 forward + 6 alternate")
+ETH_LABELS = {
+    "shomei": "SHOMEI split",
+    "shomei_forward": "SHOMEI forward",
+    "open3d_ransac": "RANSAC reciprocal",
+    "open3d_ransac_all": "RANSAC all forward",
+    "open3d_fgr": "FGR",
+    "sc2_pcr": "SC$^2$-PCR",
+}
+
+
+def check_eth(tables):
+    report = json.loads(Path("results/blind_eth/report.json").read_text(encoding="utf-8"))
+    totals = {(row["method"], row["budget_ms"]): row for row in report["groups"] if row["scene"] == "all"}
+    for method, label in ETH_LABELS.items():
+        cells = []
+        for budget in ("2.9", "10", "30"):
+            row = totals[method, budget]
+            cells.extend((f'{row["on_time_correct"]:,}', f'{row["late"]:,}'))
+        tables["eth"].append((label, *cells))
 
 
 def check_tables(expected):
@@ -85,7 +105,7 @@ def check_native(original_pairs, tables):
 
 def main():
     passes, pairs = checked_passes(DEFAULT_FOLDERS)
-    tables = {label: [] for label in ("native", "timed", "threshold", "fixed")}
+    tables = {label: [] for label in ("native", "timed", "threshold", "fixed", "eth")}
     check_native(pairs, tables)
     trials = defaultdict(list)
     for folder in DEFAULT_FOLDERS:
@@ -159,6 +179,7 @@ def main():
         group = [r for r in maps if r["benchmark"] == tag]
         print(tag, [round(100*mean(int(r[k])/int(r["n"]) for r in group),2)
                     for k in ("pair_bound","clique_bound")])
+    check_eth(tables)
     check_tables(tables)
     print("Paper checks passed.")
 

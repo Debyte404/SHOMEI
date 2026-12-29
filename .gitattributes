@@ -1,0 +1,2 @@
+# The protocol and archive manifests hash these files byte for byte.
+results/blind_eth/* -text

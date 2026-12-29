@@ -17,7 +17,7 @@
 \BibtexOrBiblatex
 \electronicVersion
 \PrintedOrElectronic
-\usepackage{graphicx,egweblnk,amsmath,amssymb,booktabs,xcolor,balance}
+\usepackage{graphicx,egweblnk,amsmath,amssymb,booktabs,xcolor,flushend}
 % egpubl.cls defines \proof; use amsthm for numbered propositions and proofs.
 \let\proof\relax
 \let\endproof\relax
@@ -61,16 +61,17 @@ Blender renders show the sampled clouds at a common scale, recentered for each p
 \begin{abstract}
 When rigid registration fails, how often did the search find a correct pose and discard it?
 We track pose success within $15^\circ$ and 0.30 m of the reference on 1,256
-3DLoMatch pairs from seven scenes reused during development. With fixed descriptors and at
+3DLoMatch pairs from seven scenes reused during development. With fixed FCGF rankings and at
 most 256 fits per trial, rejecting triples that violate rigid distance constraints raises the
-fraction of trials generating a correct pose from 52.97\% to 70.20\%. Expanding the shortlist
-from three to twelve poses retains a correct option in 235 additional trials. The reranker
+fraction of trials generating a correct pose from 52.97\% to 70.20\%. Expanding the
+forward-only shortlist from three to twelve poses retains a correct option in 235 additional trials. The reranker
 selects one in only 19 of those trials. Across all 3,768 trials the wider list yields 12 net
 additional successes after refitting. Under a soft 2.9 ms CPU verification budget excluding
 matching, screening raises on-time success from 42.06\% to 50.85\% with twelve forward slots.
-Three slots reach 50.88\% and a split list reaches 50.38\%. Each of these four matched
-policies overruns once in 7,536 calls. We also formalize a bound on geometric outliers in Lean 4 and check the
-verifier against a known camera motion in a synthetic room.
+Each matched policy overruns once in 7,536 calls. On 713 ETH pairs with FPFH
+and one logical CPU, the split list returns the most correct poses on time
+at 2.9 and 10 ms. SC$^2$-PCR leads at 30 ms. We formalize a bound on geometric outliers in Lean 4
+and check the verifier against a known camera motion in a synthetic room.
 \begin{classification}
 Computing methodologies $\rightarrow$ Point-based models, matching, reconstruction.
 \end{classification}
@@ -672,27 +673,83 @@ of five source families. None had been used in development. Among the first
 10--30\% directed overlap, measured by a 3 cm nearest-neighbour test.
 Over three seeds and two passes the split verifier succeeded on time in
 624 of 1,950 calls (32.00\%), the Python filter in 10.10\% and mutual RANSAC
-in 5.95\%. Both the scenes and descriptors changed. A blind FCGF replication
-and comparisons with MAC and TEASER under shared inputs remain open.
+in 5.95\%. Both the scenes and descriptors changed.
+
+\subsection{Label-blind evaluation on outdoor scans}
+We use all 713 published 3DSmoothNet pairs from the ETH laser registration
+dataset~\cite{ethlaser,perfectmatch}. Four seasonal sequences cover two
+physical sites, Gazebo and Wood. The published pair selection targets overlap
+above 30\%. We use the same 15$^\circ$/0.30 m pose thresholds as in the indoor
+study. The front end uses FPFH~\cite{fpfh} and shares feature rankings across
+all solvers, with up to 768 queries and 5,000 target points. We set operating
+parameters using 80 indoor pairs from the preceding FPFH check. We freeze
+each setting before predicting on ETH and read the test references only
+after saving the predictions and elapsed times.
+
+SHOMEI samples from reciprocal matches and scores the full forward set.
+We test the split shortlist with alternatives and the native forward-only
+stream. Open3D RANSAC uses the edge-length check with the reciprocal pool
+or all forward matches. Open3D FGR~\cite{fgr} uses the pool, and upstream
+SC$^2$-PCR~\cite{sc} processes all forward matches. We select iteration
+caps, seed ratios or SHOMEI's timing reserve by on-time success on the
+development pairs. The test process is pinned to one logical CPU.
+Each verification call pays for its solver's wrappers, fitting and pose
+extraction. Shared matching and pre-generated random arrays precede the
+timer. Late poses fail the budget test even when they meet the pose thresholds.
+
+\begin{table}[tb]
+\caption{External ETH runs on one logical CPU. At each budget, we report
+on-time correct poses and late calls out of 2,139 pair--seed trials per
+method. Each of the 713 pairs is run with three seeds.}
+\label{tab:eth}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{2.9 ms}&\multicolumn{2}{c}{10 ms}&\multicolumn{2}{c}{30 ms}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Correct & Late & Correct & Late & Correct & Late\\
+\midrule
+SHOMEI split & \textbf{239} & 0 & \textbf{238} & 0 & 238 & 0\\
+SHOMEI forward & 205 & 1 & 205 & 0 & 205 & 0\\
+RANSAC reciprocal & 11 & 1,047 & 5 & 1,568 & 208 & 1\\
+RANSAC all forward & 17 & 14 & 60 & 0 & 162 & 0\\
+FGR & 5 & 1,222 & 107 & 0 & 107 & 0\\
+SC$^2$-PCR & 0 & 2,139 & 0 & 2,139 & \textbf{335} & 120\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The split shortlist returns the most correct poses on time at 2.9 and 10 ms
+(Table~\ref{tab:eth}). At 30 ms
+SC$^2$-PCR returns 335 correct poses in time, 97 more than the split list.
+Median verification at that budget is 27.837 ms for SC$^2$-PCR and 1.106 ms
+for the split list. Each budget uses settings chosen separately on development
+pairs. Reciprocal RANSAC returns 209 correct poses with the 10 ms setting
+and 97 with the 2.9 ms setting. On-time counts are 5 and 11, respectively.
+Matching alone takes a median 46.756 ms on this CPU, starting from cached
+descriptors. The comparison covers FPFH on two outdoor sites and measures
+verification latency.
 
 \section{Conclusion}
 Screening helped the verifier fit a correct pose more often and return one
-on time. Three forward slots finished just two successes ahead of twelve
+on time on the reused 3DLoMatch scenes. Three forward slots finished just two successes ahead of twelve
 under the clock. At a fixed fit cap, the wider list alone retained a correct
 pose in 235 trials, yet the ranker chose one in only 19. Those trials offer
-a direct test for a better ranking rule.
+a direct test for a better ranking rule. The ETH results extend the
+verification comparison to outdoor FPFH pairs. Independent low-overlap
+testing with FCGF remains open.
 
 \section*{Reproducibility}
 The source archive includes the C11 kernel, Python experiments, Lean proofs,
 trial records and figure scripts. See \texttt{lean/README.md} for the proof map
 and \texttt{docs/CLAIMS.md} for the evidence behind each result.
+The ETH archive includes per-trial predictions, timings and pose errors.
 A repeat of the fixed-cap experiment reproduced all 3,768 rows.
 For Figures~\ref{fig:hotel} and~\ref{fig:loss} we replayed the recorded
 proposal counts for two contrasting pairs. Both scalar errors agreed with
 the logs to within $10^{-6}$ in degrees and metres. As the logs omit the
 transforms, the Blender renders show reconstructed poses.
-
-\balance
 
 \bibliographystyle{eg-alpha}
 \bibliography{refs}

@@ -1,0 +1,11 @@
+{
+  "dev_predictions.csv.gz": "7b6b95aa80de0b15cb34aa893aa6cf376b5f33e898e73b3ad0513c131a40404c",
+  "pose_errors.csv.gz": "7edfe60cdb4f8d47f598c0a7dfdc1b88f21944b2b246907db29528140aab7a01",
+  "prediction_manifest.json": "c1b8ef4c78b3fa95ddfb7b9368d3783d95aea3fce1d453afe03603419aed107c",
+  "predictions.csv.gz": "ad2a065dd3aecb3dd56226d43f2d020cd1bac78eefd679689fa94dfee216a053",
+  "protocol.json": "e75706ed3b87fd30b7911b2efc4e6462a000393c33e21f292a19561ebc819bac",
+  "report.json": "c1b262bb6d0a00de363558e08f8334931f3a50fd52111dabfa93e4b96579e8d1",
+  "roster.csv": "12a2fcc6c714eab16455e7b13eac856e3f7528788e268de2addefe5c26490877",
+  "runner_at_measurement.py.txt": "bc658bf2eedd660110c46dd879856fdcd928ec658ecaaf40492afd8ecb038fdf",
+  "source_manifest.json": "e1c3497b3ce415084faa7e65a9ad3b54706b6164838a50fdf8c60eca8765ced2"
+}

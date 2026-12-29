@@ -375,6 +375,7 @@ Detailed protocol and caveats: [UNSEEN_SCENES.md](UNSEEN_SCENES.md). Records:
 
 ```sh
 python -m scripts.verify_unseen_scenes
+python -m scripts.verify_blind_archive
 ```
 
 Five training-split scenes (one per source family: `7-scenes-chess`,
@@ -475,6 +476,7 @@ and [UNSEEN_SCENES.md](UNSEEN_SCENES.md).
 - [FAILURE_AUDIT.md](FAILURE_AUDIT.md) - failure-category replay.
 - [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) - Open3D solvers.
 - [UNSEEN_SCENES.md](UNSEEN_SCENES.md) - training-split FPFH check.
+- [BLIND_ETH.md](BLIND_ETH.md) - label-blind ETH test and single-CPU comparison.
 - [BLENDER_ROOM.md](BLENDER_ROOM.md) - controlled two-view rendered-room demo.
 - [MATH.md](MATH.md) - certificate assumptions and witness proof.
 - Earlier design and experiment records: [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
@@ -484,3 +486,35 @@ and [UNSEEN_SCENES.md](UNSEEN_SCENES.md).
   [HYPOTHESIS_RANKING.md](HYPOTHESIS_RANKING.md), [REVERSE_FINALIST_RANK.md](REVERSE_FINALIST_RANK.md),
   [SHORTLIST_EXPANSION.md](SHORTLIST_EXPANSION.md), [RGBD_PILOT.md](RGBD_PILOT.md),
   [PILOT_RESULTS.md](PILOT_RESULTS.md).
+
+## 13. Independent ETH evaluation
+
+All 713 pairs in the 3DSmoothNet ETH subset enter the roster, with 184
+Gazebo summer, 289 Gazebo winter, 115 Wood autumn and 125 Wood summer
+pairs. These are four sequences at two sites. The feature and reference
+conventions, calibration procedure and reproduction commands are in
+[BLIND_ETH.md](BLIND_ETH.md). A protocol file records the calibration on 80
+indoor FPFH pairs and fixes the test settings before the solver runs.
+
+The experiment uses one logical CPU, the same cached FPFH front end across
+methods, and common 2.9, 10 and 30 ms targets. Shared matching is recorded
+separately. A correct pose must be within 15 degrees and 0.30 m. The
+on-time outcome additionally requires the verification call to finish
+within budget. Three test calls per pair yield 2,139 calls for each
+method and budget. The archive includes eventual pose accuracy, deadline
+misses, p95 and p99 latency, per-sequence summaries and paired counts.
+[Recorded report](../results/blind_eth/report.json)
+
+| Method | On time at 2.9 ms | On time at 10 ms | On time at 30 ms |
+|---|---:|---:|---:|
+| SHOMEI split shortlist | 239 | 238 | 238 |
+| SHOMEI forward stream | 205 | 205 | 205 |
+| Open3D reciprocal RANSAC | 11 | 5 | 208 |
+| Open3D all-forward RANSAC | 17 | 60 | 162 |
+| Open3D reciprocal FGR | 5 | 107 | 107 |
+| SC2-PCR | 0 | 0 | 335 |
+
+SC2-PCR returned 366 correct poses at each budget. Its median call
+took about 28 ms. At 30 ms, 120 of its calls were late, including 31
+with correct poses. The split shortlist had zero late calls at all three
+targets. The median shared CPU matching time was 46.756 ms per pair.

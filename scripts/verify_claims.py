@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CLAIMS_PATH = DOCS / "CLAIMS.md"
 EVIDENCE_PATH = DOCS / "EVIDENCE.md"
-EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 25))
+EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 26))
 NATIVE_METHODS = (
     "mutual", "fast_filter", "certificate_refit", "native_filter",
     "native_shortlist_refit_unscreened", "native_shortlist_refit_three",
@@ -676,6 +676,24 @@ def check_history(claims):
             check_tokens(claims, "C24", f"{rate:.2f}% split ({late} late)")
 
 
+def check_blind_eth(claims):
+    report = json.loads((ROOT / "results/blind_eth/report.json").read_text(encoding="utf-8"))
+    scenes = report["pairs_by_scene"]
+    if sum(scenes.values()) != report["test_pairs"]:
+        fail("C25: ETH pair count differs from per-sequence totals")
+    trials = report["test_pairs"] * len(report["seeds"])
+    pooled_rows = [row for row in report["groups"] if row["scene"] == "all"]
+    if sum(row["trials"] for row in pooled_rows) != report["trial_count"]:
+        fail("C25: pooled ETH trial count is inconsistent")
+    methods = ("shomei", "shomei_forward", "open3d_ransac", "open3d_ransac_all", "open3d_fgr", "sc2_pcr")
+    check_tokens(claims, "C25", f'{report["test_pairs"]:,} pairs', f"{len(scenes)} sequences",
+                 f"{trials:,} trials per row")
+    for budget in ("2.9", "10", "30"):
+        by_method = {row["method"]: row for row in pooled_rows if row["budget_ms"] == budget}
+        counts = " / ".join(f'{by_method[method]["on_time_correct"]:,}' for method in methods)
+        check_tokens(claims, "C25", f"{budget} ms: {counts}")
+
+
 def main():
     claims = parse_claims()
     sections = parse_evidence_sections()
@@ -696,6 +714,7 @@ def main():
     check_external(claims, pools)
     check_history(claims)
     check_unseen(claims)
+    check_blind_eth(claims)
     check_lean(claims)
     check_blender_room(claims)
     print(f"{len(claims)} claims, {len(sections)} evidence sections, links and values checked")

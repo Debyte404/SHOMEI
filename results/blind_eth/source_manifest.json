@@ -1,0 +1,39 @@
+{
+  "capture_utc": "2026-12-29T22:51:55.0952557Z",
+  "parent_revision": "eac431358421186fe3a213d26315c19820e56d12",
+  "frozen_protocol_sha256": "e75706ed3b87fd30b7911b2efc4e6462a000393c33e21f292a19561ebc819bac",
+  "files": {
+    "shomei/__init__.py": {
+      "sha256": "d0ca59fa4134c07c2731c2a7bcf3edfe215524f84164cbdfcb2dd873d3ec5f97",
+      "git_blob": "6977229b99db5cc0ad4cd87ada1db78fbcdb0466"
+    },
+    "shomei/registration.py": {
+      "sha256": "5437f595e65c38eb1d8c772be164936e0b527e2a8110fd5a60a9849e9d8dfda3",
+      "git_blob": "5c9190265517f2c909eb226d0c261c1da162a4e8"
+    },
+    "shomei/certificate.py": {
+      "sha256": "6f7f330291886176205a6ec702eec7da10795dffb3f12db53233f8bb8d011cc6",
+      "git_blob": "06af54d7d2077c9bacf167a69fe7495e92793ac3"
+    },
+    "shomei/fragment_data.py": {
+      "sha256": "93f66383aea8e4237c2959a0c322673e27e60db4d7cd32fea4a0f048906eb821",
+      "git_blob": "2f26f1ea91b9cfe9e696c95fba4c12b6e48091d5"
+    },
+    "shomei/native/rigid_batch.c": {
+      "sha256": "c8def2a479ce05d29bf03b46939a6927cb44127287b41d1ced75a8967825ef33",
+      "git_blob": "772f0d0c981d3af84032b506bbfc0528e60d1c80"
+    },
+    "shomei/unseen_scenes.py": {
+      "sha256": "a6d203c1a19486d0c9d1558405eb9ba7dab7ff9da8eb5311c994e3a769843e94",
+      "git_blob": "0f90303b0575b3d2dfc4a8886b9647ed16903c24"
+    },
+    "shomei/fragment_report.py": {
+      "sha256": "2e3552a6efb398f97ea1fec264709da05f34d3e0e79990ffa8b45971bb6dead5",
+      "git_blob": "d8c65255314beda588e330b4c42074a731abd80c"
+    },
+    "shomei/adaptive_ransac.py": {
+      "sha256": "22131c605d09072fbcff525022cc99bc8cb99deeae53811686c36c368f51638f",
+      "git_blob": "58a1c741a9f469b4dd6717853a70c749c2ecf41e"
+    }
+  }
+}

@@ -41,7 +41,9 @@ registration recall. [All seven methods, timings, limitations and reproduction](
 
 Follow-up checks compare the native verifier with [Open3D correspondence RANSAC and FGR](docs/EXTERNAL_BASELINE.md)
 on the same matches and deadline, and test [unseen training-split scenes](docs/UNSEEN_SCENES.md)
-with FPFH descriptors.
+with FPFH descriptors. The [label-blind ETH study](docs/BLIND_ETH.md) uses
+the same FPFH front end for all solvers and tests three CPU time budgets
+with process affinity to one logical CPU.
 
 With at most 256 fits, twelve forward slots retained a correct pose in 235
 trials where three slots retained none. The reranker picked a correct pose

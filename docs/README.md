@@ -17,12 +17,13 @@ experiment documents. The short answer to "where is a number from?" is:
 
 | File | What it is |
 |---|---|
-| [CLAIMS.md](CLAIMS.md) | Canonical claims C01-C24 with exact values and EVIDENCE section pointers. |
+| [CLAIMS.md](CLAIMS.md) | Canonical claims with exact values and EVIDENCE section pointers. |
 | [EVIDENCE.md](EVIDENCE.md) | Measurement ledger: protocol, per-study tables, result paths, corrections, limits and reproduction commands. |
 | [CRITIQUE.md](CRITIQUE.md) | Self-audit of claims, code-audit findings, superseded runs and active falsifiers. |
 | [MATH.md](MATH.md) | Certificate assumptions, proof outline and limits. |
 | [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) | Open3D 0.20 RANSAC/FGR comparison on the same matches and deadline. |
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
+| [BLIND_ETH.md](BLIND_ETH.md) | Label-blind external ETH evaluation and single-CPU solver comparison. |
 | [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, procedural textures and normal maps and ground-truth-pose overlays. |
 | [PAIRED_RESULTS.md](PAIRED_RESULTS.md) | Timed 768-query protocol and headline comparison. |
 | [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md), [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) | Fragment bound audit and candidate selection. |
@@ -50,11 +51,12 @@ claims, is [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
 | `python -m scripts.verify_open3d_calibration` | Pooled Open3D dev calibration caps and summaries. |
 | `python -m scripts.verify_external_baseline` | Open3D held-out passes and pooled table. |
 | `python -m scripts.verify_unseen_scenes` | Unseen-scene pairs, passes and pooled table. |
+| `python -m scripts.verify_blind_archive` | ETH trial coverage, deadlines, per-sequence outcomes and aggregate results from archived errors. |
 | `python -m scripts.verify_claims` | CLAIMS/EVIDENCE cross-references and canonical values against records. |
-| `python -m docs.paper.tools.check` | Trial-level checks of all four LaTeX tables, citation keys and geometric bounds. |
+| `python -m docs.paper.tools.check` | Checks of LaTeX table entries, citation keys and geometric bounds. |
 | `python -W error::RuntimeWarning -m unittest discover -s tests` | Package, native binding, evidence and Lean-source hygiene tests. |
 | `python scripts/check_lean.py` | Lean 4 build, no `sorry`/`admit`/user axioms, standard axioms only. |
 
 The standard-library verifiers and `docs.paper.tools.check` need only Python.
-The full `.venv` test suite needs NumPy (and the native Windows DLL for the
+The ETH archive checker and the full `.venv` test suite need NumPy (and the native Windows DLL for the
 native tests); `scripts/check_lean.py` needs Lean 4, Mathlib and `lake`.
