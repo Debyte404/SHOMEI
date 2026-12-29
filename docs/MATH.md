@@ -57,7 +57,10 @@ method trades tightness for simplicity; distance computations are quadratic in n
 - No guarantee is claimed outside these assumptions; measurements of learned
   descriptors on real data are necessary.
 - Floating-point arithmetic uses conservative roundoff slack but is not a machine-
-  checked interval proof. A formalized or exact-arithmetic version remains future work.
+  checked interval proof. The exact real-arithmetic statements of sections 1, 2,
+  3 and 5, together with the sampling identities, are formalized in Lean 4 under
+  `lean/`; see [the formalization README](../lean/README.md). That formalization
+  does not cover the floating-point guard or implementation details.
 
 ## 5. Residual certificates for partial overlap
 
@@ -84,3 +87,24 @@ candidate with `n - L <= s` cannot strictly improve the objective. It can be
 skipped when ties keep the incumbent. This guarantee concerns the number of
 tentative pairs supported by a pose. A pose with that support may still align
 the wrong physical structures.
+
+## 6. Machine-checked statements
+
+The exact-arithmetic real statements are formalized with Lean 4 and Mathlib in
+[`lean/`](../lean/README.md); `python scripts/check_lean.py` builds the project,
+checks there is no `sorry`/`admit`/user `axiom`, and checks that every theorem
+depends only on Lean's standard axioms. The main theorem names are:
+
+- `Shomei.distance_discrepancy_le_of_inliers` and
+  `Shomei.rigid_inlier_upper_bound` — section 2 and the preprint Proposition;
+- `Shomei.collision_floor` and `Shomei.collision_floor_on_subset` — section 1;
+- `Shomei.combined_witness_bound` and `Shomei.combined_witness_bound_of_pose` —
+  section 3;
+- `Shomei.residual_certificate_outlier_bound` and
+  `Shomei.skip_candidate_of_certificate_bound` — section 5;
+- `Shomei.all_inlier_probability`,
+  `Shomei.all_inlier_triple_survives_conflict_screen` and
+  `Shomei.screening_conditional_fraction` — the sampling paragraph.
+
+The formalization is in real arithmetic; it is not a proof of the floating-point
+implementation, of greedy tightness, or of any empirical result.

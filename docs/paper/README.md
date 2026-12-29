@@ -42,6 +42,14 @@ same test to every valid fit before retention. The fixed-cap study has no clock.
 All policies see a common stream, with at most 256 attempted fits. See the
 [timing protocol](../PAIRED_RESULTS.md) for the separate timed study.
 
+## Machine-checked mathematics
+
+The exact-arithmetic statements behind the conflict test, certificate bounds and
+sampling counts are formalized in Lean 4 under `lean/`. See the
+[Lean formalization README](../../lean/README.md) for the theorem list, pinned
+toolchain and build commands. Building the proofs needs Lean 4 and Mathlib; the
+standard-library checks above do not.
+
 ## Regenerate the figures and fixed-cap data
 
 Run the following from the repository root. The diagram script needs the

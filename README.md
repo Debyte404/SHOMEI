@@ -7,7 +7,8 @@
 SHOMEI uses a simple geometric test to rule out impossible matches before spending
 time fitting a pose. A Python experiment harness pairs a C11 solver with frozen
 FCGF point descriptors. The project also includes a [proof](docs/MATH.md) of
-a lower bound on the number of inconsistent matches.
+a lower bound on the number of inconsistent matches and a [Lean 4 formalization](lean/README.md)
+of the exact-arithmetic statements.
 
 ## Low-overlap registration
 
@@ -96,7 +97,8 @@ sampled triples as needed. The [C kernel](shomei/native/rigid_batch.c) fits and
 scores surviving poses. Six shortlist slots favor the forward score and six
 consider alternate descriptor matches. The solver reranks finalists using the
 top four target choices and tries one refit when time permits. The distance
-rule is provable. The sampling, ranking and refit policies are empirical.
+rule and certificate bounds are machine-checked in [Lean 4](lean/README.md) in
+exact real arithmetic. The sampling, ranking and refit policies are empirical.
 
 ## Explore the experiments
 
@@ -118,6 +120,10 @@ rule is provable. The sampling, ranking and refit policies are empirical.
   Open3D 0.20 correspondence RANSAC variants and FGR on the same matches and deadline.
   [Unseen scenes](docs/UNSEEN_SCENES.md) evaluate the pipeline on five 3DMatch
   training-split scenes with FPFH descriptors.
+- [Lean 4 formalization](lean/README.md) machine-checks 24 exact-arithmetic
+  theorems: the distance-conflict Proposition, clique-packing and collision
+  bounds, the combined witness, the skip rule and the sampling identities.
+  `scripts/check_lean.py` builds the project and checks axioms.
 
 ## Attribution
 
