@@ -40,7 +40,7 @@ falsifiers.
   claim of general registration accuracy.
 - The controlled Blender room (section 10) gives a readable two-view sanity
   check with an exact camera reference; native split shortlist reaches
-  0.74° / 0.0113 m vs 3.99° / 0.1415 m for mutual RANSAC on the same 768 FPFH
+  0.32° / 0.0174 m vs 0.95° / 0.0533 m for mutual RANSAC on the same 768 FPFH
   queries.
 
 ### 0.2 Corrections and superseded records
@@ -354,22 +354,23 @@ the standard-library verifiers above do not.
 ## 10. Controlled Blender room demonstration
 
 A simple textured room was built in Blender and photographed by two cameras at
-different angles: `1200 x 900` Cycles renders (`view_a.png`, `view_b.png`), with
-the exact camera relative pose as reference. Visible surface samples from each
-camera serve as the two point clouds (13,022 and 13,149 points, 2.5 mm synthetic
-noise); FPFH uses a 4 cm voxel, 0.10 m normals radius and 0.20 m feature radius.
-With 768 source queries, epsilon = 0.08 m, seed 42 and a 1 s demo budget:
+different angles: `2400 x 1800` Cycles renders at 256 samples (`view_a.png`,
+`view_b.png`), with the exact camera relative pose as reference. Visible
+surface samples from each camera serve as the two point clouds (13,026 and
+13,098 points, 2.5 mm synthetic noise); FPFH uses a 4 cm voxel, 0.10 m normals
+radius and 0.20 m feature radius. With 768 source queries, epsilon = 0.08 m,
+seed 42 and a 1 s demo budget:
 
 | Method | Rotation error | Translation error | Inliers | Pose |
 |---|---:|---:|---:|---|
-| Mutual RANSAC | 3.99° | 0.1415 m | 49 | passes |
-| SHOMEI native split shortlist | **0.74°** | **0.0113 m** | **53** | passes |
+| Mutual RANSAC | 0.95° | 0.0533 m | 47 | passes |
+| SHOMEI native split shortlist | **0.32°** | **0.0174 m** | **48** | passes |
 
-The mutual pool contains 403 queries; 35 mutual matches, 52 top-1 matches and
-106 top-4 shortlists are within 0.08 m of the reference match. The overlay board
+The mutual pool contains 406 matches; 37 mutual matches, 45 top-1 matches and
+96 top-4 shortlists are within 0.08 m of the reference match. The overlay board
 shows the exact reference pose and the SHOMEI estimate side by side on View B
-(4,838 reference and 4,844 estimate source points overlap the target cloud); the
-match board shows a spread subset of the 53 inliers, preferring same-object pairs
+(4,846 reference and 4,848 estimate source points overlap the target cloud); the
+match board shows a spread subset of the 48 inliers, preferring same-object pairs
 for readability. Full protocol, scene/material description and limits are in
 [BLENDER_ROOM.md](BLENDER_ROOM.md); the recorded report is
 [registration_report.json](../results/blender_room/registration_report.json).

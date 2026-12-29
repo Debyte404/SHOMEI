@@ -109,37 +109,40 @@ def soft_overlay(photo, target_points, source_points, K):
     target_uv = target_uv[target_z > 0.1]
     source_uv = source_uv[source_z > 0.1]
     image = np.asarray(photo.convert("RGB"), dtype=np.float64) / 255.0
+    # The render is natively 2400 x 1800; scale the dot footprint and opacity
+    # compensation with the image so the overlay stays readable at print size.
+    scale = w / 1200.0
     for uv, color, sigma, strength, alpha_max in (
-            (target_uv, CYAN, 1.5, 7.0, 0.42),
-            (source_uv, ORANGE, 1.5, 9.0, 0.68)):
+            (target_uv, CYAN, 2.3 * scale, 12.0 * scale * scale, 0.55),
+            (source_uv, ORANGE, 2.3 * scale, 16.0 * scale * scale, 0.82)):
         mask = splat((h, w), uv, sigma, strength, alpha_max)[..., None]
         image = image * (1.0 - mask) + color * mask
     return Image.fromarray((np.clip(image, 0, 1) * 255).astype(np.uint8))
 
 
-def make_board(title, subtitle, panels, out_path, cols=2, panel_size=(760, 570)):
+def make_board(title, subtitle, panels, out_path, cols=2, panel_size=(1040, 780)):
     pw, ph = panel_size
-    gap, margin, title_h, label_h = 20, 28, 86, 76
+    gap, margin, title_h, label_h = 24, 34, 104, 100
     rows = (len(panels) + cols - 1) // cols
     canvas = Image.new("RGB", (margin * 2 + cols * pw + gap * (cols - 1),
                                 title_h + rows * (ph + label_h) + gap * (rows - 1) + margin),
                        "white")
     draw = ImageDraw.Draw(canvas)
-    draw.text((margin, 12), title, fill=(18, 34, 48), font=font(30, True))
-    draw.text((margin, 52), subtitle, fill=(70, 90, 105), font=font(18))
+    draw.text((margin, 16), title, fill=(18, 34, 48), font=font(36, True))
+    draw.text((margin, 64), subtitle, fill=(70, 90, 105), font=font(22))
     for index, (image, label, color) in enumerate(panels):
         col, row = index % cols, index // cols
         x = margin + col * (pw + gap)
         y = title_h + row * (ph + label_h + gap)
         canvas.paste(image.resize((pw, ph), Image.LANCZOS), (x, y))
         lines = label.split("\n")
-        yy = y + ph + 12
+        yy = y + ph + 14
         for l_index, line in enumerate(lines):
-            fnt = font(21, l_index == 0)
+            fnt = font(27 if l_index == 0 else 23, l_index == 0)
             bbox = draw.textbbox((0, 0), line, font=fnt)
             draw.text((x + (pw - (bbox[2] - bbox[0])) / 2, yy), line,
                       fill=color, font=fnt)
-            yy += 27
+            yy += 33
     canvas.save(out_path)
     print("saved", out_path, canvas.size)
 
@@ -282,8 +285,10 @@ def main():
         "Cyan = target cloud (View B); orange = source cloud from View A transformed by the pose. "
         "Reference = exact Blender camera relative pose.",
         [
-            (photo_a, "(a) View A - source RGB\n1200 x 900 Cycles render", (18, 34, 48)),
-            (photo_b, "(b) View B - target RGB\n1200 x 900 Cycles render", (18, 34, 48)),
+            (photo_a, f"(a) View A - source RGB\n{meta['width']} x {meta['height']} Cycles render",
+             (18, 34, 48)),
+            (photo_b, f"(b) View B - target RGB\n{meta['width']} x {meta['height']} Cycles render",
+             (18, 34, 48)),
             (reference_overlay,
              f"(c) Reference pose overlay on View B\n{reference_n} overlapping source points", (70, 90, 105)),
             (estimate_overlay,
@@ -342,61 +347,63 @@ def main():
             last = uv_a[chosen[-1]]
             dists = [np.linalg.norm(uv_a[i] - last) for i in remaining]
             chosen.append(remaining.pop(int(np.argmax(dists))))
-    left = photo_a.resize((900, 675), Image.LANCZOS).convert("RGBA")
-    right = photo_b.resize((900, 675), Image.LANCZOS).convert("RGBA")
-    gap = 150
-    header = 86
-    footer = 66
-    canvas = Image.new("RGB", (900 * 2 + gap + 48, header + 675 + footer), "white")
-    canvas.paste(left.convert("RGB"), (24, header))
-    canvas.paste(right.convert("RGB"), (24 + 900 + gap, header))
+    mw, mh, mgap = 1200, 900, 180
+    header, footer = 104, 78
+    left = photo_a.resize((mw, mh), Image.LANCZOS).convert("RGBA")
+    right = photo_b.resize((mw, mh), Image.LANCZOS).convert("RGBA")
+    canvas = Image.new("RGB", (mw * 2 + mgap + 60, header + mh + footer), "white")
+    canvas.paste(left.convert("RGB"), (30, header))
+    canvas.paste(right.convert("RGB"), (30 + mw + mgap, header))
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    green = (86, 230, 125, 235)
-    amber = (255, 176, 70, 235)
-    for rank, idx in enumerate(chosen):
-        pa = np.array([24 + uv_a[idx, 0] * 900 / meta["width"],
-                       header + uv_a[idx, 1] * 675 / meta["height"]])
-        pb = np.array([24 + 900 + gap + uv_b[idx, 0] * 900 / meta["width"],
-                       header + uv_b[idx, 1] * 675 / meta["height"]])
+    green = (86, 230, 125, 240)
+    amber = (255, 176, 70, 240)
+    for idx in chosen:
+        pa = np.array([30 + uv_a[idx, 0] * mw / meta["width"],
+                       header + uv_a[idx, 1] * mh / meta["height"]])
+        pb = np.array([30 + mw + mgap + uv_b[idx, 0] * mw / meta["width"],
+                       header + uv_b[idx, 1] * mh / meta["height"]])
         color = green if residuals_ref[idx] <= args.epsilon else amber
-        draw.line([tuple(pa), tuple(pb)], fill=(25, 45, 55, 150), width=5)
-        draw.line([tuple(pa), tuple(pb)], fill=color, width=2)
+        draw.line([tuple(pa), tuple(pb)], fill=(25, 45, 55, 155), width=7)
+        draw.line([tuple(pa), tuple(pb)], fill=color, width=3)
         for point in (pa, pb):
-            draw.ellipse((point[0] - 6, point[1] - 6, point[0] + 6, point[1] + 6),
-                         fill=color, outline=(255, 255, 255, 230), width=2)
+            draw.ellipse((point[0] - 8, point[1] - 8, point[0] + 8, point[1] + 8),
+                         fill=color, outline=(255, 255, 255, 235), width=3)
     composed = Image.alpha_composite(canvas.convert("RGBA"), layer).convert("RGB")
     draw = ImageDraw.Draw(composed)
-    draw.text((28, 12), "What SHOMEI tracks: inlier feature matches between View A and View B",
-              fill=(18, 34, 48), font=font(27, True))
-    draw.text((28, 49), f"Showing {len(chosen)} of {len(inlier_idx)} inlier queries from the "
+    draw.text((32, 16), "What SHOMEI tracks: inlier feature matches between View A and View B",
+              fill=(18, 34, 48), font=font(34, True))
+    draw.text((32, 60), f"Showing {len(chosen)} of {len(inlier_idx)} inlier queries from the "
                         f"split-shortlist fit (same-object pairs where available; "
                         f"green = within 8 cm of reference; amber = not).",
-              fill=(70, 90, 105), font=font(17))
-    draw.text((24, header + 675 + 15), "(a) View A - source   |   matched 3D points reprojected into both camera views",
-              fill=(18, 34, 48), font=font(18, True))
-    draw.text((24 + 900 + gap, header + 675 + 15), "(b) View B - target",
-              fill=(18, 34, 48), font=font(18, True))
+              fill=(70, 90, 105), font=font(21))
+    draw.text((30, header + mh + 18), "(a) View A - source   |   matched 3D points reprojected into both camera views",
+              fill=(18, 34, 48), font=font(23, True))
+    draw.text((30 + mw + mgap, header + mh + 18), "(b) View B - target",
+              fill=(18, 34, 48), font=font(23, True))
     composed.save(out / "matches_board.png")
     print("saved", out / "matches_board.png")
+    print("chosen matches:", len(chosen), "amber:",
+          sum(residuals_ref[i] > args.epsilon for i in chosen))
 
     # Clean two-panel version for the paper (no title/footer; caption carries it).
-    pw, ph, pgap = 900, 675, 140
-    clean = Image.new("RGB", (pw * 2 + pgap + 48, ph + 36), "white")
-    clean.paste(photo_a.resize((pw, ph), Image.LANCZOS), (24, 18))
-    clean.paste(photo_b.resize((pw, ph), Image.LANCZOS), (24 + pw + pgap, 18))
+    pw, ph, pgap = 1200, 900, 180
+    clean = Image.new("RGB", (pw * 2 + pgap + 60, ph + 40), "white")
+    clean.paste(photo_a.resize((pw, ph), Image.LANCZOS), (30, 20))
+    clean.paste(photo_b.resize((pw, ph), Image.LANCZOS), (30 + pw + pgap, 20))
     layer = Image.new("RGBA", clean.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
     for idx in chosen:
-        pa = np.array([24 + uv_a[idx, 0] * pw / meta["width"], 18 + uv_a[idx, 1] * ph / meta["height"]])
-        pb = np.array([24 + pw + pgap + uv_b[idx, 0] * pw / meta["width"],
-                       18 + uv_b[idx, 1] * ph / meta["height"]])
+        pa = np.array([30 + uv_a[idx, 0] * pw / meta["width"],
+                       20 + uv_a[idx, 1] * ph / meta["height"]])
+        pb = np.array([30 + pw + pgap + uv_b[idx, 0] * pw / meta["width"],
+                       20 + uv_b[idx, 1] * ph / meta["height"]])
         color = green if residuals_ref[idx] <= args.epsilon else amber
-        draw.line([tuple(pa), tuple(pb)], fill=(25, 45, 55, 145), width=5)
-        draw.line([tuple(pa), tuple(pb)], fill=color, width=2)
+        draw.line([tuple(pa), tuple(pb)], fill=(25, 45, 55, 155), width=7)
+        draw.line([tuple(pa), tuple(pb)], fill=color, width=3)
         for point in (pa, pb):
-            draw.ellipse((point[0] - 6, point[1] - 6, point[0] + 6, point[1] + 6),
-                         fill=color, outline=(255, 255, 255, 230), width=2)
+            draw.ellipse((point[0] - 8, point[1] - 8, point[0] + 8, point[1] + 8),
+                         fill=color, outline=(255, 255, 255, 235), width=3)
     Image.alpha_composite(clean.convert("RGBA"), layer).convert("RGB").save(out / "matches_clean.png")
     print("saved", out / "matches_clean.png")
     print("overlap points for overlay: reference", reference_n, "estimate", estimate_n)

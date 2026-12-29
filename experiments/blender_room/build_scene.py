@@ -9,8 +9,9 @@ The scene is intentionally simple to read: warm wood floor, teal wainscot,
 patterned rug, walnut console, striped ceramic vase, colourful books, framed
 geometric print, mustard armchair, plant and a window as the key light. Two
 cameras view the same corner from different angles. The script renders the two
-RGB views, saves the blend file, and exports visible surface samples from each
-camera as point clouds with the exact ground-truth relative camera pose.
+2400 x 1800 RGB views, saves the blend file, and exports visible surface
+samples from each camera as point clouds with the exact ground-truth relative
+camera pose.
 """
 from __future__ import annotations
 
@@ -31,9 +32,9 @@ TEX = HERE / "textures"
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", type=Path, default=ROOT / "results" / "blender_room")
-parser.add_argument("--samples", type=int, default=96)
-parser.add_argument("--width", type=int, default=1200)
-parser.add_argument("--height", type=int, default=900)
+parser.add_argument("--samples", type=int, default=256)
+parser.add_argument("--width", type=int, default=2400)
+parser.add_argument("--height", type=int, default=1800)
 parser.add_argument("--draft", action="store_true")
 args = parser.parse_args(argv)
 OUT = args.output.resolve()
@@ -700,7 +701,11 @@ if not args.draft:
         ok = z > 0.25
         uv = np.zeros((len(pc), 2))
         uv[ok] = np.column_stack((fx * pc[ok, 0] / z[ok] + K[0][2], fy * pc[ok, 1] / z[ok] + K[1][2]))
-        ok &= (uv[:, 0] >= 2) & (uv[:, 0] < width - 2) & (uv[:, 1] >= 2) & (uv[:, 1] < height - 2)
+        # Keep the same angular border margin as the original 1200 x 900 sampling,
+        # so increasing render resolution does not change the sampled cloud.
+        margin_x, margin_y = width * (2.0 / 1200.0), height * (2.0 / 900.0)
+        ok &= ((uv[:, 0] >= margin_x) & (uv[:, 0] < width - margin_x)
+               & (uv[:, 1] >= margin_y) & (uv[:, 1] < height - margin_y))
         origin = Vector(t_wc)
         keep = []
         # Ray cast only points inside the frustum and within a sensible depth range.

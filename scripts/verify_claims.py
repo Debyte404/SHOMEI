@@ -390,6 +390,10 @@ def check_blender_room(claims):
     if (settings["queries"] != 768 or settings["voxel"] != 0.04
             or settings["epsilon"] != 0.08 or settings["seed"] != 42):
         fail("C19: Blender-room protocol settings changed")
+    if report["width"] != 2400 or report["height"] != 1800:
+        fail("C19: Blender-room render resolution changed")
+    if report["raw_cloud_points"] != {"a": 13026, "b": 13098}:
+        fail("C19: Blender-room cloud sizes changed")
     reference = report["reference_pose"]
     R_ref, t_ref = reference["R"], reference["t"]
     errors = {}

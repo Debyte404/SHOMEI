@@ -128,8 +128,8 @@ exact real arithmetic. The sampling, ranking and refit policies are empirical.
   bounds, the combined witness, the skip rule and the sampling identities.
   `scripts/check_lean.py` builds the project and checks axioms.
 - [Controlled Blender room demo](docs/BLENDER_ROOM.md) renders a simple textured
-  room from two angles and overlays SHOMEI's registration on the real cycles
-  renders (native split shortlist 0.74° / 0.0113 m on 768 FPFH queries).
+  room from two angles at 2400 x 1800 and overlays SHOMEI's registration on the
+  Cycles renders (native split shortlist 0.32° / 0.0174 m on 768 FPFH queries).
 
 ## Attribution
 

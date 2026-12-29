@@ -40,7 +40,7 @@ different conditions, not universal rankings.
 | Zero deadline misses or hard deadline | **Not claimed** | One split miss (4.745 ms) and one per matched policy in 7,536 calls; soft target on a general-purpose OS |
 | Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
 | Generalization / blind test | **Not claimed** | Seven scenes reused during development; Open3D/unseen checks have separate caveats (24 threads / different scoring; FPFH not FCGF, training scenes) |
-| Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.74° / 0.0113 m vs mutual 3.99° / 0.1415 m; no real-sensor or 2.9 ms deadline claim |
+| Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.32° / 0.0174 m vs mutual 0.95° / 0.0533 m; no real-sensor or 2.9 ms deadline claim |
 | Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
 
 ## Code and evidence audit

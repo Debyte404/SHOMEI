@@ -26,12 +26,12 @@ whether the estimated pose is correct.
   built by `experiments/blender_room/build_scene.py`.
 - **Views:** Camera A at `(-1.62, -2.06, 1.57)` metres looking toward the
   console/chair corner; Camera B at `(1.76, -1.72, 1.62)` looking back across
-  the same corner from the other side. Both render at 1200 x 900 with Cycles
-  (128 samples, denoise, OptiX GPU) and share the same room, lights and
+  the same corner from the other side. Both render at 2400 x 1800 with Cycles
+  (256 samples, denoise, OptiX GPU) and share the same room, lights and
   materials.
 - **Point clouds:** for each camera, visible surface samples are drawn from the
   evaluated scene meshes and ray-cast for visibility (2.5 mm Gaussian noise).
-  This gives 13,022 points in View A and 13,149 in View B. The exact relative
+  This gives 13,026 points in View A and 13,098 in View B. The exact relative
   camera pose from Blender is the reference; no ICP is used for the benchmark
   result or the overlay poses. (The photos were already rendered from Blender
   cameras; points are in those camera frames.)
@@ -45,23 +45,23 @@ whether the estimated pose is correct.
 
 | Method | Rotation error | Translation error | Inliers | Pose |
 |---|---:|---:|---:|---|
-| Mutual-neighbor RANSAC | 3.99 deg | 0.1415 m | 49 | passes (15 deg / 0.30 m) |
-| SHOMEI native split shortlist + refit | **0.74 deg** | **0.0113 m** | **53** | passes |
+| Mutual-neighbor RANSAC | 0.95 deg | 0.0533 m | 47 | passes (15 deg / 0.30 m) |
+| SHOMEI native split shortlist + refit | **0.32 deg** | **0.0174 m** | **48** | passes |
 
-The exact relative pose was recovered to sub-degree / centimetre accuracy (0.74°,
-0.0113 m) by
-the native split shortlist on this controlled pair. Both methods pass the pose
-tolerance; the native result is much closer to the reference and takes 354
-fitted/scored hypotheses in the recorded run. Of 403 mutual matches, 35 land
-within 8 cm of the reference-matched 3D point; 52 of all top-1 matches and 106
-of the top-4 shortlists contain a reference-consistent match, so the problem is
-not a trivial identity alignment. The two bottom panels of the registration
-board use the same cyan/orange convention: cyan is the target cloud (View B),
-orange is the source cloud from View A transformed by the pose; reference and
-SHOMEI overlays are visually almost indistinguishable. The match board shows a
-spatially spread subset of the 53 inlier queries, preferring same-object pairs
-for readability; object labels and the reference pose are used only to choose
-and colour the illustration, not by the solver.
+The exact relative pose was recovered to sub-degree / centimetre accuracy (0.32°,
+0.0174 m) by the native split shortlist on this controlled pair. Both methods
+pass the pose tolerance; the native result is much closer to the reference and
+takes 462 fitted/scored hypotheses in the recorded run. Of 406 mutual matches,
+37 land within 8 cm of the reference-matched 3D point; 45 of all top-1 matches
+and 96 of the top-4 shortlists contain a reference-consistent match, so the
+problem is not a trivial identity alignment. The two bottom panels of the
+registration board use the same cyan/orange convention: cyan is the target cloud
+(View B), orange is the source cloud from View A transformed by the pose;
+reference and SHOMEI overlays are visually almost indistinguishable. The match
+board shows a spatially spread subset of the 48 inlier queries, preferring
+same-object pairs for readability; all 20 shown matches are within the reference
+tolerance. Object labels and the reference pose are used only to choose and
+colour the illustration, not by the solver.
 
 ## Limits
 

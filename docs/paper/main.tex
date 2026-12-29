@@ -65,7 +65,7 @@ failures with frozen descriptors and a CPU verifier. A distance test rules out m
 inconsistent matches, and vertex-disjoint cliques of the resulting conflict graph give a
 deterministic lower bound on the number of outliers. The exact real-arithmetic statement is
 formalized in Lean 4. A controlled two-view rendered-room check recovers a known reference camera
-pose to $0.74^\circ$ and 0.0113 m. With a cap of 256 fits, screening raises the fraction of trials generating
+pose to $0.32^\circ$ and 0.0174 m. With a cap of 256 fits, screening raises the fraction of trials generating
 a correct pose from 52.97\% to 70.20\%. Expanding a forward shortlist from three slots to twelve
 retains a correct pose in 235 additional trials, with just 12 net additional successes after
 reranking and refitting. In a matched native timing experiment on 1,256 3DLoMatch pairs, screening
@@ -595,15 +595,15 @@ To complement the reused scan scenes with a readable controlled example, we buil
 textured room in Blender 5.3. It has an oak floor, teal wainscot, patterned rug, walnut console
 with a striped ceramic vase, books, lamp, mustard armchair, plant and framed geometric print;
 materials use image albedo and generated normal maps, lit by a window key, cool fill and warm table
-lamp. Two $1200\times900$ Cycles views from different angles (Figure~\ref{fig:room}) form a
+lamp. Two $2400\times1800$ Cycles views at 256 samples from different angles (Figure~\ref{fig:room}) form a
 two-scan registration problem with an exact Blender camera pose as reference.
 
-Visible surface samples from each camera form point clouds of 13,022 and 13,149 points with 2.5 mm
+Visible surface samples from each camera form point clouds of 13,026 and 13,098 points with 2.5 mm
 synthetic noise. Open3D FPFH descriptors (4 cm voxel, 0.10 m normals, 0.20 m feature radius) yield
-403 mutual matches among 768 source queries; 52 top-1 matches and 106 top-4 shortlists contain a
+406 mutual matches among 768 source queries; 45 top-1 matches and 96 top-4 shortlists contain a
 match within 0.08 m of the reference-consistent 3D match. On the same queries and 0.08 m
-tolerance, mutual-neighbor RANSAC returns $3.99^\circ$ / 0.1415 m with 49 inliers, while the
-native split shortlist returns $0.74^\circ$ / 0.0113 m with 53 inliers in a 1 s demo budget; both
+tolerance, mutual-neighbor RANSAC returns $0.95^\circ$ / 0.0533 m with 47 inliers, while the
+native split shortlist returns $0.32^\circ$ / 0.0174 m with 48 inliers in a 1 s demo budget; both
 pass the $15^\circ$ / 0.30 m pose criterion. Figure~\ref{fig:room} overlays the source cloud on the
 target view using the reference and estimated poses; Figure~\ref{fig:room-matches} shows a spread
 subset of the inlier correspondences projected into both views. This controlled check tests the
@@ -614,11 +614,11 @@ timing claim.
 \centering
 \includegraphics[width=.86\textwidth]{room_check.png}
 \caption{Controlled Blender room check. (a) Source view A and (b) target view B are
-$1200\times900$ Cycles renders of the same simple textured room. (c) Source cloud transformed by
+$2400\times1800$ Cycles renders at 256 samples of the same simple textured room. (c) Source cloud transformed by
 the exact Blender camera pose and (d) by the native split shortlist, overlaid on view B. Cyan is
 the target cloud and orange the transformed source cloud. The estimate has
-$0.74^\circ$ / 0.0113 m error (53 inliers) vs $3.99^\circ$ / 0.1415 m for mutual RANSAC
-(49 inliers).}
+$0.32^\circ$ / 0.0174 m error (48 inliers) vs $0.95^\circ$ / 0.0533 m for mutual RANSAC
+(47 inliers).}
 \label{fig:room}
 \end{figure*}
 
@@ -626,10 +626,10 @@ $0.74^\circ$ / 0.0113 m error (53 inliers) vs $3.99^\circ$ / 0.1415 m for mutual
 \centering
 \includegraphics[width=.94\textwidth]{room_matches.png}
 \caption{What the split shortlist tracks in the controlled room. A spread subset of 20 inlier
-queries from the 53 inlier matches is reprojected into View A (left) and View B (right) and
-joined. Green matches are within 8 cm of the reference-consistent 3D match; an orange match is an
-estimate inlier outside that reference tolerance. Object labels and reference positions are used
-only to choose and colour this illustration, not by the solver.}
+queries from the 48 inlier matches is reprojected into View A (left) and View B (right) and
+joined. All shown matches are green: within 8 cm of the reference-consistent 3D match (an orange
+match would mark an estimate inlier outside that tolerance). Object labels and reference positions
+are used only to choose and colour this illustration, not by the solver.}
 \label{fig:room-matches}
 \end{figure*}
 

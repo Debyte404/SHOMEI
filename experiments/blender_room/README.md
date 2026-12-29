@@ -11,13 +11,15 @@ the materials have distinct textures, normal maps and lighting.
   `textures/` (oak floor, walnut, geometric rug, mustard/teal fabrics, striped
   vase, geometric print, plaster).
 - `build_scene.py` — builds the room in Blender 5.3, renders `view_a.png` and
-  `view_b.png` at 1200 x 900 with Cycles, saves `room.blend`, writes
-  `scene_meta.json`, and samples visible surfaces from each camera into
+  `view_b.png` at 2400 x 1800 with Cycles (256 samples), saves `room.blend`,
+  writes `scene_meta.json`, and samples visible surfaces from each camera into
   `cloud_a.npz` / `cloud_b.npz` (2.5 mm synthetic measurement noise).
 - `register_views.py` — computes FPFH features (4 cm voxel, 0.10 m normals,
   0.20 m FPFH radius), matches up to 768 source queries to the four best target
   choices, runs the mutual-neighbor baseline and SHOMEI's native split
   shortlist, and writes the overlay boards and `registration_report.json`.
+- `make_paper_figures.py` — composites the clean paper figures from the saved
+  renders and overlays.
 
 ## Run
 
@@ -26,7 +28,7 @@ From the repository root (Windows path to Blender shown for this machine):
 ```powershell
 .\.venv\Scripts\python.exe experiments\blender_room\make_textures.py
 & 'E:\SteamLibrary\steamapps\common\Blender\blender.exe' --background --factory-startup `
-    --python experiments\blender_room\build_scene.py -- --output results\blender_room --samples 128
+    --python experiments\blender_room\build_scene.py -- --output results\blender_room --samples 256
 .\.venv\Scripts\python.exe experiments\blender_room\register_views.py `
     --input results\blender_room --output results\blender_room
 ```

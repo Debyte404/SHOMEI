@@ -26,4 +26,4 @@ executable authorities; update this table whenever one of those changes.
 | C16 | Unseen-scene FPFH transfer check | native 32.00% (624/1,950), fast filter 10.10% (197/1,950), mutual 5.95% (116/1,950); late 2/415/8 | EVIDENCE 8 |
 | C17 | Lean 4 formalization | 24 theorems; no sorry/admit/user axiom; standard axioms only; scripts/check_lean.py prints LEAN OK | EVIDENCE 2, 9 |
 | C18 | Certificate bound violations | 0 reference or fitted inlier violations across 7,119 maps | EVIDENCE 6 |
-| C19 | Controlled Blender room two-view registration | native split shortlist 0.74° / 0.0113 m; mutual 3.99° / 0.1415 m; both pass; 53 vs 49 inliers; 768 queries, 0.08 m tolerance | EVIDENCE 10 |
+| C19 | Controlled Blender room two-view registration | native split shortlist 0.32° / 0.0174 m; mutual 0.95° / 0.0533 m; both pass; 48 vs 47 inliers; 768 queries, 0.08 m tolerance | EVIDENCE 10 |
