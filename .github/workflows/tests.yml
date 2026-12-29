@@ -27,6 +27,7 @@ jobs:
           python -m scripts.verify_open3d_calibration
           python -m scripts.verify_external_baseline
           python -m scripts.verify_unseen_scenes
+          python -m scripts.verify_claims
       - name: Install the core package
         run: python -m pip install .
       - name: Build the native scorer

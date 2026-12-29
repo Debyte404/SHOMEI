@@ -8,7 +8,10 @@ SHOMEI uses a simple geometric test to rule out impossible matches before spendi
 time fitting a pose. A Python experiment harness pairs a C11 solver with frozen
 FCGF point descriptors. The project also includes a [proof](docs/MATH.md) of
 a lower bound on the number of inconsistent matches and a [Lean 4 formalization](lean/README.md)
-of the exact-arithmetic statements.
+of the exact-arithmetic statements. Current claims are indexed in
+[CLAIMS.md](docs/CLAIMS.md), measured in [EVIDENCE.md](docs/EVIDENCE.md), and
+audited in [CRITIQUE.md](docs/CRITIQUE.md); [docs/README.md](docs/README.md)
+maps the record.
 
 ## Low-overlap registration
 

@@ -1,0 +1,388 @@
+# EVIDENCE - measured results for SHOMEI
+
+This is the central evidence record for the SHOMEI paper and the follow-up
+studies. Every number in [CLAIMS.md](CLAIMS.md) points to a section here.
+The detailed experiment documents remain the authority for protocol and
+interpretation; this file gives the current position, the result files, and the
+commands that check the records.
+
+The machine for the recorded runs is an Intel Core i7-14650HX with an NVIDIA
+RTX 4060 Laptop GPU, Windows x64, Python 3.12, NumPy 2.5.5, PyTorch 2.10.0 with
+CUDA 13.0, and a C11 library compiled with MSVC `/O2 /fp:precise`. The follow-up
+external baseline also uses Open3D 0.20.0. The Lean development uses Lean
+4.37.0-rc2 and Mathlib v4.37.0-rc2.
+
+Read [CRITIQUE.md](CRITIQUE.md) before using the headline numbers: it records
+the assumptions, the things the experiments do not establish, and the open
+falsifiers.
+
+## 0. Current position
+
+### 0.1 What is supported
+
+- The distance-conflict certificate is proved in exact real arithmetic and
+  machine-checked in Lean 4 (`lean/`). On 7,119 candidate maps, 0 reference or
+  fitted inlier counts exceeded the clique bound.
+- On the reused seven-scene 3DLoMatch split, screening raises the fraction of
+  trials generating a correct pose at a 256-fit cap from 52.97% to 70.20% and
+  raises on-time success in the matched native timing experiment from 42.06% to
+  50.85% at the same twelve-slot retention.
+- Retention and selection separate: twelve forward slots retain 235 more
+  successful options than three slots, but final refit changes by only 12
+  trials. The split shortlist has a slightly higher pre-refit winner count
+  (1,861 vs 1,855) and an essentially tied post-refit count (1,956 vs 1,957).
+- The timed split shortlist reaches 51.54% on-time success vs 40.78% for
+  mutual RANSAC under the same matches, pools, seeds and 2.9 ms verification
+  deadline. This is a whole-pipeline comparison, not an isolated component
+  effect.
+- The Open3D external solver baseline and the unseen-scene FPFH check are
+  recorded separately below. They test transfer of the protocol, not a new
+  claim of general registration accuracy.
+
+### 0.2 Corrections and superseded records
+
+- An earlier shared-input comparison (`results/paired_768`,
+  `results/paired_768_replay`) gave 51.94% for the split shortlist with two
+  deadline misses vs 40.98% for mutual RANSAC. The input-validation pass
+  produced the 51.54% result in [PAIRED_RESULTS.md](PAIRED_RESULTS.md); the
+  earlier record is retained but is not the current headline.
+- The earlier shortlist study observed 52.04% with zero misses
+  ([SHORTLIST_EXPANSION.md](SHORTLIST_EXPANSION.md)). Repeated timing changes
+  individual outcomes; the current record reports one missed deadline in 7,536
+  calls and makes no zero-miss guarantee.
+- The two Open3D development-calibration passes alone recommend different
+  edge-length caps (4096 vs 3584). The frozen held-out caps are the pooled
+  choice 20 / 4096 / 5120; see section 7.1.
+- The total-system Python comparison and the matched native comparison are
+  different experiments: the discussion reports 51.59%/51.49% for the initial
+  split system passes and 50.88%/49.89% for the matched native split passes.
+  Only the matched native controls isolate screening.
+- No paper claim has been formally withdrawn. Superseded runs remain in
+  `results/` so the history is visible rather than silently overwritten.
+
+### 0.3 Limits
+
+These limits apply unless a later check explicitly removes them:
+
+- The seven held-out scenes were inspected repeatedly during development; the
+  evaluation is not blind generalization. Pairs share fragments and scenes
+  contribute unequal counts.
+- The pose criterion (15 degrees, 0.30 m) and 2.9 ms CPU verification timer
+  differ from the official 3DMatch registration-recall protocol. The timer is a
+  soft target on a general-purpose OS, not a hard real-time guarantee.
+- Matching is outside the 2.9 ms timer. Feature loading and descriptor matching
+  are reported separately, starting from cached features.
+- The certificate counts outliers of the supplied tentative correspondences
+  under a single rigid motion and a residual bound. It does not establish that
+  the returned pose is the true physical transform; symmetry counterexamples
+  remain.
+- The Lean formalization covers exact real arithmetic and the stated idealised
+  model. The floating-point guard `64u max(...)`, greedy tightness, the Python/C
+  implementation and timing measurements are not machine-checked.
+- The external solver comparison is specific to this host, thread settings,
+  correspondence inputs and calibrated iteration caps. It is not a general
+  ranking of registration libraries.
+- The unseen-scene check uses Open3D FPFH descriptors on 3DMatch training-split
+  scenes because the published FCGF archive covers only the test scenes. It is
+  a scene-and-descriptor transfer check, not an FCGF replication.
+- Every experiment uses one descriptor family (FCGF, or FPFH for the unseen
+  check), indoor RGB-D scenes, and a 0.10 m residual tolerance.
+
+## 1. Protocol and scope
+
+Common inputs for the 768-query experiments:
+
+- 1,256 held-out 3DLoMatch pairs from seven scenes, plus RedKitchen (525 pairs)
+  as the development scene. The pair lists and frozen FCGF descriptors are from
+  the SC2-PCR++ archive with PREDATOR metadata.
+- Three seeds (42, 43, 44), two timing passes, up to 768 source queries, up to
+  5,000 target points, epsilon = 0.10 m, deadline = 2.9 ms. Four pairs have fewer
+  than 768 queries.
+- All methods in a trial share forward matches and mutual seed pools. Shortlist
+  methods also see the next three descriptor choices. Reference transforms are
+  used only for evaluation.
+- Success requires rotation error <= 15 degrees, translation error <= 0.30 m and
+  verification time <= 2.9 ms. Missing or late poses remain in the denominator.
+
+Protocol details and reproduction commands are in
+[PAIRED_RESULTS.md](PAIRED_RESULTS.md) and
+[FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md).
+
+## 2. Mathematical certificate and Lean formalization
+
+The conflict test and clique-packing bound are in
+[MATH.md](MATH.md) and Section 3 of the paper. The exact real-arithmetic
+statements are formalized in Lean 4 under `lean/`; the source is
+[lean/README.md](../lean/README.md). The Lean source does not use `sorry`,
+`admit` or user-defined axioms, and every theorem depends only on Lean's
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The development
+has 24 theorems, including the distance-conflict implication, rigid inlier
+upper bound, residual certificate bound, collision floor, combined witness,
+incumbent skip rule, ordered-triple counts and conditional sampling fraction.
+
+Verification:
+
+```sh
+python scripts/check_lean.py
+```
+
+The script runs `lake build` in `lean/` and prints `LEAN OK`. The Lean
+formalization proves statements in real arithmetic; it does not prove the
+floating-point implementation or empirical results. The empirical bound audit
+is in section 6.
+
+## 3. Fixed-fit-cap experiment
+
+Record: [paper/fixed_work.csv](paper/fixed_work.csv) (3,768 rows: 1,256 pairs x
+3 seeds). Protocol: [paper/README.md](paper/README.md#check-the-measurements).
+Verification: `python -m docs.paper.tools.check`.
+
+### 3.1 Generation
+
+With the same native solver and forward score, screening at a 256-fit cap
+increases the number of trials generating at least one correct pose from
+1,996/3,768 = 52.97% to 2,645/3,768 = 70.20%. The screened search reached the
+fit cap in 3,762 of 3,768 trials and attempted 964,074 fits (964,035 valid
+poses), with a median of 3,292.5 raw draws per trial.
+
+The forward winner's success count rises from 1,409 to 1,791: 497 trials
+recovered, 115 lost, +10.14 percentage points (382 net trials).
+
+### 3.2 Retention and selection
+
+| Policy | Any correct | S winner | After refit |
+|---|---:|---:|---:|
+| 3 forward slots | 2,115 (56.13%) | 1,845 | 1,945 |
+| 12 forward slots | 2,350 (62.37%) | 1,855 | 1,957 |
+| 6 forward + 6 alternate (split) | 2,312 | 1,861 | 1,956 |
+
+Twelve slots preserve 235 more successful options than three, but only 10 more
+S winners and 12 more post-refit successes. Of the 2,645 screened trials
+generating a correct pose, 530 lose every correct pose before the three-slot
+list; twelve slots reduce that to 295. The split policy's reassignment step
+converts 113 failures into successes and loses 18. See the paper and
+[PAIRED_RESULTS.md](PAIRED_RESULTS.md) for interpretation.
+
+## 4. Timed 768-query experiment
+
+Records: [review_768 report](../results/review_768/report.json),
+[review_768_replay report](../results/review_768_replay/report.json), and their
+per-trial compressed CSVs. Verification:
+`python -m scripts.verify_paired_results`.
+
+### 4.1 Pooled result
+
+Each method has 7,536 calls (1,256 pairs x 3 seeds x 2 passes). Times in
+milliseconds; medians pool both passes.
+
+| Method | On time | Rate | Late | Median | Max | Match + verify |
+|---|---:|---:|---:|---:|---:|---:|
+| Mutual RANSAC | 3,073 | 40.78% | 19 | 2.363 | 4.893 | 6.856 |
+| Fast geometric filter | 3,697 | 49.06% | 19 | 2.360 | 5.630 | 6.830 |
+| Certificate refit | 3,659 | 48.55% | 115 | 2.515 | 4.514 | 7.003 |
+| Native filter | 3,669 | 48.69% | 0 | 1.115 | 2.565 | 5.601 |
+| Native single winner | 3,719 | 49.35% | 0 | 1.163 | 2.080 | 5.652 |
+| Native three finalists | 3,731 | 49.51% | 0 | 1.193 | 2.480 | 5.695 |
+| Native split shortlist + refit | 3,884 | 51.54% | 1 | 1.088 | 4.745 | 5.606 |
+
+The split shortlist gains 1,022 trials and loses 211 against mutual (811 net,
++10.76 percentage points). The lone overrun is Hotel UC pair 16 -> 50, seed 42,
+pass 1: search 0.723 ms, refit 3.973 ms, total 4.745 ms, and the estimate also
+failed the pose criterion. Pass rates differ slightly (51.59% and 51.49%);
+aggregate rates and medians are the meaningful comparison.
+
+### 4.2 Pair and scene breakdown
+
+Scene gains range from 4.40 to 14.88 percentage points (equal-scene weighting
+10.09; trial-weighted 10.76; leave-one-scene-out 9.53-11.81). Across six calls
+per pair, the split method wins on 323 pairs, ties on 869 and loses on 64; it
+succeeds six times on 537 pairs vs 365 for mutual, and both fail all six calls
+on 491 pairs. See `by_scene` in the reports and paper Figure 2 /
+[PAIRED_RESULTS.md](PAIRED_RESULTS.md).
+
+### 4.3 Pose thresholds
+
+Rescoring the saved split errors gives 19.57% / 40.96% / 51.54% on-time success
+at joint tolerances (5 deg, 0.10 m), (10 deg, 0.20 m), (15 deg, 0.30 m).
+Tightening only translation to 0.10 m at 15 deg leaves 1,566 calls (20.78%);
+tightening only rotation to 5 deg at 0.30 m leaves 2,764 (36.68%). The primary
+criterion remains the 15 deg / 0.30 m row.
+
+## 5. Matched native timing
+
+Records: [native_review report](../results/native_review/report.json),
+[native_review_replay report](../results/native_review_replay/report.json),
+and compressed per-trial CSVs. Verification:
+`python -m docs.paper.tools.check`.
+
+All six policies in the report share the native kernel, schedule, margins and
+alternate reassignment. The paper table uses the four matched native policies:
+
+| Screen | Retention | On time | Rate | Scored | Median (ms) | Max (ms) | Late |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Off | 12 forward | 3,170 | 42.06% | 358 | 1.125 | 3.238 | 1 |
+| On | 3 forward | 3,834 | 50.88% | 276 | 1.045 | 3.239 | 1 |
+| On | 12 forward | 3,832 | 50.85% | 275 | 1.112 | 3.201 | 1 |
+| On | 6 forward + 6 alternate | 3,797 | 50.38% | 251 | 1.126 | 2.940 | 1 |
+
+Screening with twelve-slot retention gains 872 calls and loses 210, moving
+the pooled on-time count from 3,170 to 3,832 (+662 net, +8.78 percentage
+points). The split list vs twelve forward slots gains 97 and loses 132; its
+timed rate is lower in both passes, and the fixed-cap near-tie gives no
+evidence that split retention improves on a forward list with the same final
+refit. The discussion's 50.88%/49.89% are the two passes of the matched split
+policy; they are not a separate claim.
+
+## 6. Fragment bound audit and failure audit
+
+Records: [fragment held-out candidates](../results/fragment_heldout_full/candidates.csv),
+[fragment report](../results/fragment_heldout_full/report.json),
+[failure audit report](../results/failure_audit_heldout/report.json).
+Detailed interpretation: [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md),
+[FAILURE_AUDIT.md](FAILURE_AUDIT.md).
+
+The held-out fragment study covers 1,117 3DMatch pairs and 1,256 3DLoMatch
+pairs (2,292 distinct pairs; the two lists share 81 pairs; 2,373 entries) with
+three candidate maps per pair (7,119 maps total). Bound audit:
+
+- Every one of the 7,119 maps had a strictly tighter clique bound than pair
+  bound; 0 reference or fitted inlier counts exceeded the bound.
+- Mean certified outlier fraction: pairs 36.09% -> cliques 63.63% on 3DMatch;
+  pairs 47.07% -> cliques 84.69% on 3DLoMatch.
+- Cliques excluded 25% inlier support on 4,542 maps; pair witnesses excluded
+  none (0). The 25% test is a geometry-only consequence of the conflict graph.
+- Selecting the smallest clique bound on 3DLoMatch gave 28.90% pose success
+  with 512 uniform RANSAC draws vs 29.38% for raw FCGF. The certificate is for
+  triage and upper limits, not an optimal map selector.
+
+Failure audit on the earlier timed run (7,536 trials, 3,425 successes, 4,111
+failures): 1,995 failures had a correct candidate in the scored prefix; 296
+had a correct candidate later in the same 32,768-draw stream; 355 reference-fit
+worked when the fails were in top-choice matches; 1,465 neither. 2,257 failures
+had fewer than three mutual matches within 0.10 m at the reference pose; 1,080
+were specifically rescued when choosing among eight descriptor candidates
+using the reference pose. These are diagnostics, not deployable policies.
+
+## 7. External solver baseline (Open3D)
+
+Detailed protocol and caveats: [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md).
+Records: `results/open3d_baseline*`, `results/open3d_dev_calibration*`.
+Verification:
+
+```sh
+python -m scripts.verify_open3d_calibration
+python -m scripts.verify_external_baseline
+```
+
+### 7.1 Development calibration
+
+The 525 RedKitchen development pairs were run in two independent calibration
+passes (1,050 runs per configuration). Open3D RANSAC has no wall-clock cap.
+The frozen caps are the pooled selection that maximizes dev on-time success
+among configurations with pooled median <= 2.9 ms. The single passes alone
+recommend edge caps 4096 vs 3584, so the two-pass pooling matters:
+
+- single pass 1: 20 / 4096 / 5120
+- single pass 2: 20 / 3584 / 5120
+- pooled frozen caps: 20 / 4096 / 5120
+
+### 7.2 Held-out result
+
+Same 1,256 pairs, 768 queries, 5,000 targets, seeds 42/43/44, epsilon 0.10 m,
+2.9 ms budget; Open3D runs with its default 24-thread TBB pool while SHOMEI
+runs single-threaded. Both passes contain 3,768 calls per method (7,536 pooled):
+
+| Method | On time | Rate | Late | Median | Max | Match + verify |
+|---|---:|---:|---:|---:|---:|---:|
+| native_shortlist_refit_large | 3,924 | 52.07% | 0 | 1.096 | 2.142 | 5.589 |
+| mutual | 3,074 | 40.79% | 20 | 2.364 | 3.973 | 6.844 |
+| open3d_ransac_pool_edge | 2,928 | 38.85% | 11 | 1.440 | 3.589 | 5.894 |
+| open3d_ransac_edge | 1,735 | 23.02% | 955 | 2.188 | 10.868 | 6.708 |
+| open3d_ransac | 295 | 3.91% | 757 | 2.428 | 5.555 | 6.921 |
+| open3d_fgr | 158 | 2.10% | 2,634 | 1.952 | 122.494 | 6.735 |
+
+Open3D's per-hypothesis scoring (KD-tree fitness), edge checker and thread pool
+differ from SHOMEI's indexed residual masks and single-threaded verifier. The
+comparison is evidence about this host/protocol, not a library ranking.
+
+## 8. Unseen-scene transfer check (FPFH)
+
+Detailed protocol and caveats: [UNSEEN_SCENES.md](UNSEEN_SCENES.md). Records:
+`results/unseen_scenes*`. Verification:
+
+```sh
+python -m scripts.verify_unseen_scenes
+```
+
+Five training-split scenes (one per source family: `7-scenes-chess`,
+`analysis-by-synthesis-apt2-luke`, `bundlefusion-office3`,
+`rgbd-scenes-v2-scene_05`, `sun3d-brown_cs_3-brown_cs3`), first 32 fragments,
+all fragment pairs with 10-30% overlap: 325 pairs (2,925 calls per method over
+three seeds and two passes). FPFH uses the SC2-PCR recipe (5 cm voxel, normals
+0.10 m/30 nn, FPFH 0.25 m/100 nn), validated against their RedKitchen NPZ at
+median cosine similarity 0.999999. Pooled two-pass result (1,950 calls/method):
+
+| Method | On time | Rate | Late | Median | Max | Match + verify |
+|---|---:|---:|---:|---:|---:|---:|
+| native_shortlist_refit_large | 624 | 32.00% | 2 | 1.086 | 3.086 | 1.977 |
+| fast_filter | 197 | 10.10% | 415 | 2.367 | 12.175 | 3.385 |
+| mutual | 116 | 5.95% | 8 | 2.355 | 3.981 | 3.242 |
+
+Per-scene native rates are 23.4%, 50.6%, 23.1%, 45.0% and 10.9% (the five
+scenes above); fast filter and mutual are lower in every scene. The descriptor
+family and scene set differ from the FCGF test-scene table, so the numbers are
+not directly comparable to section 4.
+
+## 9. Lean 4 formalization
+
+Records: `lean/`, [lean/README.md](../lean/README.md),
+`scripts/check_lean.py`, `tests/test_lean_proofs.py`. Verification:
+
+```sh
+python scripts/check_lean.py
+```
+
+The project pins Lean `v4.37.0-rc2` and Mathlib `v4.37.0-rc2`, builds 24
+theorems with no `sorry`/`admit`/user `axiom`, and prints `LEAN OK`. See
+section 2 for scope. The check requires a Lean toolchain and Mathlib cache;
+the standard-library verifiers above do not.
+
+## 10. Reproduction commands
+
+From the repository root, with `.venv` active where needed:
+
+```sh
+python -m scripts.verify_paired_results
+python -m scripts.verify_open3d_calibration
+python -m scripts.verify_external_baseline
+python -m scripts.verify_unseen_scenes
+python -m scripts.verify_claims
+python -m docs.paper.tools.check
+python -W error::RuntimeWarning -m unittest discover -s tests
+python scripts/check_lean.py
+```
+
+`scripts/verify_claims.py` checks that every row in [CLAIMS.md](CLAIMS.md) has
+an existing evidence section and matches the recorded result files.
+`scripts/verify_paired_results`, the Open3D/unseen verifiers and
+`docs.paper.tools.check` use only the Python standard library. The full rerun
+commands (GPU matching, native build and archive downloads) are in
+[PAIRED_RESULTS.md](PAIRED_RESULTS.md), [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md)
+and [UNSEEN_SCENES.md](UNSEEN_SCENES.md).
+
+## 11. Detailed experiment documents
+
+- [PAIRED_RESULTS.md](PAIRED_RESULTS.md) - timed 768-query comparison and protocol.
+- [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md) /
+  [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) - fragment candidate study.
+- [FAILURE_AUDIT.md](FAILURE_AUDIT.md) - failure-category replay.
+- [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) - Open3D solvers.
+- [UNSEEN_SCENES.md](UNSEEN_SCENES.md) - training-split FPFH check.
+- [MATH.md](MATH.md) - certificate assumptions and witness proof.
+- Earlier design and experiment records: [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
+  [MUTUAL_RANSAC.md](MUTUAL_RANSAC.md), [TIMED_RANSAC.md](TIMED_RANSAC.md),
+  [ADAPTIVE_RANSAC.md](ADAPTIVE_RANSAC.md), [DEADLINE_REFIT.md](DEADLINE_REFIT.md),
+  [EXTENDED_SEARCH.md](EXTENDED_SEARCH.md), [DENSE_STREAM_SEARCH.md](DENSE_STREAM_SEARCH.md),
+  [HYPOTHESIS_RANKING.md](HYPOTHESIS_RANKING.md), [REVERSE_FINALIST_RANK.md](REVERSE_FINALIST_RANK.md),
+  [SHORTLIST_EXPANSION.md](SHORTLIST_EXPANSION.md), [RGBD_PILOT.md](RGBD_PILOT.md),
+  [PILOT_RESULTS.md](PILOT_RESULTS.md).

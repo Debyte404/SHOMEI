@@ -42,6 +42,14 @@ same test to every valid fit before retention. The fixed-cap study has no clock.
 All policies see a common stream, with at most 256 attempted fits. See the
 [timing protocol](../PAIRED_RESULTS.md) for the separate timed study.
 
+## Claims and evidence
+
+The current claim ledger is [CLAIMS.md](../CLAIMS.md); the measurement record
+is [EVIDENCE.md](../EVIDENCE.md); the adversarial audit is
+[CRITIQUE.md](../CRITIQUE.md). The map of all documentation is
+[docs/README.md](../README.md). `python -m scripts.verify_claims` checks the
+claim/evidence cross-references and canonical values against the records.
+
 ## Machine-checked mathematics
 
 The exact-arithmetic statements behind the conflict test, certificate bounds and

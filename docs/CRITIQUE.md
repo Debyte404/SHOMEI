@@ -1,0 +1,140 @@
+# CRITIQUE - an adversarial audit of SHOMEI's claims
+
+This is an attack on our own work. Every verdict is tied to a measurement in
+[EVIDENCE.md](EVIDENCE.md), a test or a result record. It separates what the
+current records support from what they do not, and lists the remaining ways a
+claim could fail.
+
+## Verdict in one paragraph
+
+The certificate is exact real arithmetic: a distance discrepancy above
+`2 * epsilon` forces at least one outlier, clique packing bounds the consensus
+set, and the Lean 4 development checks 24 related statements with only Lean's
+standard axioms. On 7,119 candidate maps, the empirical clique bounds were
+never exceeded and no pair-witness bound excluded 25% support. On the reused
+seven-scene FCGF 3DLoMatch split, screening raises fixed-cap pose generation
+from 52.97% to 70.20% and matched native on-time success from 42.06% to 50.85%.
+The timed split shortlist reaches 51.54% on-time vs 40.78% for mutual RANSAC,
+but that is a whole-pipeline result and misses one deadline; it does not show a
+hard real-time guarantee or a component-level superiority. Twelve-slot
+retention is mostly wasted by selection: 235 extra trials retain a correct pose
+but only 12 net trials improve after refit. The split list's fixed-cap winner
+count is slightly higher before refit (1,861 vs 1,855) and essentially tied
+after refit (1,956 vs 1,957). Generalization beyond the seven reused scenes,
+FCGF descriptors and 0.10 m tolerance is not established. The Open3D baseline
+and the unseen-scene FPFH check are recorded transfer checks with their own
+different conditions, not universal rankings.
+
+## What survived, and what is only conditional
+
+| Claim area | Status | Evidence and boundary |
+|---|---|---|
+| Distance-conflict implication | **Proved** in exact real arithmetic | Paper Proposition 1; `lean/Shomei/Geometry.lean`; conditional on a single rigid motion and residual <= epsilon |
+| Clique-packing certificate | **Proved** and empirically consistent | `lean/Shomei/Certificate.lean`; 0 reference/fitted bound violations in 7,119 maps; greedy packing is not claimed optimal |
+| Collision floor and combined witness | **Proved** under injective truth; not used as an identity test for residual inliers | `docs/MATH.md` 1, 3, 5; `lean/Shomei/Certificate.lean`; paper explains why repeated targets can both be residual inliers |
+| Screening improves fixed-cap pose generation | **Supported on this split and protocol** | 52.97% -> 70.20% generation; 1,409 -> 1,791 forward winners; `docs/paper/fixed_work.csv`, `docs.paper.tools.check` |
+| Retention vs selection gap | **Supported** | 235 extra retained, +10 S winners, +12 after refit; split 1,861 vs 1,855 winners, 1,956 vs 1,957 after refit |
+| Timed split vs mutual | **Supported for this whole pipeline on reused scenes** | 3,884 vs 3,073 on-time in 7,536 calls; +1,022/-211 paired; 1 late call; not component-isolated |
+| Matched native screening gain | **Supported within the shared native controls** | 3,170 -> 3,832 on-time; +872/-210; same solver, schedule and margins; 1 late per policy |
+| Split shortlist beats three forward slots under time? | **Not established** | Timed split 50.38% vs three forward 50.88%; fixed-cap near-tie; paper reports this as no evidence for split over a forward list |
+| Zero deadline misses or hard deadline | **Not claimed** | One split miss (4.745 ms) and one per matched policy in 7,536 calls; soft target on a general-purpose OS |
+| Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
+| Generalization / blind test | **Not claimed** | Seven scenes reused during development; Open3D/unseen checks have separate caveats (24 threads / different scoring; FPFH not FCGF, training scenes) |
+| Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
+
+## Code and evidence audit
+
+An independent code audit and follow-up review covered `shomei/`, the C11
+scorer, `scripts/`, `tests/`, docs and recorded artifacts, including randomized
+differential checks of the native scorer against NumPy models and certificate
+fuzzing (500 bounded-noise cases plus zero-epsilon cases). It found and fixed:
+
+- **Boundary and out-of-range draw indexing:** raw float-to-index casts could
+  raise `IndexError` at a draw of exactly 1.0, wrap negative/large/NaN draws, or
+  drive adaptive guidance out of range. All paths now use a clamped integer
+  draw index; shape checks cover direct sampler inputs.
+- **Pool and confidence validation:** several public solvers silently accepted
+  negative or out-of-range pool indices, float pools or wrong-length/NaN
+  confidence. They now validate finite one-dimensional integer pools and
+  confidence arrays.
+- **RGB-D projection overflow:** rounding an out-of-range projection before
+  casting could trigger undefined float-to-int behavior. Coordinates are
+  filtered in floating point before casting.
+- **Follow-up validation:** non-finite draws, one-row target broadcasting,
+  large integer narrowing in the native binding, offline replay through the
+  wrong scorer ABI, duplicate replay files, malformed streams, projection
+  overflow on tiny depths, and a copied timing pass being accepted as a repeat
+  were closed; the verifier now rejects identical passes, checks all seven
+  methods, and distinguishes shared fragment pairs from distinct pairs.
+- **Documentation consistency:** every numeric claim in README and docs was
+  checked against its report/CSV, links were checked, and the paired verifier
+  was rerun; CI also runs the standard-library verifiers and tests.
+
+Current test status: 69 tests pass locally with the native Windows DLL; 13
+native tests skip in an extracted package without the DLL. The full audit's
+randomized differential campaign was not repeated after every follow-up; the
+remaining claim boundary is the recorded test coverage, not a machine-checked
+proof of the implementation.
+
+## Corrections to earlier comparisons
+
+- The earlier shared-input run (`results/paired_768*`) gave 51.94% for the
+  split shortlist with two misses vs 40.98% for mutual. After input validation,
+  `results/review_768*` gives 51.54% with one miss; the earlier record is kept
+  but superseded.
+- The earlier shortlist study's 52.04% with zero misses was a different run and
+  is not a zero-miss guarantee.
+- The initial total-system Python comparison (split 51.59%/51.49%) and the
+  matched native comparison (split passes 50.88%/49.89%) differ in execution
+  order, reserve and control policy. Do not mix their numbers.
+- The two Open3D development-calibration passes alone chose edge caps 4096 and
+  3584; the frozen held-out caps are the pooled choice 20 / 4096 / 5120.
+- No public claim in the current paper has been withdrawn; the records above
+  are kept so superseded runs cannot be mistaken for current results.
+
+## High-priority attacks that remain open
+
+1. **Independent scenes and descriptors.** A blind set of scenes with frozen
+   protocol, and a like-for-like FCGF run on genuinely unseen scenes, would test
+   whether the fixed-cap and timed gaps transfer. The current unseen check uses
+   FPFH descriptors and 325 training-split pairs (32.00% native vs 5.95%
+   mutual); it cannot substitute for an FCGF test-scene replication.
+2. **Same-input external solvers.** Open3D 0.20 with calibrated iteration caps
+   gives native 52.07% vs best Open3D variant 38.85% on the same matches and
+   deadline, but Open3D uses 24 threads and different per-hypothesis scoring and
+   has no wall-clock cutoff. A wall-clock-preempted optimized solver or a
+   different cap could change the comparison.
+3. **Hard deadlines.** A worst-case execution and scheduling analysis is absent.
+   A run with a hard 2.9 ms constraint or pathological latency would test
+   whether reported tail latencies are acceptable.
+4. **Certificate assumptions and floating point.** The Lean proof is exact real
+   arithmetic. The implementation's `64u max(...)` guard is conservative but not
+   machine-checked; inputs approaching overflow or precision limits need
+   explicit validation, and a counterexample with valid inputs would matter.
+5. **Physical/pose correctness.** The certificate bounds correspondence
+   outliers, not whether the returned rigid motion is physically right.
+   Symmetric point sets can preserve all distances under a wrong permutation;
+   `tests/test_certificate.py` includes a symmetry counterexample, and
+   `choose_candidate` is documented as a heuristic, not a guarantee.
+6. **Ranking and selection.** The failure audit shows 1,995 of 4,111 failures
+   had a correct candidate in the scored prefix. Any improved selector must be
+   tested on disconnected scenes; a small certificate bound can come from weak
+   evidence (28.90% vs 29.38% raw FCGF in the selection check).
+
+## Active falsifiers
+
+Claims should be revised if any of these is observed:
+
+- a valid-input candidate violating the conflict inequality or clique bound
+  outside the documented roundoff guard;
+- a fresh-scene replication where screening fails to improve generation or
+  matched native on-time success, or where the split/mutual gap disappears;
+- a measured run showing systematic deadline misses or a hard-real-time failure
+  that invalidates on-time claims;
+- a same-protocol external solver that beats the native verifier on the shared
+  matches, or a different Open3D cap/thread setting that reverses the recorded
+  comparison;
+- any pipeline path that uses the reference transform during sampling or
+  inference;
+- a certificate output that does not correspond to a valid vertex-disjoint
+  clique witness, or displayed inlier counts that ignore the stated epsilon.
