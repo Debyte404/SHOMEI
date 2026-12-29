@@ -38,6 +38,10 @@ falsifiers.
 - The Open3D external solver baseline and the unseen-scene FPFH check are
   recorded separately below. They test transfer of the protocol, not a new
   claim of general registration accuracy.
+- The controlled Blender room (section 10) gives a readable two-view sanity
+  check with an exact camera reference; native split shortlist reaches
+  0.74° / 0.0113 m vs 3.99° / 0.1415 m for mutual RANSAC on the same 768 FPFH
+  queries.
 
 ### 0.2 Corrections and superseded records
 
@@ -347,7 +351,32 @@ theorems with no `sorry`/`admit`/user `axiom`, and prints `LEAN OK`. See
 section 2 for scope. The check requires a Lean toolchain and Mathlib cache;
 the standard-library verifiers above do not.
 
-## 10. Reproduction commands
+## 10. Controlled Blender room demonstration
+
+A simple textured room was built in Blender and photographed by two cameras at
+different angles: `1200 x 900` Cycles renders (`view_a.png`, `view_b.png`), with
+the exact camera relative pose as reference. Visible surface samples from each
+camera serve as the two point clouds (13,022 and 13,149 points, 2.5 mm synthetic
+noise); FPFH uses a 4 cm voxel, 0.10 m normals radius and 0.20 m feature radius.
+With 768 source queries, epsilon = 0.08 m, seed 42 and a 1 s demo budget:
+
+| Method | Rotation error | Translation error | Inliers | Pose |
+|---|---:|---:|---:|---|
+| Mutual RANSAC | 3.99° | 0.1415 m | 49 | passes |
+| SHOMEI native split shortlist | **0.74°** | **0.0113 m** | **53** | passes |
+
+The mutual pool contains 403 queries; 35 mutual matches, 52 top-1 matches and
+106 top-4 shortlists are within 0.08 m of the reference match. The overlay board
+shows the exact reference pose and the SHOMEI estimate side by side on View B
+(4,838 reference and 4,844 estimate source points overlap the target cloud); the
+match board shows a spread subset of the 53 inliers, preferring same-object pairs
+for readability. Full protocol, scene/material description and limits are in
+[BLENDER_ROOM.md](BLENDER_ROOM.md); the recorded report is
+[registration_report.json](../results/blender_room/registration_report.json).
+This is a controlled synthetic sanity check, not a deadline or real-scan
+generalization result.
+
+## 11. Reproduction commands
 
 From the repository root, with `.venv` active where needed:
 
@@ -370,7 +399,7 @@ commands (GPU matching, native build and archive downloads) are in
 [PAIRED_RESULTS.md](PAIRED_RESULTS.md), [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md)
 and [UNSEEN_SCENES.md](UNSEEN_SCENES.md).
 
-## 11. Detailed experiment documents
+## 12. Detailed experiment documents
 
 - [PAIRED_RESULTS.md](PAIRED_RESULTS.md) - timed 768-query comparison and protocol.
 - [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md) /
@@ -378,6 +407,7 @@ and [UNSEEN_SCENES.md](UNSEEN_SCENES.md).
 - [FAILURE_AUDIT.md](FAILURE_AUDIT.md) - failure-category replay.
 - [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) - Open3D solvers.
 - [UNSEEN_SCENES.md](UNSEEN_SCENES.md) - training-split FPFH check.
+- [BLENDER_ROOM.md](BLENDER_ROOM.md) - controlled two-view rendered-room demo.
 - [MATH.md](MATH.md) - certificate assumptions and witness proof.
 - Earlier design and experiment records: [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
   [MUTUAL_RANSAC.md](MUTUAL_RANSAC.md), [TIMED_RANSAC.md](TIMED_RANSAC.md),

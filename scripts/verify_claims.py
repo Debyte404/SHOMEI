@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import math
 import re
 import statistics
 from pathlib import Path
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CLAIMS_PATH = DOCS / "CLAIMS.md"
 EVIDENCE_PATH = DOCS / "EVIDENCE.md"
-EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 19))
+EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 20))
 NATIVE_METHODS = (
     "mutual", "fast_filter", "certificate_refit", "native_filter",
     "native_shortlist_refit_unscreened", "native_shortlist_refit_three",
@@ -382,6 +383,46 @@ def check_lean(claims):
         require("C17", claims["C17"][1], token)
 
 
+def check_blender_room(claims):
+    report = json.loads((ROOT / "results/blender_room/registration_report.json").read_text(
+        encoding="utf-8"))
+    settings = report["settings"]
+    if (settings["queries"] != 768 or settings["voxel"] != 0.04
+            or settings["epsilon"] != 0.08 or settings["seed"] != 42):
+        fail("C19: Blender-room protocol settings changed")
+    reference = report["reference_pose"]
+    R_ref, t_ref = reference["R"], reference["t"]
+    errors = {}
+    for method in ("mutual", "native_shortlist_refit_large"):
+        entry = report["methods"][method]
+        if not entry["pose_found"] or not entry["pose_success"]:
+            fail(f"C19: {method} did not pass in the recorded Blender-room run")
+        rotation = entry["rotation"]
+        # trace(R @ R_ref^T) in pure Python
+        trace = 0.0
+        for i in range(3):
+            for k in range(3):
+                trace += rotation[i][k] * R_ref[i][k]
+        angle = math.degrees(math.acos(max(-1.0, min(1.0, (trace - 1.0) / 2.0))))
+        distance = math.sqrt(sum((entry["translation"][i] - t_ref[i]) ** 2 for i in range(3)))
+        if abs(angle - entry["rotation_error_deg"]) > 1e-6:
+            fail(f"C19: {method} rotation error inconsistent with saved matrix")
+        if abs(distance - entry["translation_error_m"]) > 1e-6:
+            fail(f"C19: {method} translation error inconsistent with saved vector")
+        errors[method] = (angle, distance, entry["inliers"])
+    native = errors["native_shortlist_refit_large"]
+    mutual = errors["mutual"]
+    value = claims["C19"][1]
+    for token in (f"{native[0]:.2f}° / {native[1]:.4f} m",
+                  f"{mutual[0]:.2f}° / {mutual[1]:.4f} m",
+                  f"{native[2]} vs {mutual[2]} inliers", "both pass",
+                  "768 queries", "0.08 m tolerance"):
+        require("C19", value, token)
+    for name in ("registration_board.png", "matches_board.png", "view_a.png", "view_b.png"):
+        if not (ROOT / "results/blender_room" / name).is_file():
+            fail(f"C19: missing Blender-room output {name}")
+
+
 def main():
     claims = parse_claims()
     sections = parse_evidence_sections()
@@ -402,6 +443,7 @@ def main():
     check_external(claims)
     check_unseen(claims)
     check_lean(claims)
+    check_blender_room(claims)
     print(f"{len(claims)} claims, {len(sections)} evidence sections, links and values checked")
 
 

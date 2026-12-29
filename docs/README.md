@@ -23,6 +23,7 @@ experiment documents. The short answer to "where is a number from?" is:
 | [MATH.md](MATH.md) | Certificate assumptions, proof outline and limits. |
 | [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) | Open3D 0.20 RANSAC/FGR comparison on the same matches and deadline. |
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
+| [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, optional textures/normal maps and ground-truth-pose overlays. |
 | [PAIRED_RESULTS.md](PAIRED_RESULTS.md) | Timed 768-query protocol and headline comparison. |
 | [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md), [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) | Fragment bound audit and candidate selection. |
 | [FAILURE_AUDIT.md](FAILURE_AUDIT.md) | Failure replay and ranking/width development checks. |
