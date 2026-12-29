@@ -18,6 +18,11 @@
 \electronicVersion
 \PrintedOrElectronic
 \usepackage{graphicx,egweblnk,amsmath,amssymb,booktabs,xcolor,balance}
+% egpubl.cls defines \proof; use amsthm for numbered propositions and proofs.
+\let\proof\relax
+\let\endproof\relax
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}
 \graphicspath{{figures/}}
 \definecolor{petrol}{HTML}{006478}
 \definecolor{rust}{HTML}{B94314}
@@ -54,17 +59,19 @@ Blender renders show the sampled clouds at a common scale, recentered for each p
 \maketitle
 \hypersetup{pdfauthor={Ankit Chetri},pdftitle={SHOMEI - Geometric Screening and Pose Retention for Low-Overlap 3D Registration}}
 \begin{abstract}
-When two scans share little geometry, a rigid registration verifier can fail to generate a correct
-pose or discard it during selection. We study these failures with frozen descriptors and a CPU verifier.
-A distance test rules out mutually inconsistent matches. Disjoint cliques of such conflicts bound the
-number of outliers. We use the test to screen sampled triples at inference time. With a cap of 256
-fits, screening raises the fraction of trials generating a correct pose from 52.97\% to 70.20\%.
-Expanding a forward shortlist from three slots to twelve retains a correct pose in 235 additional
-trials, with just 12 net additional successes after reranking and refitting. In a matched native timing
-experiment on 1,256 3DLoMatch pairs, screening raises on-time success from 42.06\% to 50.85\%
-at a 2.9 ms CPU verification deadline. Three forward slots reach 50.88\% and a six-plus-six split
-shortlist reaches 50.38\%. Each configuration misses the deadline once in 7,536 calls.
-The measurements exclude matching and describe seven scenes reused during development.
+When two scans share little geometry, a rigid registration verifier can fail in two places:
+it may not generate a correct pose, or it may discard one during selection. We separate these
+failures with frozen descriptors and a CPU verifier. A distance test rules out mutually
+inconsistent matches, and vertex-disjoint cliques of the resulting conflict graph give a
+deterministic lower bound on the number of outliers. The exact real-arithmetic statement is
+formalized in Lean 4. With a cap of 256 fits, screening raises the fraction of trials generating
+a correct pose from 52.97\% to 70.20\%. Expanding a forward shortlist from three slots to twelve
+retains a correct pose in 235 additional trials, with just 12 net additional successes after
+reranking and refitting. In a matched native timing experiment on 1,256 3DLoMatch pairs, screening
+raises on-time success from 42.06\% to 50.85\% at a 2.9 ms CPU verification deadline. Three
+forward slots reach 50.88\% and a six-plus-six split shortlist reaches 50.38\%; each configuration
+misses the deadline once in 7,536 calls. The measurements exclude matching and describe seven
+scenes reused during development.
 \begin{classification}
 Computing methodologies $\rightarrow$ Point-based models, matching, reconstruction.
 \end{classification}
@@ -87,6 +94,17 @@ Our contribution is an experimental separation of screening, retention and final
 A controlled comparison holds the fit cap fixed and uses the same native solver throughout. A second comparison charges
 each method for elapsed verification time. The first exposes a large gap between retaining and selecting a useful pose.
 The second measures the performance of the combined implementation, including the cost of checking alternate matches.
+The repeated-target counting floor is the answer-collapse bound of Sharma~\cite{sharma}; here it is combined with
+rigid-distance conflicts and applied to partial-overlap correspondences.
+
+\begin{itemize}
+\item A distance-conflict test and a clique-packing certificate that lower-bounds outliers under every
+rigid motion (Proposition~\ref{prop:conflict}), with an exact real-arithmetic Lean 4 formalization.
+\item A fixed-fit-cap comparison of retention policies under identical proposals, separating pose
+generation, shortlist retention and final selection.
+\item A matched native timing comparison under a 2.9 ms CPU deadline that isolates screening and
+measures the cost of alternate matches and refitting.
+\end{itemize}
 
 
 \section{Related work}
@@ -99,6 +117,13 @@ where a small absolute discrepancy can produce a large ratio. We use an additive
 bound on the two endpoints' residuals. We study the interaction of screening, retention, and final selection.
 
 \paragraph{Consistency and guarantees.}
+Sharma~\cite{sharma} derives a distribution-free lower bound from answer collapse: if an injective
+truth assigns answers to $n$ sources and a model uses only $m$ distinct answers, at least $n-m$
+answers are wrong; the bound becomes $n-m^\ast$ when the set of correct answers is known, and no
+sound bound built from the same information is larger. That count is the repeated-target floor
+in our certificate. It does not use distances and, for partial overlap, a repeated target can
+still be compatible with two residual inliers, so we omit identity conflicts from the geometric
+test and combine the floor only with disjoint conflict edges on the remaining vertices.
 PointDSC learns to weight spatially consistent correspondences~\cite{pointdsc}.
 SC$^2$-PCR exploits common neighbours in the compatibility graph~\cite{sc}, while MAC generates hypotheses from maximal
 cliques in a compatibility graph~\cite{mac}. Our graph reverses the edge interpretation. Its cliques collect matches
@@ -114,8 +139,7 @@ of each edge nor certifies optimality of the estimated transformation.
 The 3DMatch benchmark provides indoor RGB-D reconstructions~\cite{match}. PREDATOR introduced the
 low-overlap 3DLoMatch evaluation and learns features conditioned on the other cloud~\cite{predator}.
 We instead freeze the fully convolutional geometric features (FCGF) of Choy et al.~\cite{fcgf}.
-This choice lets us ask what a downstream verifier can recover from the same descriptor rankings.
-We make no cross-paper comparison of recall or speed.
+This isolates what a downstream verifier can recover from fixed descriptor rankings.
 
 \section{What a conflict certifies}
 Let $p_i\in\mathbb{R}^3$ be a source point and $b_i$ its proposed target. Under a rigid motion
@@ -132,7 +156,7 @@ certifies one outlier. The three-way conflict certifies two.}
 \label{fig:graph}
 \end{figure}
 
-\paragraph{Proposition.}
+\begin{proposition}[Conflict bound]\label{prop:conflict}
 Join $i$ and $j$ when
 \begin{equation}
  d_{ij}=\left|\,\norm{p_i-p_j}_2-\norm{b_i-b_j}_2\,\right|>2\eps .
@@ -144,15 +168,17 @@ at most $n-L$ inliers among the $n$ supplied matches, where
  L=\sum_{C\in\mathcal C}(|C|-1).
  \label{eq:bound}
 \end{equation}
+\end{proposition}
 
-\noindent\textit{Proof.}
+\begin{proof}
 Write $e_i=b_i-T(p_i)$. Substitution and the reverse triangle inequality give
 \[
  d_{ij}\leq\norm{e_i-e_j}_2\leq\norm{e_i}_2+\norm{e_j}_2
 \]
 because $R$ preserves length. Two inliers therefore cannot share an edge.
 At most one member of each clique can be an inlier. Disjointness prevents double counting
-when summing the remaining members. \hfill$\square$
+when summing the remaining members.
+\end{proof}
 
 \paragraph{Computing a witness.}
 We first pack disjoint edges greedily in decreasing degree order. We then try two greedy
@@ -162,14 +188,33 @@ We return the packing with the largest $L$, including its vertex indices. Figure
 why a clique can improve a pair bound. Constructing all distances requires quadratic storage and time.
 The greedy search does not guarantee the tightest packing. Comparisons add
 $64u\max(1,\norm{p_i-p_j}_2,\norm{b_i-b_j}_2)$ to the threshold, with $u$ the double-precision
-spacing at one. This guard reduces roundoff sensitivity. The proof is in real arithmetic.
+spacing at one. This guard reduces roundoff sensitivity; the proposition itself is in real arithmetic.
+
+\paragraph{Machine-checked statements.}
+The exact real-arithmetic statements in this paper are formalized in Lean 4 with Mathlib under
+\texttt{lean/}. The development has 24 theorems with no \texttt{sorry} and uses only Lean's
+standard axioms; \texttt{python scripts/check\_lean.py} builds it and prints \texttt{LEAN OK}.
+Proposition~\ref{prop:conflict} is checked as
+\texttt{Shomei.distance\_discrepancy\_le\_of\_inliers} and
+\texttt{Shomei.rigid\_inlier\_upper\_bound}. The collision floor below is
+\texttt{Shomei.collision\_floor}, the combined witness is
+\texttt{Shomei.combined\_witness\_bound}, and the sampling identities are
+\texttt{Shomei.all\_inlier\_probability} and
+\texttt{Shomei.screening\_conditional\_fraction}. The formalization does not cover the
+floating-point guard or the implementation.
 
 \paragraph{Why counting collisions is insufficient.}
 Under an injective ground-truth assignment, $n$ predictions using $m$ distinct target IDs must
-include at least $n-m$ errors. This counting idea, inspired by Sharma's work on answer collapse~\cite{sharma},
-can be applied to vertices left after packing disjoint conflicts. It misses a permutation of distinct IDs.
-Conversely, two points 4 cm apart may both lie within 2 cm of the same target. A collision in this case
-is compatible with two residual inliers. We therefore omit identity conflicts from all partial-overlap tests.
+include at least
+\begin{equation}
+ L_{\mathrm{collision}}=n-m,\qquad m=|\operatorname{image}(a)|,
+ \label{eq:collision}
+\end{equation}
+errors~\cite{sharma}. This answer-collapse count can be applied to vertices left after packing
+disjoint conflicts, but it misses a permutation of distinct IDs. Conversely, two points 4 cm
+apart may both lie within 2 cm of the same target. A collision in this case is compatible with
+two residual inliers. We therefore omit identity conflicts from all partial-overlap tests and
+use only Eq.~\eqref{eq:test} in the verifier.
 
 \begin{figure*}[t]
 \centering
@@ -576,16 +621,13 @@ The gap between retained and selected poses identifies where a better ranking ru
 verifier.
 
 \section*{Reproducibility}
-The \href{https://github.com/Debyte404/SHOMEI}{SHOMEI project} contains the C11 scorer and Python experiments.
-The accompanying material includes trial records, plotting code and a script for repeating the fixed-cap study.
-The latter reproduced all 3,768 rows on a second run. For Figures~\ref{fig:hotel} and~\ref{fig:loss} we selected
-contrasting outcomes, replayed the recorded proposal counts and checked both scalar pose errors to within
-$10^{-6}$ of the corresponding log values. The logs store errors rather than full transforms. These
-illustrations show reconstructed estimates rendered as point samples in Blender Cycles.
-
-\paragraph{Use of AI tools.}
-OpenAI Codex assisted with software development, experiments, figure generation and manuscript drafting.
-DeepSeek assisted with an additional code audit.
+The \href{https://github.com/Debyte404/SHOMEI}{SHOMEI project} contains the C11 scorer, Python experiments,
+the Lean 4 formalization and trial records. The accompanying material includes plotting code and a script
+for repeating the fixed-cap study; the latter reproduced all 3,768 rows on a second run. For
+Figures~\ref{fig:hotel} and~\ref{fig:loss} we selected contrasting outcomes, replayed the recorded
+proposal counts and checked both scalar pose errors to within $10^{-6}$ of the corresponding log values.
+The logs store errors rather than full transforms. These illustrations show reconstructed estimates
+rendered as point samples in Blender Cycles.
 
 \bibliographystyle{eg-alpha}
 \bibliography{refs}
