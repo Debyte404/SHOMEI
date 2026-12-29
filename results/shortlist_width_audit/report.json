@@ -1,0 +1,18 @@
+{
+  "trials": 7536,
+  "counts": {
+    "reference_top1_refit_fails": 936,
+    "correct_candidate_later": 532,
+    "correct_candidate_discarded": 1566,
+    "success": 3840,
+    "reference_top1_refit_works": 662
+  },
+  "failures_under_three_mutual_inliers": 1654,
+  "failures_under_three_top1_inliers": 498,
+  "failures_with_top8_refit_only": 691,
+  "shortlist_size": 3,
+  "failures_with_correct_finalist": 506,
+  "successes_with_correct_finalist": 3770,
+  "comparison_shortlist_size": 12,
+  "failures_with_correct_comparison_finalist": 936
+}

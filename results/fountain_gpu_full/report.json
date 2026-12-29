@@ -1,0 +1,1881 @@
+{
+  "dataset": "fountain",
+  "device": "cuda",
+  "torch": "2.10.0+cu130",
+  "torchvision": "0.25.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "epsilon_m": 0.03,
+  "seed": 42,
+  "pairs": 93,
+  "skips": [],
+  "selector_mean_accuracy": {
+    "baseline": 0.5464029217905302,
+    "collision": 0.6581124152466802,
+    "geometry": 0.6655681182181219,
+    "combined": 0.6536341692602033,
+    "confidence": 0.5956860759123939
+  },
+  "pair_results": [
+    {
+      "i": 0,
+      "j": 1,
+      "max_reference_residual": 0.024553441816790363,
+      "match_ms": 136.39810000313446,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.890625,
+        "collision": 0.96875,
+        "geometry": 0.96875,
+        "combined": 0.96875,
+        "confidence": 0.921875
+      }
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "max_reference_residual": 0.029878154225526685,
+      "match_ms": 3.6201000039000064,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7890625,
+        "collision": 0.921875,
+        "geometry": 0.921875,
+        "combined": 0.921875,
+        "confidence": 0.7890625
+      }
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "max_reference_residual": 0.0292310135256578,
+      "match_ms": 2.361799997743219,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4921875,
+        "collision": 0.59375,
+        "geometry": 0.59375,
+        "combined": 0.59375,
+        "confidence": 0.59375
+      }
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "max_reference_residual": 0.029965547882295503,
+      "match_ms": 2.564800000982359,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8984375,
+        "collision": 0.9296875,
+        "geometry": 0.9296875,
+        "combined": 0.9296875,
+        "confidence": 0.8984375
+      }
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "max_reference_residual": 0.02942753731700755,
+      "match_ms": 2.8399000002536923,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.625,
+        "collision": 0.8203125,
+        "geometry": 0.796875,
+        "combined": 0.8203125,
+        "confidence": 0.796875
+      }
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "max_reference_residual": 0.028677638255704987,
+      "match_ms": 2.6365999947302043,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.5390625,
+        "collision": 0.71875,
+        "geometry": 0.71875,
+        "combined": 0.71875,
+        "confidence": 0.6875
+      }
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "max_reference_residual": 0.029997188841175065,
+      "match_ms": 3.035200003068894,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6989247311827957,
+        "collision": 0.8172043010752688,
+        "geometry": 0.8387096774193549,
+        "combined": 0.8387096774193549,
+        "confidence": 0.6989247311827957
+      }
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "max_reference_residual": 0.02993695441406263,
+      "match_ms": 3.165000001899898,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.140625,
+        "collision": 0.3359375,
+        "geometry": 0.3359375,
+        "combined": 0.3359375,
+        "confidence": 0.3359375
+      }
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "max_reference_residual": 0.02998364589548498,
+      "match_ms": 2.966699976241216,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.18888888888888888,
+        "collision": 0.5222222222222221,
+        "geometry": 0.5222222222222221,
+        "combined": 0.5222222222222221,
+        "confidence": 0.5222222222222221
+      }
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "max_reference_residual": 0.029807195187479974,
+      "match_ms": 3.6766999983228743,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.84375,
+        "collision": 0.9453125,
+        "geometry": 0.9453125,
+        "combined": 0.9453125,
+        "confidence": 0.9453125
+      }
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "max_reference_residual": 0.029668178219438523,
+      "match_ms": 2.967899985378608,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.859375,
+        "collision": 0.9609375,
+        "geometry": 0.9609375,
+        "combined": 0.9609375,
+        "confidence": 0.9609375
+      }
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "max_reference_residual": 0.02977261515957454,
+      "match_ms": 3.99440000182949,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.609375,
+        "collision": 0.8203125,
+        "geometry": 0.8203125,
+        "combined": 0.8203125,
+        "confidence": 0.8203125
+      }
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "max_reference_residual": 0.027818747072081314,
+      "match_ms": 3.2142999989446253,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8984375,
+        "collision": 0.9765625,
+        "geometry": 0.9765625,
+        "combined": 0.9765625,
+        "confidence": 0.9765625
+      }
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "max_reference_residual": 0.026465224255567885,
+      "match_ms": 2.851699973689392,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8984375,
+        "collision": 1.0,
+        "geometry": 1.0,
+        "combined": 1.0,
+        "confidence": 1.0
+      }
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "max_reference_residual": 0.02950845635970702,
+      "match_ms": 3.4957000170834363,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7109375,
+        "collision": 0.8984375,
+        "geometry": 0.8984375,
+        "combined": 0.8984375,
+        "confidence": 0.8984375
+      }
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "max_reference_residual": 0.028497609916320586,
+      "match_ms": 2.909699978772551,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.796875,
+        "collision": 0.8984375,
+        "geometry": 0.875,
+        "combined": 0.8984375,
+        "confidence": 0.875
+      }
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "max_reference_residual": 0.029274709502183232,
+      "match_ms": 2.7737999917007983,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.5234375,
+        "collision": 0.6875,
+        "geometry": 0.6875,
+        "combined": 0.6875,
+        "confidence": 0.6875
+      }
+    },
+    {
+      "i": 5,
+      "j": 8,
+      "max_reference_residual": 0.029033015759870932,
+      "match_ms": 3.34840000141412,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.1171875,
+        "collision": 0.296875,
+        "geometry": 0.296875,
+        "combined": 0.296875,
+        "confidence": 0.1171875
+      }
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "max_reference_residual": 0.022625950024471073,
+      "match_ms": 2.4062000156845897,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9375,
+        "collision": 0.984375,
+        "geometry": 0.984375,
+        "combined": 0.984375,
+        "confidence": 0.984375
+      }
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "max_reference_residual": 0.029584799182109423,
+      "match_ms": 2.373800001805648,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.578125,
+        "collision": 0.71875,
+        "geometry": 0.71875,
+        "combined": 0.71875,
+        "confidence": 0.71875
+      }
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "max_reference_residual": 0.02431909065071633,
+      "match_ms": 3.251499991165474,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.5909090909090908,
+        "collision": 0.6363636363636364,
+        "geometry": 0.6363636363636364,
+        "combined": 0.6363636363636364,
+        "confidence": 0.5909090909090908
+      }
+    },
+    {
+      "i": 7,
+      "j": 8,
+      "max_reference_residual": 0.02977553030217832,
+      "match_ms": 2.4108999932650477,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4609375,
+        "collision": 0.640625,
+        "geometry": 0.640625,
+        "combined": 0.640625,
+        "confidence": 0.4609375
+      }
+    },
+    {
+      "i": 7,
+      "j": 9,
+      "max_reference_residual": 0.020903627382036986,
+      "match_ms": 2.4120000016409904,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "baseline",
+        "geometry": "baseline",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.20833333333333337,
+        "collision": 0.20833333333333337,
+        "geometry": 0.20833333333333337,
+        "combined": 0.20833333333333337,
+        "confidence": 0.20833333333333337
+      }
+    },
+    {
+      "i": 7,
+      "j": 10,
+      "max_reference_residual": 0.02413878358560736,
+      "match_ms": 2.4753999896347523,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.375,
+        "collision": 0.5078125,
+        "geometry": 0.5078125,
+        "combined": 0.5078125,
+        "confidence": 0.375
+      }
+    },
+    {
+      "i": 8,
+      "j": 9,
+      "max_reference_residual": 0.02251693584779745,
+      "match_ms": 2.6097999943885952,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.796875,
+        "collision": 0.9375,
+        "geometry": 0.9375,
+        "combined": 0.9375,
+        "confidence": 0.9375
+      }
+    },
+    {
+      "i": 8,
+      "j": 10,
+      "max_reference_residual": 0.029780054833869758,
+      "match_ms": 3.1095999875105917,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6953125,
+        "collision": 0.84375,
+        "geometry": 0.84375,
+        "combined": 0.84375,
+        "confidence": 0.8125
+      }
+    },
+    {
+      "i": 8,
+      "j": 11,
+      "max_reference_residual": 0.02962853538507588,
+      "match_ms": 2.525199990486726,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.3984375,
+        "collision": 0.5546875,
+        "geometry": 0.5546875,
+        "combined": 0.5546875,
+        "confidence": 0.5546875
+      }
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "max_reference_residual": 0.029203188216920382,
+      "match_ms": 2.411900000879541,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8828125,
+        "collision": 0.9375,
+        "geometry": 0.9375,
+        "combined": 0.9375,
+        "confidence": 0.8828125
+      }
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "max_reference_residual": 0.029330605649697642,
+      "match_ms": 2.289700001711026,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.453125,
+        "collision": 0.5078125,
+        "geometry": 0.5078125,
+        "combined": 0.5078125,
+        "confidence": 0.453125
+      }
+    },
+    {
+      "i": 9,
+      "j": 12,
+      "max_reference_residual": 0.029851560068516754,
+      "match_ms": 2.5855999847408384,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.07758620689655171,
+        "collision": 0.08620689655172409,
+        "geometry": 0.08620689655172409,
+        "combined": 0.08620689655172409,
+        "confidence": 0.07758620689655171
+      }
+    },
+    {
+      "i": 10,
+      "j": 11,
+      "max_reference_residual": 0.029360794398288134,
+      "match_ms": 2.335299999685958,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6953125,
+        "collision": 0.859375,
+        "geometry": 0.859375,
+        "combined": 0.859375,
+        "confidence": 0.6953125
+      }
+    },
+    {
+      "i": 10,
+      "j": 12,
+      "max_reference_residual": 0.029863823446011666,
+      "match_ms": 2.6032000023406,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.171875,
+        "collision": 0.3046875,
+        "geometry": 0.3046875,
+        "combined": 0.3046875,
+        "confidence": 0.171875
+      }
+    },
+    {
+      "i": 10,
+      "j": 13,
+      "max_reference_residual": 0.02802594101720187,
+      "match_ms": 3.186599991749972,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.171875,
+        "collision": 0.390625,
+        "geometry": 0.390625,
+        "combined": 0.171875,
+        "confidence": 0.171875
+      }
+    },
+    {
+      "i": 11,
+      "j": 12,
+      "max_reference_residual": 0.02819706014694866,
+      "match_ms": 2.3552999773528427,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7578125,
+        "collision": 0.8046875,
+        "geometry": 0.765625,
+        "combined": 0.8046875,
+        "confidence": 0.7578125
+      }
+    },
+    {
+      "i": 11,
+      "j": 13,
+      "max_reference_residual": 0.029320044506148682,
+      "match_ms": 2.368199988268316,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.453125,
+        "collision": 0.71875,
+        "geometry": 0.71875,
+        "combined": 0.71875,
+        "confidence": 0.71875
+      }
+    },
+    {
+      "i": 11,
+      "j": 14,
+      "max_reference_residual": 0.029412738772379186,
+      "match_ms": 2.4548000073991716,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.46875,
+        "collision": 0.5390625,
+        "geometry": 0.4765625,
+        "combined": 0.5390625,
+        "confidence": 0.46875
+      }
+    },
+    {
+      "i": 12,
+      "j": 13,
+      "max_reference_residual": 0.029857697929604996,
+      "match_ms": 2.3292000114452094,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9609375,
+        "collision": 1.0,
+        "geometry": 1.0,
+        "combined": 1.0,
+        "confidence": 1.0
+      }
+    },
+    {
+      "i": 12,
+      "j": 14,
+      "max_reference_residual": 0.029787431289929122,
+      "match_ms": 2.4150999961420894,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8828125,
+        "collision": 0.9375,
+        "geometry": 0.953125,
+        "combined": 0.953125,
+        "confidence": 0.953125
+      }
+    },
+    {
+      "i": 12,
+      "j": 15,
+      "max_reference_residual": 0.029979387485216762,
+      "match_ms": 2.4732000019866973,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8671875,
+        "collision": 0.9296875,
+        "geometry": 0.9296875,
+        "combined": 0.9296875,
+        "confidence": 0.8671875
+      }
+    },
+    {
+      "i": 13,
+      "j": 14,
+      "max_reference_residual": 0.02955876420070744,
+      "match_ms": 2.316199999768287,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8515625,
+        "collision": 0.921875,
+        "geometry": 0.921875,
+        "combined": 0.921875,
+        "confidence": 0.90625
+      }
+    },
+    {
+      "i": 13,
+      "j": 15,
+      "max_reference_residual": 0.027983818095780398,
+      "match_ms": 2.4203999782912433,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8046875,
+        "collision": 0.8828125,
+        "geometry": 0.8828125,
+        "combined": 0.8828125,
+        "confidence": 0.8828125
+      }
+    },
+    {
+      "i": 13,
+      "j": 16,
+      "max_reference_residual": 0.02990366284887557,
+      "match_ms": 2.939800004241988,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.171875,
+        "collision": 0.3125,
+        "geometry": 0.3125,
+        "combined": 0.171875,
+        "confidence": 0.171875
+      }
+    },
+    {
+      "i": 14,
+      "j": 15,
+      "max_reference_residual": 0.02550932367937943,
+      "match_ms": 2.389199973549694,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9765625,
+        "collision": 1.0,
+        "geometry": 0.9921875,
+        "combined": 1.0,
+        "confidence": 0.9765625
+      }
+    },
+    {
+      "i": 14,
+      "j": 16,
+      "max_reference_residual": 0.029891272643656274,
+      "match_ms": 2.730999985942617,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.546875,
+        "collision": 0.6640625,
+        "geometry": 0.6640625,
+        "combined": 0.6640625,
+        "confidence": 0.546875
+      }
+    },
+    {
+      "i": 14,
+      "j": 17,
+      "max_reference_residual": 0.029871071501624703,
+      "match_ms": 3.4608000132720917,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.859375,
+        "collision": 0.96875,
+        "geometry": 0.96875,
+        "combined": 0.96875,
+        "confidence": 0.859375
+      }
+    },
+    {
+      "i": 15,
+      "j": 16,
+      "max_reference_residual": 0.02916086723349164,
+      "match_ms": 2.4726999981794506,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7890625,
+        "collision": 0.8125,
+        "geometry": 0.8125,
+        "combined": 0.8125,
+        "confidence": 0.7890625
+      }
+    },
+    {
+      "i": 15,
+      "j": 17,
+      "max_reference_residual": 0.027540787614270815,
+      "match_ms": 2.3270000237971544,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9140625,
+        "collision": 0.9921875,
+        "geometry": 0.9921875,
+        "combined": 0.9921875,
+        "confidence": 0.9140625
+      }
+    },
+    {
+      "i": 15,
+      "j": 18,
+      "max_reference_residual": 0.02848239179256367,
+      "match_ms": 2.7977999998256564,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.546875,
+        "collision": 0.8046875,
+        "geometry": 0.8046875,
+        "combined": 0.8046875,
+        "confidence": 0.546875
+      }
+    },
+    {
+      "i": 16,
+      "j": 17,
+      "max_reference_residual": 0.029973047993004834,
+      "match_ms": 2.5037000013981014,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.78125,
+        "collision": 0.8671875,
+        "geometry": 0.8671875,
+        "combined": 0.8671875,
+        "confidence": 0.78125
+      }
+    },
+    {
+      "i": 16,
+      "j": 18,
+      "max_reference_residual": 0.02821151919478953,
+      "match_ms": 2.4378999951295555,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.515625,
+        "collision": 0.6875,
+        "geometry": 0.6875,
+        "combined": 0.6875,
+        "confidence": 0.6875
+      }
+    },
+    {
+      "i": 16,
+      "j": 19,
+      "max_reference_residual": 0.02989222691425946,
+      "match_ms": 2.3452999885194004,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4375,
+        "collision": 0.640625,
+        "geometry": 0.640625,
+        "combined": 0.640625,
+        "confidence": 0.4375
+      }
+    },
+    {
+      "i": 17,
+      "j": 18,
+      "max_reference_residual": 0.029780168916640364,
+      "match_ms": 2.434599999105558,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7109375,
+        "collision": 0.9296875,
+        "geometry": 0.9296875,
+        "combined": 0.9296875,
+        "confidence": 0.9296875
+      }
+    },
+    {
+      "i": 17,
+      "j": 19,
+      "max_reference_residual": 0.029381355478879004,
+      "match_ms": 2.452599990647286,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.5703125,
+        "collision": 0.6953125,
+        "geometry": 0.6953125,
+        "combined": 0.6953125,
+        "confidence": 0.6484375
+      }
+    },
+    {
+      "i": 17,
+      "j": 20,
+      "max_reference_residual": 0.028575620679734917,
+      "match_ms": 2.4495999969076365,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.609375,
+        "collision": 0.75,
+        "geometry": 0.75,
+        "combined": 0.75,
+        "confidence": 0.609375
+      }
+    },
+    {
+      "i": 18,
+      "j": 19,
+      "max_reference_residual": 0.02815970209450879,
+      "match_ms": 2.2848000226076692,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8359375,
+        "collision": 0.921875,
+        "geometry": 0.921875,
+        "combined": 0.921875,
+        "confidence": 0.8359375
+      }
+    },
+    {
+      "i": 18,
+      "j": 20,
+      "max_reference_residual": 0.029016771640105014,
+      "match_ms": 2.4258999910671264,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8203125,
+        "collision": 0.8671875,
+        "geometry": 0.8671875,
+        "combined": 0.8671875,
+        "confidence": 0.8203125
+      }
+    },
+    {
+      "i": 18,
+      "j": 21,
+      "max_reference_residual": 0.027934949240452277,
+      "match_ms": 2.3323999776039273,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4453125,
+        "collision": 0.5703125,
+        "geometry": 0.5703125,
+        "combined": 0.5703125,
+        "confidence": 0.4453125
+      }
+    },
+    {
+      "i": 19,
+      "j": 20,
+      "max_reference_residual": 0.029481628254462346,
+      "match_ms": 2.4366000143345445,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.90625,
+        "collision": 0.9453125,
+        "geometry": 0.9453125,
+        "combined": 0.9453125,
+        "confidence": 0.90625
+      }
+    },
+    {
+      "i": 19,
+      "j": 21,
+      "max_reference_residual": 0.029002246121671345,
+      "match_ms": 2.4803999986033887,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7734375,
+        "collision": 0.875,
+        "geometry": 0.875,
+        "combined": 0.875,
+        "confidence": 0.875
+      }
+    },
+    {
+      "i": 19,
+      "j": 22,
+      "max_reference_residual": 0.02985074543872283,
+      "match_ms": 2.306499984115362,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4921875,
+        "collision": 0.6484375,
+        "geometry": 0.59375,
+        "combined": 0.6484375,
+        "confidence": 0.59375
+      }
+    },
+    {
+      "i": 20,
+      "j": 21,
+      "max_reference_residual": 0.027101692566185352,
+      "match_ms": 2.427900006296113,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.90625,
+        "collision": 0.9453125,
+        "geometry": 0.9453125,
+        "combined": 0.9453125,
+        "confidence": 0.90625
+      }
+    },
+    {
+      "i": 20,
+      "j": 22,
+      "max_reference_residual": 0.029980885744006144,
+      "match_ms": 2.287500014062971,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6953125,
+        "collision": 0.78125,
+        "geometry": 0.78125,
+        "combined": 0.78125,
+        "confidence": 0.78125
+      }
+    },
+    {
+      "i": 20,
+      "j": 23,
+      "max_reference_residual": 0.029236694111754644,
+      "match_ms": 2.7308999851811677,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.3515625,
+        "collision": 0.4375,
+        "geometry": 0.46875,
+        "combined": 0.46875,
+        "confidence": 0.3515625
+      }
+    },
+    {
+      "i": 21,
+      "j": 22,
+      "max_reference_residual": 0.02943324295936571,
+      "match_ms": 2.7141000027768314,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.84375,
+        "collision": 0.84375,
+        "geometry": 0.828125,
+        "combined": 0.84375,
+        "confidence": 0.84375
+      }
+    },
+    {
+      "i": 21,
+      "j": 23,
+      "max_reference_residual": 0.029651759924543074,
+      "match_ms": 2.354600001126528,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.34375,
+        "collision": 0.53125,
+        "geometry": 0.53125,
+        "combined": 0.53125,
+        "confidence": 0.34375
+      }
+    },
+    {
+      "i": 21,
+      "j": 24,
+      "max_reference_residual": 0.02819521046622433,
+      "match_ms": 2.3172000073827803,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "color",
+        "geometry": "multiscale",
+        "combined": "shallow",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.2421875,
+        "collision": 0.0703125,
+        "geometry": 0.4375,
+        "combined": 0.3125,
+        "confidence": 0.2421875
+      }
+    },
+    {
+      "i": 22,
+      "j": 23,
+      "max_reference_residual": 0.0299494681024212,
+      "match_ms": 2.4172000121325254,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "color",
+        "geometry": "multiscale",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.15625,
+        "collision": 0.03125,
+        "geometry": 0.234375,
+        "combined": 0.1875,
+        "confidence": 0.1875
+      }
+    },
+    {
+      "i": 22,
+      "j": 24,
+      "max_reference_residual": 0.028983320805358943,
+      "match_ms": 2.4080999719444662,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "color",
+        "geometry": "multiscale",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.1484375,
+        "collision": 0.078125,
+        "geometry": 0.21875,
+        "combined": 0.1484375,
+        "confidence": 0.1484375
+      }
+    },
+    {
+      "i": 22,
+      "j": 25,
+      "max_reference_residual": 0.029882524908869057,
+      "match_ms": 2.4782000109553337,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.308641975308642,
+        "collision": 0.3950617283950617,
+        "geometry": 0.3950617283950617,
+        "combined": 0.308641975308642,
+        "confidence": 0.308641975308642
+      }
+    },
+    {
+      "i": 23,
+      "j": 24,
+      "max_reference_residual": 0.029908707877600336,
+      "match_ms": 2.443600009428337,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6953125,
+        "collision": 0.828125,
+        "geometry": 0.828125,
+        "combined": 0.828125,
+        "confidence": 0.6953125
+      }
+    },
+    {
+      "i": 23,
+      "j": 25,
+      "max_reference_residual": 0.029602180368513104,
+      "match_ms": 2.3422999947797507,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.328125,
+        "collision": 0.4140625,
+        "geometry": 0.4375,
+        "combined": 0.328125,
+        "confidence": 0.328125
+      }
+    },
+    {
+      "i": 23,
+      "j": 26,
+      "max_reference_residual": 0.02953052045052627,
+      "match_ms": 2.4129000084940344,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.3984375,
+        "collision": 0.6171875,
+        "geometry": 0.6171875,
+        "combined": 0.6171875,
+        "confidence": 0.3984375
+      }
+    },
+    {
+      "i": 24,
+      "j": 25,
+      "max_reference_residual": 0.029621205675213282,
+      "match_ms": 2.2979999775998294,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.3828125,
+        "collision": 0.453125,
+        "geometry": 0.4453125,
+        "combined": 0.3828125,
+        "confidence": 0.3828125
+      }
+    },
+    {
+      "i": 24,
+      "j": 26,
+      "max_reference_residual": 0.029960359780642428,
+      "match_ms": 2.7908000047318637,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.21875,
+        "collision": 0.5546875,
+        "geometry": 0.5546875,
+        "combined": 0.5546875,
+        "confidence": 0.21875
+      }
+    },
+    {
+      "i": 24,
+      "j": 27,
+      "max_reference_residual": 0.02916556123380342,
+      "match_ms": 2.3514999775215983,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "color",
+        "geometry": "deep",
+        "combined": "color",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.03125,
+        "collision": 0.03125,
+        "geometry": 0.109375,
+        "combined": 0.03125,
+        "confidence": 0.03125
+      }
+    },
+    {
+      "i": 25,
+      "j": 26,
+      "max_reference_residual": 0.02815099822391963,
+      "match_ms": 2.442299999529496,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.65625,
+        "collision": 0.7734375,
+        "geometry": 0.7734375,
+        "combined": 0.7734375,
+        "confidence": 0.65625
+      }
+    },
+    {
+      "i": 25,
+      "j": 27,
+      "max_reference_residual": 0.029704118924124234,
+      "match_ms": 2.491599996574223,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.0234375,
+        "collision": 0.140625,
+        "geometry": 0.140625,
+        "combined": 0.140625,
+        "confidence": 0.0234375
+      }
+    },
+    {
+      "i": 25,
+      "j": 28,
+      "max_reference_residual": 0.02973032719492841,
+      "match_ms": 2.44759998167865,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.2109375,
+        "collision": 0.2421875,
+        "geometry": 0.2421875,
+        "combined": 0.2421875,
+        "confidence": 0.2109375
+      }
+    },
+    {
+      "i": 26,
+      "j": 27,
+      "max_reference_residual": 0.028882470936604766,
+      "match_ms": 2.462300006300211,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.1328125,
+        "collision": 0.4296875,
+        "geometry": 0.4296875,
+        "combined": 0.4296875,
+        "confidence": 0.1328125
+      }
+    },
+    {
+      "i": 26,
+      "j": 28,
+      "max_reference_residual": 0.027876659989807536,
+      "match_ms": 2.3823999799788,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.578125,
+        "collision": 0.796875,
+        "geometry": 0.796875,
+        "combined": 0.796875,
+        "confidence": 0.796875
+      }
+    },
+    {
+      "i": 26,
+      "j": 29,
+      "max_reference_residual": 0.02608718358887596,
+      "match_ms": 2.425199985736981,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.2734375,
+        "collision": 0.515625,
+        "geometry": 0.515625,
+        "combined": 0.515625,
+        "confidence": 0.2734375
+      }
+    },
+    {
+      "i": 27,
+      "j": 28,
+      "max_reference_residual": 0.029827578927676516,
+      "match_ms": 2.4030999920796603,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.125,
+        "collision": 0.4765625,
+        "geometry": 0.4765625,
+        "combined": 0.4765625,
+        "confidence": 0.4765625
+      }
+    },
+    {
+      "i": 27,
+      "j": 29,
+      "max_reference_residual": 0.029508951708093197,
+      "match_ms": 2.8303000144660473,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.2734375,
+        "collision": 0.40625,
+        "geometry": 0.40625,
+        "combined": 0.2734375,
+        "confidence": 0.2734375
+      }
+    },
+    {
+      "i": 27,
+      "j": 30,
+      "max_reference_residual": 0.029782453570572603,
+      "match_ms": 2.788499987218529,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.1640625,
+        "collision": 0.2578125,
+        "geometry": 0.2578125,
+        "combined": 0.2578125,
+        "confidence": 0.1640625
+      }
+    },
+    {
+      "i": 28,
+      "j": 29,
+      "max_reference_residual": 0.02970838164947378,
+      "match_ms": 2.7907000039704144,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.734375,
+        "collision": 0.8125,
+        "geometry": 0.7578125,
+        "combined": 0.8125,
+        "confidence": 0.734375
+      }
+    },
+    {
+      "i": 28,
+      "j": 30,
+      "max_reference_residual": 0.029651113120960703,
+      "match_ms": 2.286900009494275,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.234375,
+        "collision": 0.3671875,
+        "geometry": 0.3671875,
+        "combined": 0.3671875,
+        "confidence": 0.234375
+      }
+    },
+    {
+      "i": 28,
+      "j": 31,
+      "max_reference_residual": 0.029590378628519803,
+      "match_ms": 2.4856000090949237,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.28125,
+        "collision": 0.3515625,
+        "geometry": 0.3515625,
+        "combined": 0.3515625,
+        "confidence": 0.28125
+      }
+    },
+    {
+      "i": 29,
+      "j": 30,
+      "max_reference_residual": 0.025556989314834647,
+      "match_ms": 2.3950000177137554,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.71875,
+        "collision": 0.8203125,
+        "geometry": 0.8203125,
+        "combined": 0.8203125,
+        "confidence": 0.71875
+      }
+    },
+    {
+      "i": 29,
+      "j": 31,
+      "max_reference_residual": 0.027334185390904507,
+      "match_ms": 2.424400008749217,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "baseline",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.34375,
+        "collision": 0.3984375,
+        "geometry": 0.4140625,
+        "combined": 0.34375,
+        "confidence": 0.34375
+      }
+    },
+    {
+      "i": 29,
+      "j": 32,
+      "max_reference_residual": 0.029699025711802274,
+      "match_ms": 4.081299994140863,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "color",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.28125,
+        "collision": 0.2578125,
+        "geometry": 0.3203125,
+        "combined": 0.0703125,
+        "confidence": 0.28125
+      }
+    },
+    {
+      "i": 30,
+      "j": 31,
+      "max_reference_residual": 0.025884893892528932,
+      "match_ms": 2.368599991314113,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.578125,
+        "collision": 0.6875,
+        "geometry": 0.6875,
+        "combined": 0.6875,
+        "confidence": 0.6875
+      }
+    },
+    {
+      "i": 30,
+      "j": 32,
+      "max_reference_residual": 0.02979350695026287,
+      "match_ms": 2.6083000120706856,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.609375,
+        "collision": 0.6875,
+        "geometry": 0.7109375,
+        "combined": 0.7109375,
+        "confidence": 0.609375
+      }
+    },
+    {
+      "i": 31,
+      "j": 32,
+      "max_reference_residual": 0.029953462495048183,
+      "match_ms": 2.375200012465939,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.78125,
+        "collision": 0.8515625,
+        "geometry": 0.8515625,
+        "combined": 0.8515625,
+        "confidence": 0.78125
+      }
+    }
+  ],
+  "caveat": "Oracle-filtered unique reference ID subset. Redwood is rendered indoor data; Fountain has estimated poses. Not general real-world registration or a novelty claim."
+}

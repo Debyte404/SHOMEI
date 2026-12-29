@@ -1,0 +1,81 @@
+{
+  "dataset": "redwood",
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "torchvision": "0.23.0+cpu",
+  "gpu": null,
+  "epsilon_m": 0.03,
+  "seed": 42,
+  "pairs": 3,
+  "skips": [],
+  "selector_mean_accuracy": {
+    "baseline": 0.9713541666666666,
+    "collision": 0.9921875,
+    "geometry": 0.9921875,
+    "combined": 0.9921875,
+    "confidence": 0.9791666666666666
+  },
+  "pair_results": [
+    {
+      "i": 0,
+      "j": 1,
+      "max_reference_residual": 0.029359606540591443,
+      "match_ms": 27.48370001791045,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9765625,
+        "collision": 1.0,
+        "geometry": 1.0,
+        "combined": 1.0,
+        "confidence": 1.0
+      }
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "max_reference_residual": 0.026848243086276778,
+      "match_ms": 4.4837999739684165,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9453125,
+        "collision": 0.9765625,
+        "geometry": 0.9765625,
+        "combined": 0.9765625,
+        "confidence": 0.9453125
+      }
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "max_reference_residual": 0.027599774000791315,
+      "match_ms": 4.6245999983511865,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.9921875,
+        "collision": 1.0,
+        "geometry": 1.0,
+        "combined": 1.0,
+        "confidence": 0.9921875
+      }
+    }
+  ],
+  "caveat": "Oracle-filtered unique reference ID subset. Redwood is rendered indoor data; Fountain has estimated poses. Not general real-world registration or a novelty claim."
+}

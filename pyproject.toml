@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shomei-certificate"
+version = "0.1.0"
+description = "Geometric error bounds and time-budgeted RANSAC for 3D point cloud registration"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+fragments = ["torch>=2.0"]
+rgbd = ["torch>=2.0", "torchvision>=0.15", "Pillow>=9"]
+
+[tool.setuptools]
+packages = ["shomei"]
+
+[tool.setuptools.package-data]
+shomei = ["native/*.c"]

@@ -1,0 +1,261 @@
+{
+  "dataset": "fountain",
+  "device": "cuda",
+  "torch": "2.10.0+cu130",
+  "torchvision": "0.25.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "epsilon_m": 0.03,
+  "seed": 42,
+  "pairs": 12,
+  "skips": [],
+  "selector_mean_accuracy": {
+    "baseline": 0.6312761350059738,
+    "collision": 0.7795876269414576,
+    "geometry": 0.7794266166367981,
+    "combined": 0.7813797416367981,
+    "confidence": 0.7475955794504182
+  },
+  "pair_results": [
+    {
+      "i": 0,
+      "j": 1,
+      "max_reference_residual": 0.024553441816790363,
+      "match_ms": 111.09610000858083,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.890625,
+        "collision": 0.96875,
+        "geometry": 0.96875,
+        "combined": 0.96875,
+        "confidence": 0.921875
+      }
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "max_reference_residual": 0.029878154225526685,
+      "match_ms": 2.6582999853417277,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.7890625,
+        "collision": 0.921875,
+        "geometry": 0.921875,
+        "combined": 0.921875,
+        "confidence": 0.7890625
+      }
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "max_reference_residual": 0.0292310135256578,
+      "match_ms": 2.687800006242469,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.4921875,
+        "collision": 0.59375,
+        "geometry": 0.59375,
+        "combined": 0.59375,
+        "confidence": 0.59375
+      }
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "max_reference_residual": 0.029965547882295503,
+      "match_ms": 4.6938000014051795,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.8984375,
+        "collision": 0.9296875,
+        "geometry": 0.9296875,
+        "combined": 0.9296875,
+        "confidence": 0.8984375
+      }
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "max_reference_residual": 0.02942753731700755,
+      "match_ms": 2.830800018273294,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "deep",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.625,
+        "collision": 0.8203125,
+        "geometry": 0.796875,
+        "combined": 0.8203125,
+        "confidence": 0.796875
+      }
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "max_reference_residual": 0.028677638255704987,
+      "match_ms": 2.6037999778054655,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.5390625,
+        "collision": 0.71875,
+        "geometry": 0.71875,
+        "combined": 0.71875,
+        "confidence": 0.6875
+      }
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "max_reference_residual": 0.029997188841175065,
+      "match_ms": 3.3059999987017363,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "baseline"
+      },
+      "selected_accuracy": {
+        "baseline": 0.6989247311827957,
+        "collision": 0.8172043010752688,
+        "geometry": 0.8387096774193549,
+        "combined": 0.8387096774193549,
+        "confidence": 0.6989247311827957
+      }
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "max_reference_residual": 0.02993695441406263,
+      "match_ms": 2.6934000197798014,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.140625,
+        "collision": 0.3359375,
+        "geometry": 0.3359375,
+        "combined": 0.3359375,
+        "confidence": 0.3359375
+      }
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "max_reference_residual": 0.02998364589548498,
+      "match_ms": 3.1952999997884035,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.18888888888888888,
+        "collision": 0.5222222222222221,
+        "geometry": 0.5222222222222221,
+        "combined": 0.5222222222222221,
+        "confidence": 0.5222222222222221
+      }
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "max_reference_residual": 0.029807195187479974,
+      "match_ms": 2.693099988391623,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.84375,
+        "collision": 0.9453125,
+        "geometry": 0.9453125,
+        "combined": 0.9453125,
+        "confidence": 0.9453125
+      }
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "max_reference_residual": 0.029668178219438523,
+      "match_ms": 2.597799990326166,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "multiscale",
+        "geometry": "multiscale",
+        "combined": "multiscale",
+        "confidence": "multiscale"
+      },
+      "selected_accuracy": {
+        "baseline": 0.859375,
+        "collision": 0.9609375,
+        "geometry": 0.9609375,
+        "combined": 0.9609375,
+        "confidence": 0.9609375
+      }
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "max_reference_residual": 0.02977261515957454,
+      "match_ms": 2.65499998931773,
+      "choices": {
+        "baseline": "baseline",
+        "collision": "deep",
+        "geometry": "deep",
+        "combined": "deep",
+        "confidence": "deep"
+      },
+      "selected_accuracy": {
+        "baseline": 0.609375,
+        "collision": 0.8203125,
+        "geometry": 0.8203125,
+        "combined": 0.8203125,
+        "confidence": 0.8203125
+      }
+    }
+  ],
+  "caveat": "Oracle-filtered unique reference ID subset. Redwood is rendered indoor data; Fountain has estimated poses. Not general real-world registration or a novelty claim."
+}

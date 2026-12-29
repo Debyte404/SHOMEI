@@ -1,0 +1,108 @@
+{
+  "config": {
+    "points": 128,
+    "seeds": 20,
+    "epsilon": 0.01,
+    "output": "results"
+  },
+  "checks": 240,
+  "violations": 0,
+  "summary": [
+    {
+      "mode": "collapse",
+      "fraction": 0.0,
+      "errors": 0,
+      "collision": 0,
+      "geometry": 0,
+      "combined": 0
+    },
+    {
+      "mode": "collapse",
+      "fraction": 0.1,
+      "errors": 13,
+      "collision": 13,
+      "geometry": 7,
+      "combined": 13
+    },
+    {
+      "mode": "collapse",
+      "fraction": 0.25,
+      "errors": 32,
+      "collision": 32,
+      "geometry": 16,
+      "combined": 32
+    },
+    {
+      "mode": "collapse",
+      "fraction": 0.5,
+      "errors": 64,
+      "collision": 64,
+      "geometry": 32,
+      "combined": 64
+    },
+    {
+      "mode": "swap",
+      "fraction": 0.0,
+      "errors": 0,
+      "collision": 0,
+      "geometry": 0,
+      "combined": 0
+    },
+    {
+      "mode": "swap",
+      "fraction": 0.1,
+      "errors": 13,
+      "collision": 0,
+      "geometry": 7,
+      "combined": 13
+    },
+    {
+      "mode": "swap",
+      "fraction": 0.25,
+      "errors": 32,
+      "collision": 0,
+      "geometry": 16.05,
+      "combined": 32
+    },
+    {
+      "mode": "swap",
+      "fraction": 0.5,
+      "errors": 64,
+      "collision": 0,
+      "geometry": 32.05,
+      "combined": 64
+    },
+    {
+      "mode": "random",
+      "fraction": 0.0,
+      "errors": 0,
+      "collision": 0,
+      "geometry": 0,
+      "combined": 0
+    },
+    {
+      "mode": "random",
+      "fraction": 0.1,
+      "errors": 13,
+      "collision": 11.95,
+      "geometry": 7,
+      "combined": 13
+    },
+    {
+      "mode": "random",
+      "fraction": 0.25,
+      "errors": 32,
+      "collision": 25.55,
+      "geometry": 16.15,
+      "combined": 32
+    },
+    {
+      "mode": "random",
+      "fraction": 0.5,
+      "errors": 64,
+      "collision": 38.9,
+      "geometry": 32,
+      "combined": 64
+    }
+  ]
+}

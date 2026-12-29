@@ -1,0 +1,323 @@
+{
+  "settings": {
+    "archive": "data\\3DMatch-dev-full.zip",
+    "metadata": "data\\overlap-predator\\OverlapPredator-8c78f125fc58d62ad7d149adf1fed43ed54937e4\\configs\\benchmarks",
+    "output": "results\\timed_certificate_dev_2p9",
+    "device": "cuda",
+    "split": "dev",
+    "budget_ms": 2.9,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "samplers": [
+      "certificate_supported",
+      "certificate_refill"
+    ],
+    "max_pairs_per_scene": 0,
+    "feature_seed": 42,
+    "queries": 256,
+    "targets": 5000,
+    "epsilon_m": 0.1,
+    "numpy": "2.5.5",
+    "torch": "2.10.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "elapsed_seconds": 20.449211700004525
+  },
+  "pair_count": 525,
+  "summary": {
+    "mutual": {
+      "runs": 1575,
+      "successes": 693,
+      "success_rate": 0.44,
+      "gained_vs_mutual": 0,
+      "lost_vs_mutual": 0,
+      "median_verify_ms": 2.796400003717281,
+      "median_hypotheses_fitted": 510.0,
+      "median_hypotheses_scored": 500.0,
+      "no_pose": 0,
+      "mean_verify_ms": 2.812025079601592,
+      "p95_verify_ms": 2.932929999951739,
+      "budget_overrun_rate": 0.07238095238095238
+    },
+    "certificate_rejection": {
+      "runs": 1575,
+      "successes": 802,
+      "success_rate": 0.5092063492063492,
+      "gained_vs_mutual": 161,
+      "lost_vs_mutual": 52,
+      "median_verify_ms": 2.778299996862188,
+      "median_hypotheses_fitted": 331.0,
+      "median_hypotheses_scored": 320.0,
+      "no_pose": 0,
+      "mean_verify_ms": 2.563793396675176,
+      "p95_verify_ms": 2.905219999956898,
+      "budget_overrun_rate": 0.05206349206349206
+    },
+    "certificate_supported": {
+      "runs": 1575,
+      "successes": 807,
+      "success_rate": 0.5123809523809524,
+      "gained_vs_mutual": 183,
+      "lost_vs_mutual": 69,
+      "median_verify_ms": 2.796700006001629,
+      "median_hypotheses_fitted": 252.0,
+      "median_hypotheses_scored": 245.0,
+      "no_pose": 10,
+      "mean_verify_ms": 2.773180253885036,
+      "p95_verify_ms": 2.9098600090947,
+      "budget_overrun_rate": 0.05714285714285714
+    },
+    "certificate_refill": {
+      "runs": 1575,
+      "successes": 807,
+      "success_rate": 0.5123809523809524,
+      "gained_vs_mutual": 168,
+      "lost_vs_mutual": 54,
+      "median_verify_ms": 2.812699996866286,
+      "median_hypotheses_fitted": 331.0,
+      "median_hypotheses_scored": 320.0,
+      "no_pose": 1,
+      "mean_verify_ms": 2.8205399998530214,
+      "p95_verify_ms": 2.9595599946333095,
+      "budget_overrun_rate": 0.10857142857142857
+    }
+  },
+  "by_seed": {
+    "42": {
+      "mutual": {
+        "runs": 525,
+        "successes": 233,
+        "success_rate": 0.4438095238095238,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.797399996779859,
+        "median_hypotheses_fitted": 504.0,
+        "median_hypotheses_scored": 448.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.8181668575797674,
+        "p95_verify_ms": 2.9603000002680346,
+        "budget_overrun_rate": 0.09523809523809523
+      },
+      "certificate_rejection": {
+        "runs": 525,
+        "successes": 265,
+        "success_rate": 0.5047619047619047,
+        "gained_vs_mutual": 52,
+        "lost_vs_mutual": 20,
+        "median_verify_ms": 2.7793999906862155,
+        "median_hypotheses_fitted": 328.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.5738001904184267,
+        "p95_verify_ms": 2.911200007656589,
+        "budget_overrun_rate": 0.05904761904761905
+      },
+      "certificate_supported": {
+        "runs": 525,
+        "successes": 265,
+        "success_rate": 0.5047619047619047,
+        "gained_vs_mutual": 59,
+        "lost_vs_mutual": 27,
+        "median_verify_ms": 2.7972999960184097,
+        "median_hypotheses_fitted": 250.0,
+        "median_hypotheses_scored": 243.0,
+        "no_pose": 4,
+        "mean_verify_ms": 2.7755241903443157,
+        "p95_verify_ms": 2.912079991074279,
+        "budget_overrun_rate": 0.06095238095238095
+      },
+      "certificate_refill": {
+        "runs": 525,
+        "successes": 265,
+        "success_rate": 0.5047619047619047,
+        "gained_vs_mutual": 54,
+        "lost_vs_mutual": 22,
+        "median_verify_ms": 2.815899992128834,
+        "median_hypotheses_fitted": 326.0,
+        "median_hypotheses_scored": 313.0,
+        "no_pose": 1,
+        "mean_verify_ms": 2.8244611424382864,
+        "p95_verify_ms": 2.9778200027067214,
+        "budget_overrun_rate": 0.11238095238095239
+      }
+    },
+    "43": {
+      "mutual": {
+        "runs": 525,
+        "successes": 219,
+        "success_rate": 0.41714285714285715,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.7972000098088756,
+        "median_hypotheses_fitted": 510.0,
+        "median_hypotheses_scored": 497.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.8108923808516315,
+        "p95_verify_ms": 2.9251000087242573,
+        "budget_overrun_rate": 0.06857142857142857
+      },
+      "certificate_rejection": {
+        "runs": 525,
+        "successes": 266,
+        "success_rate": 0.5066666666666667,
+        "gained_vs_mutual": 62,
+        "lost_vs_mutual": 15,
+        "median_verify_ms": 2.781300005153753,
+        "median_hypotheses_fitted": 327.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.560205904578435,
+        "p95_verify_ms": 2.9128999944077805,
+        "budget_overrun_rate": 0.05904761904761905
+      },
+      "certificate_supported": {
+        "runs": 525,
+        "successes": 270,
+        "success_rate": 0.5142857142857142,
+        "gained_vs_mutual": 69,
+        "lost_vs_mutual": 18,
+        "median_verify_ms": 2.7965999906882644,
+        "median_hypotheses_fitted": 251.0,
+        "median_hypotheses_scored": 245.0,
+        "no_pose": 3,
+        "mean_verify_ms": 2.771254666676257,
+        "p95_verify_ms": 2.916280005592853,
+        "budget_overrun_rate": 0.06095238095238095
+      },
+      "certificate_refill": {
+        "runs": 525,
+        "successes": 266,
+        "success_rate": 0.5066666666666667,
+        "gained_vs_mutual": 62,
+        "lost_vs_mutual": 15,
+        "median_verify_ms": 2.8125999961048365,
+        "median_hypotheses_fitted": 331.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.822401714400344,
+        "p95_verify_ms": 2.9672999982722104,
+        "budget_overrun_rate": 0.12571428571428572
+      }
+    },
+    "44": {
+      "mutual": {
+        "runs": 525,
+        "successes": 241,
+        "success_rate": 0.45904761904761904,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.7947999915340915,
+        "median_hypotheses_fitted": 512.0,
+        "median_hypotheses_scored": 510.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.8070160003733777,
+        "p95_verify_ms": 2.9024199990089983,
+        "budget_overrun_rate": 0.05333333333333334
+      },
+      "certificate_rejection": {
+        "runs": 525,
+        "successes": 271,
+        "success_rate": 0.5161904761904762,
+        "gained_vs_mutual": 47,
+        "lost_vs_mutual": 17,
+        "median_verify_ms": 2.7754000038839877,
+        "median_hypotheses_fitted": 338.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.5573740950286656,
+        "p95_verify_ms": 2.8914200025610626,
+        "budget_overrun_rate": 0.0380952380952381
+      },
+      "certificate_supported": {
+        "runs": 525,
+        "successes": 272,
+        "success_rate": 0.518095238095238,
+        "gained_vs_mutual": 55,
+        "lost_vs_mutual": 24,
+        "median_verify_ms": 2.7965999906882644,
+        "median_hypotheses_fitted": 256.0,
+        "median_hypotheses_scored": 248.0,
+        "no_pose": 3,
+        "mean_verify_ms": 2.7727619046345353,
+        "p95_verify_ms": 2.8992600011406466,
+        "budget_overrun_rate": 0.049523809523809526
+      },
+      "certificate_refill": {
+        "runs": 525,
+        "successes": 276,
+        "success_rate": 0.5257142857142857,
+        "gained_vs_mutual": 52,
+        "lost_vs_mutual": 17,
+        "median_verify_ms": 2.810899997712113,
+        "median_hypotheses_fitted": 337.0,
+        "median_hypotheses_scored": 326.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.8147571427204334,
+        "p95_verify_ms": 2.9284399934113026,
+        "budget_overrun_rate": 0.08761904761904762
+      }
+    }
+  },
+  "by_scene": {
+    "7-scenes-redkitchen": {
+      "mutual": {
+        "runs": 1575,
+        "successes": 693,
+        "success_rate": 0.44,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.796400003717281,
+        "median_hypotheses_fitted": 510.0,
+        "median_hypotheses_scored": 500.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.812025079601592,
+        "p95_verify_ms": 2.932929999951739,
+        "budget_overrun_rate": 0.07238095238095238
+      },
+      "certificate_rejection": {
+        "runs": 1575,
+        "successes": 802,
+        "success_rate": 0.5092063492063492,
+        "gained_vs_mutual": 161,
+        "lost_vs_mutual": 52,
+        "median_verify_ms": 2.778299996862188,
+        "median_hypotheses_fitted": 331.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 0,
+        "mean_verify_ms": 2.563793396675176,
+        "p95_verify_ms": 2.905219999956898,
+        "budget_overrun_rate": 0.05206349206349206
+      },
+      "certificate_supported": {
+        "runs": 1575,
+        "successes": 807,
+        "success_rate": 0.5123809523809524,
+        "gained_vs_mutual": 183,
+        "lost_vs_mutual": 69,
+        "median_verify_ms": 2.796700006001629,
+        "median_hypotheses_fitted": 252.0,
+        "median_hypotheses_scored": 245.0,
+        "no_pose": 10,
+        "mean_verify_ms": 2.773180253885036,
+        "p95_verify_ms": 2.9098600090947,
+        "budget_overrun_rate": 0.05714285714285714
+      },
+      "certificate_refill": {
+        "runs": 1575,
+        "successes": 807,
+        "success_rate": 0.5123809523809524,
+        "gained_vs_mutual": 168,
+        "lost_vs_mutual": 54,
+        "median_verify_ms": 2.812699996866286,
+        "median_hypotheses_fitted": 331.0,
+        "median_hypotheses_scored": 320.0,
+        "no_pose": 1,
+        "mean_verify_ms": 2.8205399998530214,
+        "p95_verify_ms": 2.9595599946333095,
+        "budget_overrun_rate": 0.10857142857142857
+      }
+    }
+  }
+}

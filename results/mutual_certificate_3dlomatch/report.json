@@ -1,0 +1,536 @@
+{
+  "settings": {
+    "archive": "data\\3DMatch-heldout-full.zip",
+    "metadata": "data\\overlap-predator\\OverlapPredator-8c78f125fc58d62ad7d149adf1fed43ed54937e4\\configs\\benchmarks",
+    "output": "results\\mutual_certificate_3dlomatch",
+    "device": "cuda",
+    "split": "heldout",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "max_pairs_per_scene": 0,
+    "feature_seed": 42,
+    "trials": 512,
+    "maximum_certificate_proposals": 8192,
+    "queries": 256,
+    "targets": 5000,
+    "epsilon_m": 0.1,
+    "numpy": "2.5.5",
+    "torch": "2.10.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "elapsed_seconds": 93.31496370000241
+  },
+  "pair_count": 1256,
+  "summary": {
+    "mutual": {
+      "runs": 3768,
+      "successes": 1485,
+      "success_rate": 0.39410828025477707,
+      "gained_vs_mutual": 0,
+      "lost_vs_mutual": 0,
+      "median_verify_ms": 5.295650000334717,
+      "median_hypotheses_fitted": 490.0,
+      "median_hypotheses_scored": 490.0,
+      "no_pose": 0
+    },
+    "mutual_double": {
+      "runs": 3768,
+      "successes": 1564,
+      "success_rate": 0.4150743099787686,
+      "gained_vs_mutual": 163,
+      "lost_vs_mutual": 84,
+      "median_verify_ms": 10.995750002621207,
+      "median_hypotheses_fitted": 976.0,
+      "median_hypotheses_scored": 976.0,
+      "no_pose": 0
+    },
+    "certificate_same_draws": {
+      "runs": 3768,
+      "successes": 1458,
+      "success_rate": 0.3869426751592357,
+      "gained_vs_mutual": 19,
+      "lost_vs_mutual": 46,
+      "median_verify_ms": 1.0928499978035688,
+      "median_hypotheses_fitted": 34.0,
+      "median_hypotheses_scored": 34.0,
+      "no_pose": 0
+    },
+    "certificate_resample": {
+      "runs": 3768,
+      "successes": 1652,
+      "success_rate": 0.43842887473460723,
+      "gained_vs_mutual": 301,
+      "lost_vs_mutual": 134,
+      "median_verify_ms": 5.702649999875575,
+      "median_hypotheses_fitted": 480.0,
+      "median_hypotheses_scored": 480.0,
+      "no_pose": 0
+    }
+  },
+  "by_seed": {
+    "42": {
+      "mutual": {
+        "runs": 1256,
+        "successes": 493,
+        "success_rate": 0.392515923566879,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.334349989425391,
+        "median_hypotheses_fitted": 492.0,
+        "median_hypotheses_scored": 492.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 1256,
+        "successes": 520,
+        "success_rate": 0.4140127388535032,
+        "gained_vs_mutual": 55,
+        "lost_vs_mutual": 28,
+        "median_verify_ms": 10.97134999872651,
+        "median_hypotheses_fitted": 971.0,
+        "median_hypotheses_scored": 971.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 1256,
+        "successes": 494,
+        "success_rate": 0.39331210191082805,
+        "gained_vs_mutual": 8,
+        "lost_vs_mutual": 7,
+        "median_verify_ms": 1.1065500002587214,
+        "median_hypotheses_fitted": 34.0,
+        "median_hypotheses_scored": 34.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 1256,
+        "successes": 549,
+        "success_rate": 0.43710191082802546,
+        "gained_vs_mutual": 103,
+        "lost_vs_mutual": 47,
+        "median_verify_ms": 5.716799998481292,
+        "median_hypotheses_fitted": 480.0,
+        "median_hypotheses_scored": 480.0,
+        "no_pose": 0
+      }
+    },
+    "43": {
+      "mutual": {
+        "runs": 1256,
+        "successes": 502,
+        "success_rate": 0.3996815286624204,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.275799994706176,
+        "median_hypotheses_fitted": 489.0,
+        "median_hypotheses_scored": 489.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 1256,
+        "successes": 519,
+        "success_rate": 0.41321656050955413,
+        "gained_vs_mutual": 47,
+        "lost_vs_mutual": 30,
+        "median_verify_ms": 10.98325000202749,
+        "median_hypotheses_fitted": 975.0,
+        "median_hypotheses_scored": 975.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 1256,
+        "successes": 483,
+        "success_rate": 0.38455414012738853,
+        "gained_vs_mutual": 4,
+        "lost_vs_mutual": 23,
+        "median_verify_ms": 1.0832500047399662,
+        "median_hypotheses_fitted": 34.0,
+        "median_hypotheses_scored": 34.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 1256,
+        "successes": 543,
+        "success_rate": 0.4323248407643312,
+        "gained_vs_mutual": 94,
+        "lost_vs_mutual": 53,
+        "median_verify_ms": 5.698099994333461,
+        "median_hypotheses_fitted": 479.0,
+        "median_hypotheses_scored": 479.0,
+        "no_pose": 0
+      }
+    },
+    "44": {
+      "mutual": {
+        "runs": 1256,
+        "successes": 490,
+        "success_rate": 0.39012738853503187,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.276500000036322,
+        "median_hypotheses_fitted": 488.0,
+        "median_hypotheses_scored": 488.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 1256,
+        "successes": 525,
+        "success_rate": 0.4179936305732484,
+        "gained_vs_mutual": 61,
+        "lost_vs_mutual": 26,
+        "median_verify_ms": 11.049499997170642,
+        "median_hypotheses_fitted": 980.0,
+        "median_hypotheses_scored": 980.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 1256,
+        "successes": 481,
+        "success_rate": 0.38296178343949044,
+        "gained_vs_mutual": 7,
+        "lost_vs_mutual": 16,
+        "median_verify_ms": 1.0904999944614246,
+        "median_hypotheses_fitted": 35.0,
+        "median_hypotheses_scored": 35.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 1256,
+        "successes": 560,
+        "success_rate": 0.445859872611465,
+        "gained_vs_mutual": 104,
+        "lost_vs_mutual": 34,
+        "median_verify_ms": 5.692200000339653,
+        "median_hypotheses_fitted": 482.0,
+        "median_hypotheses_scored": 482.0,
+        "no_pose": 0
+      }
+    }
+  },
+  "by_scene": {
+    "sun3d-home_at-home_at_scan1_2013_jan_1": {
+      "mutual": {
+        "runs": 867,
+        "successes": 263,
+        "success_rate": 0.3033448673587082,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.397399989305995,
+        "median_hypotheses_fitted": 489.0,
+        "median_hypotheses_scored": 489.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 867,
+        "successes": 290,
+        "success_rate": 0.3344867358708189,
+        "gained_vs_mutual": 47,
+        "lost_vs_mutual": 20,
+        "median_verify_ms": 11.305499996524304,
+        "median_hypotheses_fitted": 974.0,
+        "median_hypotheses_scored": 974.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 867,
+        "successes": 258,
+        "success_rate": 0.2975778546712803,
+        "gained_vs_mutual": 5,
+        "lost_vs_mutual": 10,
+        "median_verify_ms": 1.056100009009242,
+        "median_hypotheses_fitted": 35.0,
+        "median_hypotheses_scored": 35.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 867,
+        "successes": 317,
+        "success_rate": 0.36562860438292966,
+        "gained_vs_mutual": 78,
+        "lost_vs_mutual": 24,
+        "median_verify_ms": 5.801499995868653,
+        "median_hypotheses_fitted": 482.0,
+        "median_hypotheses_scored": 482.0,
+        "no_pose": 0
+      }
+    },
+    "sun3d-home_md-home_md_scan9_2012_sep_30": {
+      "mutual": {
+        "runs": 690,
+        "successes": 322,
+        "success_rate": 0.4666666666666667,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.378099995141383,
+        "median_hypotheses_fitted": 488.0,
+        "median_hypotheses_scored": 488.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 690,
+        "successes": 335,
+        "success_rate": 0.4855072463768116,
+        "gained_vs_mutual": 26,
+        "lost_vs_mutual": 13,
+        "median_verify_ms": 10.957849997794256,
+        "median_hypotheses_fitted": 971.0,
+        "median_hypotheses_scored": 971.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 690,
+        "successes": 317,
+        "success_rate": 0.45942028985507244,
+        "gained_vs_mutual": 1,
+        "lost_vs_mutual": 6,
+        "median_verify_ms": 1.0925499955192208,
+        "median_hypotheses_fitted": 43.0,
+        "median_hypotheses_scored": 43.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 690,
+        "successes": 358,
+        "success_rate": 0.518840579710145,
+        "gained_vs_mutual": 60,
+        "lost_vs_mutual": 24,
+        "median_verify_ms": 5.826249995152466,
+        "median_hypotheses_fitted": 477.5,
+        "median_hypotheses_scored": 477.5,
+        "no_pose": 0
+      }
+    },
+    "sun3d-hotel_uc-scan3": {
+      "mutual": {
+        "runs": 654,
+        "successes": 339,
+        "success_rate": 0.518348623853211,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.328200008079875,
+        "median_hypotheses_fitted": 491.0,
+        "median_hypotheses_scored": 491.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 654,
+        "successes": 339,
+        "success_rate": 0.518348623853211,
+        "gained_vs_mutual": 23,
+        "lost_vs_mutual": 23,
+        "median_verify_ms": 11.037050004233606,
+        "median_hypotheses_fitted": 979.0,
+        "median_hypotheses_scored": 979.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 654,
+        "successes": 330,
+        "success_rate": 0.5045871559633027,
+        "gained_vs_mutual": 4,
+        "lost_vs_mutual": 13,
+        "median_verify_ms": 1.1038000011467375,
+        "median_hypotheses_fitted": 28.0,
+        "median_hypotheses_scored": 28.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 654,
+        "successes": 355,
+        "success_rate": 0.5428134556574924,
+        "gained_vs_mutual": 47,
+        "lost_vs_mutual": 31,
+        "median_verify_ms": 5.553599999984726,
+        "median_hypotheses_fitted": 453.0,
+        "median_hypotheses_scored": 453.0,
+        "no_pose": 0
+      }
+    },
+    "sun3d-hotel_umd-maryland_hotel1": {
+      "mutual": {
+        "runs": 474,
+        "successes": 189,
+        "success_rate": 0.3987341772151899,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.266450003546197,
+        "median_hypotheses_fitted": 492.0,
+        "median_hypotheses_scored": 492.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 474,
+        "successes": 201,
+        "success_rate": 0.4240506329113924,
+        "gained_vs_mutual": 20,
+        "lost_vs_mutual": 8,
+        "median_verify_ms": 11.051099994801916,
+        "median_hypotheses_fitted": 981.0,
+        "median_hypotheses_scored": 981.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 474,
+        "successes": 184,
+        "success_rate": 0.3881856540084388,
+        "gained_vs_mutual": 4,
+        "lost_vs_mutual": 9,
+        "median_verify_ms": 1.1440000016591512,
+        "median_hypotheses_fitted": 28.0,
+        "median_hypotheses_scored": 28.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 474,
+        "successes": 207,
+        "success_rate": 0.43670886075949367,
+        "gained_vs_mutual": 31,
+        "lost_vs_mutual": 13,
+        "median_verify_ms": 5.509199996595271,
+        "median_hypotheses_fitted": 436.5,
+        "median_hypotheses_scored": 436.5,
+        "no_pose": 0
+      }
+    },
+    "sun3d-hotel_umd-maryland_hotel3": {
+      "mutual": {
+        "runs": 147,
+        "successes": 64,
+        "success_rate": 0.43537414965986393,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.18490000104066,
+        "median_hypotheses_fitted": 491.0,
+        "median_hypotheses_scored": 491.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 147,
+        "successes": 69,
+        "success_rate": 0.46938775510204084,
+        "gained_vs_mutual": 6,
+        "lost_vs_mutual": 1,
+        "median_verify_ms": 10.91870000527706,
+        "median_hypotheses_fitted": 980.0,
+        "median_hypotheses_scored": 980.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 147,
+        "successes": 63,
+        "success_rate": 0.42857142857142855,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 1,
+        "median_verify_ms": 1.1337000032654032,
+        "median_hypotheses_fitted": 36.0,
+        "median_hypotheses_scored": 36.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 147,
+        "successes": 71,
+        "success_rate": 0.48299319727891155,
+        "gained_vs_mutual": 9,
+        "lost_vs_mutual": 2,
+        "median_verify_ms": 5.778400009148754,
+        "median_hypotheses_fitted": 484.0,
+        "median_hypotheses_scored": 484.0,
+        "no_pose": 0
+      }
+    },
+    "sun3d-mit_76_studyroom-76-1studyroom2": {
+      "mutual": {
+        "runs": 720,
+        "successes": 238,
+        "success_rate": 0.33055555555555555,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.18010000087088,
+        "median_hypotheses_fitted": 490.0,
+        "median_hypotheses_scored": 490.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 720,
+        "successes": 255,
+        "success_rate": 0.3541666666666667,
+        "gained_vs_mutual": 32,
+        "lost_vs_mutual": 15,
+        "median_verify_ms": 10.82950000272831,
+        "median_hypotheses_fitted": 978.0,
+        "median_hypotheses_scored": 978.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 720,
+        "successes": 234,
+        "success_rate": 0.325,
+        "gained_vs_mutual": 3,
+        "lost_vs_mutual": 7,
+        "median_verify_ms": 1.094700004614424,
+        "median_hypotheses_fitted": 36.0,
+        "median_hypotheses_scored": 36.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 720,
+        "successes": 265,
+        "success_rate": 0.3680555555555556,
+        "gained_vs_mutual": 58,
+        "lost_vs_mutual": 31,
+        "median_verify_ms": 5.7013000041479245,
+        "median_hypotheses_fitted": 485.0,
+        "median_hypotheses_scored": 485.0,
+        "no_pose": 0
+      }
+    },
+    "sun3d-mit_lab_hj-lab_hj_tea_nov_2_2012_scan1_erika": {
+      "mutual": {
+        "runs": 216,
+        "successes": 70,
+        "success_rate": 0.32407407407407407,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 5.087999990792014,
+        "median_hypotheses_fitted": 487.0,
+        "median_hypotheses_scored": 487.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 216,
+        "successes": 75,
+        "success_rate": 0.3472222222222222,
+        "gained_vs_mutual": 9,
+        "lost_vs_mutual": 4,
+        "median_verify_ms": 10.690550006984267,
+        "median_hypotheses_fitted": 972.0,
+        "median_hypotheses_scored": 972.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 216,
+        "successes": 72,
+        "success_rate": 0.3333333333333333,
+        "gained_vs_mutual": 2,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 1.0197499941568822,
+        "median_hypotheses_fitted": 36.0,
+        "median_hypotheses_scored": 36.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 216,
+        "successes": 79,
+        "success_rate": 0.36574074074074076,
+        "gained_vs_mutual": 18,
+        "lost_vs_mutual": 9,
+        "median_verify_ms": 5.607500002952293,
+        "median_hypotheses_fitted": 479.5,
+        "median_hypotheses_scored": 479.5,
+        "no_pose": 0
+      }
+    }
+  }
+}

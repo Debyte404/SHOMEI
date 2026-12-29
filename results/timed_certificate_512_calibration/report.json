@@ -1,0 +1,166 @@
+{
+  "settings": {
+    "archive": "data\\3DMatch-dev-full.zip",
+    "metadata": "data\\overlap-predator\\OverlapPredator-8c78f125fc58d62ad7d149adf1fed43ed54937e4\\configs\\benchmarks",
+    "output": "results\\timed_certificate_512_calibration",
+    "device": "cuda",
+    "split": "dev",
+    "seeds": [
+      42
+    ],
+    "max_pairs_per_scene": 0,
+    "feature_seed": 42,
+    "trials": 512,
+    "maximum_certificate_proposals": 8192,
+    "queries": 256,
+    "targets": 5000,
+    "epsilon_m": 0.1,
+    "numpy": "2.5.5",
+    "torch": "2.10.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "elapsed_seconds": 10.434256199994707
+  },
+  "pair_count": 525,
+  "summary": {
+    "mutual": {
+      "runs": 525,
+      "successes": 235,
+      "success_rate": 0.44761904761904764,
+      "gained_vs_mutual": 0,
+      "lost_vs_mutual": 0,
+      "median_verify_ms": 2.9162999999243766,
+      "median_hypotheses_fitted": 491.0,
+      "median_hypotheses_scored": 491.0,
+      "no_pose": 0
+    },
+    "mutual_double": {
+      "runs": 525,
+      "successes": 246,
+      "success_rate": 0.4685714285714286,
+      "gained_vs_mutual": 24,
+      "lost_vs_mutual": 13,
+      "median_verify_ms": 5.932800006121397,
+      "median_hypotheses_fitted": 968.0,
+      "median_hypotheses_scored": 968.0,
+      "no_pose": 0
+    },
+    "certificate_same_draws": {
+      "runs": 525,
+      "successes": 231,
+      "success_rate": 0.44,
+      "gained_vs_mutual": 3,
+      "lost_vs_mutual": 7,
+      "median_verify_ms": 0.9512999968137592,
+      "median_hypotheses_fitted": 28.0,
+      "median_hypotheses_scored": 28.0,
+      "no_pose": 0
+    },
+    "certificate_resample": {
+      "runs": 525,
+      "successes": 263,
+      "success_rate": 0.5009523809523809,
+      "gained_vs_mutual": 50,
+      "lost_vs_mutual": 22,
+      "median_verify_ms": 3.219499994884245,
+      "median_hypotheses_fitted": 445.0,
+      "median_hypotheses_scored": 445.0,
+      "no_pose": 0
+    }
+  },
+  "by_seed": {
+    "42": {
+      "mutual": {
+        "runs": 525,
+        "successes": 235,
+        "success_rate": 0.44761904761904764,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.9162999999243766,
+        "median_hypotheses_fitted": 491.0,
+        "median_hypotheses_scored": 491.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 525,
+        "successes": 246,
+        "success_rate": 0.4685714285714286,
+        "gained_vs_mutual": 24,
+        "lost_vs_mutual": 13,
+        "median_verify_ms": 5.932800006121397,
+        "median_hypotheses_fitted": 968.0,
+        "median_hypotheses_scored": 968.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 525,
+        "successes": 231,
+        "success_rate": 0.44,
+        "gained_vs_mutual": 3,
+        "lost_vs_mutual": 7,
+        "median_verify_ms": 0.9512999968137592,
+        "median_hypotheses_fitted": 28.0,
+        "median_hypotheses_scored": 28.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 525,
+        "successes": 263,
+        "success_rate": 0.5009523809523809,
+        "gained_vs_mutual": 50,
+        "lost_vs_mutual": 22,
+        "median_verify_ms": 3.219499994884245,
+        "median_hypotheses_fitted": 445.0,
+        "median_hypotheses_scored": 445.0,
+        "no_pose": 0
+      }
+    }
+  },
+  "by_scene": {
+    "7-scenes-redkitchen": {
+      "mutual": {
+        "runs": 525,
+        "successes": 235,
+        "success_rate": 0.44761904761904764,
+        "gained_vs_mutual": 0,
+        "lost_vs_mutual": 0,
+        "median_verify_ms": 2.9162999999243766,
+        "median_hypotheses_fitted": 491.0,
+        "median_hypotheses_scored": 491.0,
+        "no_pose": 0
+      },
+      "mutual_double": {
+        "runs": 525,
+        "successes": 246,
+        "success_rate": 0.4685714285714286,
+        "gained_vs_mutual": 24,
+        "lost_vs_mutual": 13,
+        "median_verify_ms": 5.932800006121397,
+        "median_hypotheses_fitted": 968.0,
+        "median_hypotheses_scored": 968.0,
+        "no_pose": 0
+      },
+      "certificate_same_draws": {
+        "runs": 525,
+        "successes": 231,
+        "success_rate": 0.44,
+        "gained_vs_mutual": 3,
+        "lost_vs_mutual": 7,
+        "median_verify_ms": 0.9512999968137592,
+        "median_hypotheses_fitted": 28.0,
+        "median_hypotheses_scored": 28.0,
+        "no_pose": 0
+      },
+      "certificate_resample": {
+        "runs": 525,
+        "successes": 263,
+        "success_rate": 0.5009523809523809,
+        "gained_vs_mutual": 50,
+        "lost_vs_mutual": 22,
+        "median_verify_ms": 3.219499994884245,
+        "median_hypotheses_fitted": 445.0,
+        "median_hypotheses_scored": 445.0,
+        "no_pose": 0
+      }
+    }
+  }
+}
