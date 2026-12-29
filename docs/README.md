@@ -20,6 +20,7 @@ experiment documents. The short answer to "where is a number from?" is:
 | [CLAIMS.md](CLAIMS.md) | Canonical claims with exact values and EVIDENCE section pointers. |
 | [EVIDENCE.md](EVIDENCE.md) | Measurement ledger: protocol, per-study tables, result paths, corrections, limits and reproduction commands. |
 | [CRITIQUE.md](CRITIQUE.md) | Self-audit of claims, code-audit findings, superseded runs and active falsifiers. |
+| [FUTURE_WORK.md](FUTURE_WORK.md) | Open research leads, starting with orientation/free-space verification for the MIT study failure. |
 | [MATH.md](MATH.md) | Certificate assumptions, proof outline and limits. |
 | [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) | Open3D 0.20 RANSAC/FGR comparison on the same matches and deadline. |
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
