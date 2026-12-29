@@ -379,6 +379,26 @@ def main():
               fill=(18, 34, 48), font=font(18, True))
     composed.save(out / "matches_board.png")
     print("saved", out / "matches_board.png")
+
+    # Clean two-panel version for the paper (no title/footer; caption carries it).
+    pw, ph, pgap = 900, 675, 140
+    clean = Image.new("RGB", (pw * 2 + pgap + 48, ph + 36), "white")
+    clean.paste(photo_a.resize((pw, ph), Image.LANCZOS), (24, 18))
+    clean.paste(photo_b.resize((pw, ph), Image.LANCZOS), (24 + pw + pgap, 18))
+    layer = Image.new("RGBA", clean.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    for idx in chosen:
+        pa = np.array([24 + uv_a[idx, 0] * pw / meta["width"], 18 + uv_a[idx, 1] * ph / meta["height"]])
+        pb = np.array([24 + pw + pgap + uv_b[idx, 0] * pw / meta["width"],
+                       18 + uv_b[idx, 1] * ph / meta["height"]])
+        color = green if residuals_ref[idx] <= args.epsilon else amber
+        draw.line([tuple(pa), tuple(pb)], fill=(25, 45, 55, 145), width=5)
+        draw.line([tuple(pa), tuple(pb)], fill=color, width=2)
+        for point in (pa, pb):
+            draw.ellipse((point[0] - 6, point[1] - 6, point[0] + 6, point[1] + 6),
+                         fill=color, outline=(255, 255, 255, 230), width=2)
+    Image.alpha_composite(clean.convert("RGBA"), layer).convert("RGB").save(out / "matches_clean.png")
+    print("saved", out / "matches_clean.png")
     print("overlap points for overlay: reference", reference_n, "estimate", estimate_n)
 
 

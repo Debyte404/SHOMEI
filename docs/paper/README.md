@@ -50,6 +50,13 @@ is [EVIDENCE.md](../EVIDENCE.md); the adversarial audit is
 [docs/README.md](../README.md). `python -m scripts.verify_claims` checks the
 claim/evidence cross-references and canonical values against the records.
 
+## Controlled Blender room figures
+
+The two rendered-room solids in the results section are produced from the
+[Blender room experiment](../../docs/BLENDER_ROOM.md). After running its scene
+and registration scripts, rebuild the clean paper composites with
+`python experiments/blender_room/make_paper_figures.py`.
+
 ## Machine-checked mathematics
 
 The exact-arithmetic statements behind the conflict test, certificate bounds and
