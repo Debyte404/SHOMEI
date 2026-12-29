@@ -4,7 +4,7 @@
 
 [Read the preprint](docs/paper/SHOMEI.pdf) · [Figures, source and replication](docs/paper/README.md)
 
-SHOMEI uses a simple geometric test to rule out impossible matches before spending
+SHOMEI uses a simple geometric test to reject inconsistent triples of matches before spending
 time fitting a pose. A Python experiment harness pairs a C11 solver with frozen
 FCGF point descriptors. The project also includes a [proof](docs/MATH.md) of
 a lower bound on the number of inconsistent matches and a [Lean 4 formalization](lean/README.md)
@@ -42,6 +42,11 @@ registration recall. [All seven methods, timings, limitations and reproduction](
 Follow-up checks compare the native verifier with [Open3D correspondence RANSAC and FGR](docs/EXTERNAL_BASELINE.md)
 on the same matches and deadline, and test [unseen training-split scenes](docs/UNSEEN_SCENES.md)
 with FPFH descriptors.
+
+With at most 256 fits, twelve forward slots retained a correct pose in 235
+trials where three slots retained none. The reranker picked a correct pose
+in only 19 of those trials. Across all 3,768 trials the wider list gained 23
+successes after refitting and lost 11. [Fixed-cap evidence](docs/EVIDENCE.md#32-retention-and-selection)
 
 In the preprint's matched native ablation, screening improved on-time success
 from 42.06% to 50.85% with the same twelve-slot shortlist and refit. Three
@@ -123,7 +128,7 @@ exact real arithmetic. The sampling, ranking and refit policies are empirical.
   Open3D 0.20 correspondence RANSAC variants and FGR on the same matches and deadline.
   [Unseen scenes](docs/UNSEEN_SCENES.md) evaluate the pipeline on five 3DMatch
   training-split scenes with FPFH descriptors.
-- [Lean 4 formalization](lean/README.md) machine-checks 24 exact-arithmetic
+- [Lean 4 formalization](lean/README.md) machine-checks 25 exact-arithmetic
   theorems: the distance-conflict Proposition, clique-packing and collision
   bounds, the combined witness, the skip rule and the sampling identities.
   `scripts/check_lean.py` builds the project and checks axioms.

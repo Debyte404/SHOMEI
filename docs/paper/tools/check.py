@@ -4,6 +4,7 @@ from pathlib import Path
 from statistics import mean, median
 import csv
 import gzip
+import re
 
 from scripts.verify_paired_results import checked_passes, DEFAULT_FOLDERS, METHODS
 
@@ -14,6 +15,30 @@ NATIVE_POLICIES = (
     "native_shortlist_refit_forward",
     "native_shortlist_refit_large",
 )
+PAPER = Path(__file__).resolve().parents[1]
+SYSTEM_LABELS = ("Mutual RANSAC", "Python filter", "Python filter with refit", "Native filter",
+                 "Native single winner", "Native three finalists", "Native split shortlist + refit")
+LIST_LABELS = ("3 forward", "12 forward", "6 forward + 6 alternate")
+
+
+def check_tables(expected):
+    """Compare every published data cell and row label with the trial-level aggregates."""
+    source = (PAPER / "main.tex").read_text(encoding="utf-8")
+    for label, wanted in expected.items():
+        body = source.split(r"\label{tab:" + label + "}", 1)[1].split(r"\bottomrule", 1)[0]
+        body = body.split(r"\midrule", 1)[1].replace(r"\midrule", "")
+        body = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", body).replace(r"\%", "%")
+        rows = [tuple(cell.strip() for cell in row.split("&"))
+                for row in body.split(r"\\") if row.strip()]
+        check(len(rows) == len(wanted), f"Table {label}: row count")
+        for actual, target in zip(rows, wanted):
+            check(actual == target, f"Table {label}: got {actual}, expected {target}")
+    cited = {key.strip() for group in re.findall(r"\\cite\{([^}]+)\}", source) for key in group.split(",")}
+    keys = re.findall(r"^@\w+\{([^,]+),", (PAPER / "refs.bib").read_text(encoding="utf-8"), re.M)
+    check(len(keys) == len(set(keys)), "Duplicate bibliography key")
+    check(set(keys) == cited, f"Missing citations: {cited-set(keys)}, unused entries: {set(keys)-cited}")
+    print(f"Checked {sum(map(len, expected.values()))} LaTeX table rows and {len(keys)} citation keys.")
+
 
 def check(condition, message):
     if not condition:
@@ -26,7 +51,7 @@ def rows(path):
         yield from csv.DictReader(stream)
 
 
-def check_native(original_pairs):
+def check_native(original_pairs, tables):
     methods = ("mutual", "fast_filter", "certificate_refit", "native_filter", *NATIVE_POLICIES)
     passes, pairs = checked_passes(NATIVE_FOLDERS, methods)
     check(pairs == original_pairs, "native comparison used different pair or pool sizes")
@@ -40,12 +65,17 @@ def check_native(original_pairs):
         (1944, 1888, 275, 1.112, 3.201),
         (1917, 1880, 251, 1.126, 2.940),
     )
-    for method, target in zip(NATIVE_POLICIES, expected):
+    labels = (("Off", LIST_LABELS[1]), *(("On", label) for label in LIST_LABELS))
+    for method, target, label in zip(NATIVE_POLICIES, expected, labels):
         first, second = (list(p[method].values()) for p in passes)
         elapsed = [row[1] for row in first + second]
         summary = (sum(row[0] for row in first), sum(row[0] for row in second), median(scored[method]),
                    round(median(elapsed), 3), round(max(elapsed), 3))
         check(summary == target and sum(t > 2.9 for t in elapsed) == 1, method)
+        count = summary[0] + summary[1]
+        tables["native"].append((*label, f"{count:,}", f"{100*count/len(elapsed):.2f}%",
+                                 f"{summary[2]:g}", f"{summary[3]:.3f}", f"{summary[4]:.3f}",
+                                 str(sum(t > 2.9 for t in elapsed))))
         print(method, summary)
     for a, b, gain, loss in ((0, 2, 872, 210), (2, 3, 97, 132), (2, 1, 116, 114)):
         old, new = NATIVE_POLICIES[a], NATIVE_POLICIES[b]
@@ -55,7 +85,8 @@ def check_native(original_pairs):
 
 def main():
     passes, pairs = checked_passes(DEFAULT_FOLDERS)
-    check_native(pairs)
+    tables = {label: [] for label in ("native", "timed", "threshold", "fixed")}
+    check_native(pairs, tables)
     trials = defaultdict(list)
     for folder in DEFAULT_FOLDERS:
         for row in rows(folder / "pairs.csv.gz"):
@@ -64,7 +95,7 @@ def main():
     target = [[1097,2369,3073,1203,2030], [1409,2919,3697,1521,2551], [1407,2958,3659,1527,2556],
               [1329,2873,3669,1435,2503], [1213,2870,3719,1331,2470], [1136,2817,3731,1245,2401],
               [1475,3087,3884,1566,2764]]
-    for m, want in zip(METHODS, target):
+    for m, want, label in zip(METHODS, target, SYSTEM_LABELS):
         data = trials[m]
         outcomes = [sum(1 for r in data if r["rotation_error_deg"] and float(r["rotation_error_deg"]) <= a
                         and float(r["translation_error_m"]) <= t and float(r["verify_ms"]) <= 2.9)
@@ -74,6 +105,14 @@ def main():
         p = (len(elapsed)-1)*.99
         q = int(p)
         p99 = elapsed[q]+(p-q)*(elapsed[q+1]-elapsed[q])
+        scores = median(int(r["scored_hypotheses"]) for r in data)
+        combined = median(float(r["verify_ms"]) + float(r["match_ms"]) for r in data)
+        rates = tuple(f"{100*n/len(data):.2f}" for n in outcomes[:3])
+        tables["timed"].append((label, f"{outcomes[2]:,}", rates[2]+"%", f"{scores:g}",
+                                str(sum(t > 2.9 for t in elapsed)), f"{median(elapsed):.3f}",
+                                f"{p99:.3f}", f"{max(elapsed):.3f}", f"{combined:.3f}"))
+        if m not in ("certificate_refit", "native_filter"):
+            tables["threshold"].append((label.replace(" split shortlist", " split"), *rates))
         print(m, outcomes, "median scored", median(int(r["scored_hypotheses"]) for r in data),
               "p99 ms", round(p99,3))
 
@@ -100,6 +139,8 @@ def main():
                            ("split",[2312,1791,1861,1956])]:
         totals = [sum(int(r[name+"_"+col]) for r in fixed) for col in ("oracle","forward","ranked","refit")]
         check(totals == expected, name)
+        label = LIST_LABELS[len(tables["fixed"])]
+        tables["fixed"].append((label, *(f"{totals[i]:,}" for i in (0, 2, 3))))
         print(name, totals)
     check(sum(int(r["unscreened_forward"]) for r in fixed)==1409,"unscreened baseline")
     for old,new,gain,loss in [("unscreened_forward","three_forward",497,115),
@@ -118,6 +159,7 @@ def main():
         group = [r for r in maps if r["benchmark"] == tag]
         print(tag, [round(100*mean(int(r[k])/int(r["n"]) for r in group),2)
                     for k in ("pair_bound","clique_bound")])
+    check_tables(tables)
     print("Paper checks passed.")
 
 

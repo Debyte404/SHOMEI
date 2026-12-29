@@ -17,7 +17,7 @@ the materials have distinct textures, normal maps and lighting.
 - `register_views.py` — computes FPFH features (4 cm voxel, 0.10 m normals,
   0.20 m FPFH radius), matches up to 768 source queries to the four best target
   choices, runs the mutual-neighbor baseline and SHOMEI's native split
-  shortlist, and writes the overlay boards and `registration_report.json`.
+  shortlist, and writes the overlay boards, `projection.json` and `registration_report.json`.
 - `make_paper_figures.py` — composites the clean paper figures from the saved
   renders and overlays.
 
@@ -32,6 +32,12 @@ From the repository root (Windows path to Blender shown for this machine):
 .\.venv\Scripts\python.exe experiments\blender_room\register_views.py `
     --input results\blender_room --output results\blender_room
 ```
+
+The camera matrices in `scene_meta.json` project onto the individual RGB
+renders. The separate `sampling_K` defines the common cloud window.
+The stored `uv` arrays use this window before noise. Run
+`python experiments/blender_room/make_paper_figures.py` after registration
+to rebuild Figures 6 and 7.
 
 The built scene, renders, point clouds, overlays and report are in
 [`results/blender_room`](../../results/blender_room). See

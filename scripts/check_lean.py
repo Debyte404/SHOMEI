@@ -1,12 +1,12 @@
-"""check_lean.py -- build the Lean 4 formalization and prove it is complete.
+"""Build the Lean 4 project and check the theorem manifest and axiom reports.
 
   python scripts/check_lean.py
 
 1. `lake build` in lean/ must exit 0.
-2. No `sorry`, `admit` or `axiom` in lean/Shomei/*.lean.
+2. No `sorry`, `admit` or `axiom` in the project sources.
 3. `#print axioms` for every theorem in THEOREMS must report only Lean's
    standard axioms (propext, Classical.choice, Quot.sound).
-4. Every `theorem` in lean/Shomei/*.lean is listed in THEOREMS.
+4. Every named theorem and lemma in the Shomei modules is listed in THEOREMS.
 
 Prints LEAN OK on success. This requires Lean 4 + Mathlib, installed with
 Elan and cached with `lake exe cache get` (see lean/README.md).
@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN = os.path.join(ROOT, "lean")
@@ -40,6 +41,8 @@ THEOREMS = {
         "paper Proposition (clique contributes |A| - 1 outliers)",
     "Shomei.clique_packing_bound":
         "paper Proposition (clique-packing bound)",
+    "Shomei.mem_inlierSet":
+        "paper Proposition (membership is equivalent to the residual test)",
     "Shomei.inlierSet_isIndependent":
         "paper Proposition (inliers are an independent set)",
     "Shomei.rigid_inlier_upper_bound":
@@ -75,6 +78,21 @@ THEOREMS = {
 }
 
 
+def scan_sources():
+    """Check the current modules' naming conventions, including @[simp] theorems."""
+    declared = set()
+    issues = []
+    for path in [Path(LEAN) / "Shomei.lean", *sorted(Path(SRC).rglob("*.lean"))]:
+        code = re.sub(r"/-.*?-/", " ", path.read_text(encoding="utf-8"), flags=re.S)
+        code = re.sub(r"--.*", "", code)
+        for word in re.findall(r"\b(sorry|admit|axiom)\b", code):
+            issues.append(f"{path.name}: forbidden '{word}'")
+        # A declaration keyword can follow attributes or modifiers on the same line.
+        for name in re.findall(r"\b(?:theorem|lemma)\s+([A-Za-z0-9_']+)", code):
+            declared.add("Shomei." + name)
+    return declared, issues
+
+
 def find_lake():
     exe = shutil.which("lake")
     if exe:
@@ -102,37 +120,20 @@ def main():
     else:
         print("lake build: OK")
 
-    bad = re.compile(r"\b(sorry|admit|axiom)\b")
-    files = sorted(f for f in os.listdir(SRC) if f.endswith(".lean"))
-    declared = set()
-    for name in files:
-        text = open(os.path.join(SRC, name), encoding="utf-8").read()
-        code = re.sub(r"/-.*?-/", "", text, flags=re.S)
-        code = re.sub(r"--.*", "", code)
-        for match in bad.finditer(code):
-            fails.append("%s: forbidden '%s'" % (name, match.group(0)))
-        for match in re.finditer(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_']+)",
-                                 code, flags=re.M):
-            declared.add("Shomei." + match.group(1))
-    print("sources scanned: %d files; theorems declared: %d" % (len(files), len(declared)))
+    declared, issues = scan_sources()
+    fails.extend(issues)
+    print("theorems declared: %d" % len(declared))
     if declared != set(THEOREMS):
         for name in sorted(declared - set(THEOREMS)):
             fails.append("theorem not listed in THEOREMS: %s" % name)
         for name in sorted(set(THEOREMS) - declared):
             fails.append("listed theorem missing from sources: %s" % name)
 
-    probe = os.path.join(LEAN, "AxiomProbe.lean")
-    with open(probe, "w", encoding="utf-8") as handle:
-        handle.write("module\n\npublic import Shomei\n")
-        for name in THEOREMS:
-            handle.write("#print axioms %s\n" % name)
-    try:
-        result = subprocess.run([find_lake(), "env", "lean", "AxiomProbe.lean"],
-                                cwd=LEAN, capture_output=True, text=True,
-                                encoding="utf-8", errors="replace")
-    finally:
-        if os.path.exists(probe):
-            os.remove(probe)
+    probe = "module\n\npublic import Shomei\n" + "".join(
+        f"#print axioms {name}\n" for name in THEOREMS)
+    result = subprocess.run([find_lake(), "env", "lean", "--stdin"], input=probe,
+                            cwd=LEAN, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace")
     text = result.stdout + result.stderr
     if result.returncode != 0:
         print(text[-3000:])

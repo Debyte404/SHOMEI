@@ -59,96 +59,91 @@ Blender renders show the sampled clouds at a common scale, recentered for each p
 \maketitle
 \hypersetup{pdfauthor={Ankit Chetri},pdftitle={SHOMEI - Geometric Screening and Pose Retention for Low-Overlap 3D Registration}}
 \begin{abstract}
-When two scans share little geometry, a rigid registration verifier can fail in two places:
-it may not generate a correct pose, or it may discard one during selection. We separate these
-failures with frozen descriptors and a CPU verifier. A distance test rules out mutually
-inconsistent matches, and vertex-disjoint cliques of the resulting conflict graph give a
-deterministic lower bound on the number of outliers. The exact real-arithmetic statement is
-formalized in Lean 4. A controlled two-view rendered-room check recovers a known reference camera
-pose to $0.32^\circ$ and 0.0174 m. With a cap of 256 fits, screening raises the fraction of trials generating
-a correct pose from 52.97\% to 70.20\%. Expanding a forward shortlist from three slots to twelve
-retains a correct pose in 235 additional trials, with just 12 net additional successes after
-reranking and refitting. In a matched native timing experiment on 1,256 3DLoMatch pairs, screening
-raises on-time success from 42.06\% to 50.85\% at a 2.9 ms CPU verification deadline. Three
-forward slots reach 50.88\% and a six-plus-six split shortlist reaches 50.38\%; each configuration
-misses the deadline once in 7,536 calls. The measurements exclude matching and describe seven
-scenes reused during development.
+When rigid registration fails, how often did the search find a correct pose and discard it?
+We track pose success within $15^\circ$ and 0.30 m of the reference on 1,256
+3DLoMatch pairs from seven scenes reused during development. With fixed descriptors and at
+most 256 fits per trial, rejecting triples that violate rigid distance constraints raises the
+fraction of trials generating a correct pose from 52.97\% to 70.20\%. Expanding the shortlist
+from three to twelve poses retains a correct option in 235 additional trials. The reranker
+selects one in only 19 of those trials. Across all 3,768 trials the wider list yields 12 net
+additional successes after refitting. Under a soft 2.9 ms CPU verification budget excluding
+matching, screening raises on-time success from 42.06\% to 50.85\% with twelve forward slots.
+Three slots reach 50.88\% and a split list reaches 50.38\%. Each of these four matched
+policies overruns once in 7,536 calls. We also formalize a bound on geometric outliers in Lean 4 and check the
+verifier against a known camera motion in a synthetic room.
 \begin{classification}
 Computing methodologies $\rightarrow$ Point-based models, matching, reconstruction.
 \end{classification}
 \end{abstract}
 
 \section{Introduction}
-Two scans of a hotel room may admit several alignments of the same flat surfaces. A corner on the far wall may resemble a corner beside the camera.
-When only a small part of the room appears in both scans, even a large set of apparently consistent matches can support the
-wrong rotation. Figure~\ref{fig:hotel} shows a case in which 53 matches support an almost half-turn error.
+In Figure~\ref{fig:hotel}b the broad surface of a hotel room ends up above the
+ledge it should sit beneath. Despite a rotation error of nearly $180^\circ$,
+53 descriptor matches support the alignment. From the returned pose alone
+we cannot tell whether the verifier ever fitted a better one.
 
-A verifier has two opportunities to avoid such a result. Before fitting, it can test whether three proposed matches could
-possibly agree. After fitting, it can preserve more than one plausible alignment until it has checked alternatives to the
-nearest descriptor match. Both operations consume time that could otherwise pay for more samples. Their value depends
-on how often they change the returned pose.
+In rigid registration we seek the rotation and translation that carry one scan into the
+coordinate frame of another. We call a pose correct if it lies within $15^\circ$ and
+0.30 m of the reference. In an earlier experiment with 256 source queries, 4,111 of
+7,536 trials failed to return a correct pose on time. Replaying the search showed that
+1,995 of those failures already had a correct pose among the candidates scored.
+These cases motivated a closer look at which poses survive selection.
 
-We study this trade-off in SHOMEI, a Python and C implementation of rigid registration. We track whether a correct pose is generated, whether it survives a shortlist, and whether the final estimate meets an error tolerance before a deadline.
-An earlier replay with 256 queries motivated this distinction. We regenerated the scored proposals for 7,536 attempts across the same seven scenes. Of 4,111 failed trials, 1,995 had already scored at least one acceptable pose. These trials offered an opportunity to improve selection without drawing more samples.
+We use SHOMEI, a Python and C verifier, to follow each stage of that decision.
+First, we reject triples of matches whose edge lengths disagree by more than the
+endpoint errors allow. Then we retain several distinct poses and test whether
+alternative descriptor matches help identify the right one. A fixed cap on fits
+lets us measure generation, retention and selection separately. A second experiment
+charges verification to a soft 2.9 ms CPU budget. Both use the same pairs
+with 10--30\% nominal overlap and frozen descriptor rankings.
 
-Our contribution is an experimental separation of screening, retention and final selection under two resource constraints.
-A controlled comparison holds the fit cap fixed and uses the same native solver throughout. A second comparison charges
-each method for elapsed verification time. The first exposes a large gap between retaining and selecting a useful pose.
-The second measures the performance of the combined implementation, including the cost of checking alternate matches.
-The repeated-target counting floor is the answer-collapse bound of Sharma~\cite{sharma}; here it is combined with
-rigid-distance conflicts and applied to partial-overlap correspondences.
-
-\begin{itemize}
-\item A distance-conflict test and a clique-packing certificate that lower-bounds outliers under every
-rigid motion (Proposition~\ref{prop:conflict}), with an exact real-arithmetic Lean 4 formalization.
-\item A fixed-fit-cap comparison of retention policies under identical proposals, separating pose
-generation, shortlist retention and final selection.
-\item A matched native timing comparison under a 2.9 ms CPU deadline that isolates screening and
-measures the cost of alternate matches and refitting.
-\item A controlled two-view rendered-room demonstration with an exact camera reference pose and
-pose-overlay visualisation.
-\end{itemize}
-
+The distance test also bounds the largest possible consensus on a fixed set of
+matches. We formalize this bound and distinguish it from Sharma's count of repeated
+answers under an injective truth~\cite{sharma}. The timed verifier checks just the
+three edges of a sample. Its benefit comes from changing which poses reach the
+ranker. A wider list often saves a correct pose but rarely changes success after refitting.
 
 \section{Related work}
-\paragraph{Sampling and checking rigid poses.}
-RANSAC fits a model from small samples and uses the remaining observations to assess support~\cite{ransac}.
-Local optimization can use tentative inliers to improve an estimate beyond the accuracy of its minimal sample~\cite{lo}.
-Practical registration systems already reject samples using edge lengths. Open3D and PCL both expose
-such checks for RANSAC~\cite{edges,pcl}. Their ratio tests and our additive test disagree on short edges,
-where a small absolute discrepancy can produce a large ratio. We use an additive tolerance derived from a
-bound on the two endpoints' residuals. We study the interaction of screening, retention, and final selection.
+\paragraph{Sampling rigid motions.}
+RANSAC fits models to small samples and counts supporting observations~\cite{ransac}.
+LO-RANSAC uses provisional inliers to improve promising fits~\cite{lo}.
+Buch et al.~\cite{buch} compare polygon edge lengths before fitting.
+Open3D and PCL offer edge-length ratio checks~\cite{edges,pcl}.
+On short edges a small absolute error can produce a large ratio change.
+Here a common bound on the endpoint residuals gives an additive threshold.
+TurboReg searches for compatible triples by choosing pivots in a graph~\cite{turboreg}.
+We draw uniformly from mutual matches and check distances on demand.
 
-\paragraph{Consistency and guarantees.}
-Sharma~\cite{sharma} derives a distribution-free lower bound from answer collapse: if an injective
-truth assigns answers to $n$ sources and a model uses only $m$ distinct answers, at least $n-m$
-answers are wrong; the bound becomes $n-m^\ast$ when the set of correct answers is known, and no
-sound bound built from the same information is larger. That count is the repeated-target floor
-in our certificate. It does not use distances and, for partial overlap, a repeated target can
-still be compatible with two residual inliers, so we omit identity conflicts from the geometric
-test and combine the floor only with disjoint conflict edges on the remaining vertices.
-PointDSC learns to weight spatially consistent correspondences~\cite{pointdsc}.
-SC$^2$-PCR exploits common neighbours in the compatibility graph~\cite{sc}, while MAC generates hypotheses from maximal
-cliques in a compatibility graph~\cite{mac}. Our graph reverses the edge interpretation. Its cliques collect matches
-that cannot be simultaneous inliers, so disjoint cliques give a lower bound on outliers. In graph terms,
-inliers form an independent set of the conflict graph, and any disjoint clique packing gives a standard
-upper bound on its size.
-Guaranteed outlier removal can exclude specific correspondences from an optimal solution~\cite{gore}.
-TEASER studies certifiable estimation with a robust registration objective~\cite{teaser}.
-The certificate here concerns the size of a consensus set. It neither identifies the offending endpoint
-of each edge nor certifies optimality of the estimated transformation.
+\paragraph{What pairwise consistency implies.}
+PointDSC learns correspondence weights from spatial consistency~\cite{pointdsc}.
+SC$^2$-PCR uses common neighbours~\cite{sc}, and MAC fits poses to maximal
+compatibility cliques~\cite{mac}. At twice the residual tolerance every
+consensus forms a compatibility clique~\cite{teaser,consensus}. Yet even if every pair passes this test,
+a single pose may fit only two matches~\cite{consensus}. We use the complementary graph to bound consensus
+size without finding a maximum clique. The bound leaves the offending matches
+unidentified and gives no optimality certificate for the pose. These are different
+questions from guaranteed outlier removal~\cite{gore} and certifiable robust
+estimation~\cite{teaser}. A separate constraint arises when each source has a
+distinct correct target. Sharma~\cite{sharma} derives a lower bound on errors from the
+number of distinct predictions under this assumption.
 
-\paragraph{Learned matching.}
-The 3DMatch benchmark provides indoor RGB-D reconstructions~\cite{match}. PREDATOR introduced the
-low-overlap 3DLoMatch evaluation and learns features conditioned on the other cloud~\cite{predator}.
-We instead freeze the fully convolutional geometric features (FCGF) of Choy et al.~\cite{fcgf}.
-This isolates what a downstream verifier can recover from fixed descriptor rankings.
+\paragraph{Matching and selection.}
+To study low overlap, the authors of PREDATOR~\cite{predator} formed
+3DLoMatch from indoor scans in 3DMatch~\cite{match}. We fix the descriptor
+rankings using the fully convolutional geometric features (FCGF) of
+Choy et al.~\cite{fcgf}. This lets us vary how we use the lower-ranked matches.
+MAC1toK averages scores over groups of matches~\cite{mac1tok}, while
+RegScorer learns to rank poses from spatial and feature agreement~\cite{regscorer}.
+On 3DMatch, TurboReg reports how often a correct pose occurs among the top
+$K$ hypotheses~\cite{turboreg}. On 3DLoMatch we track each trial through
+reranking and refitting, then measure how often the verifier succeeds on time.
 
 \section{What a conflict certifies}
-Let $p_i\in\mathbb{R}^3$ be a source point and $b_i$ its proposed target. Under a rigid motion
-$T(p)=Rp+t$, $R\in\mathrm{SO}(3)$, a correspondence is an inlier if
-$r_i(T)=\norm{T(p_i)-b_i}_2\leq\eps$. Here $\eps$ is a common tolerance in metres.
-The definition allows missing counterparts and repeated target points.
+For $n$ tentative correspondences $(p_i,b_i)$ in $\mathbb{R}^3$, let
+$T(p)=Rp+t$ map source to target, with $R\in\mathrm{SO}(3)$ and $t\in\mathbb{R}^3$.
+Match $i$ is an inlier if $r_i(T)=\norm{T(p_i)-b_i}_2\leq\eps$ for a common
+tolerance $\eps\geq0$ in metres. A proposed target may repeat, and a source
+point may have no physical counterpart.
 
 \begin{figure}[tb]
 \centering
@@ -160,13 +155,13 @@ certifies one outlier. The three-way conflict certifies two.}
 \end{figure}
 
 \begin{proposition}[Conflict bound]\label{prop:conflict}
-Join $i$ and $j$ when
+Join distinct matches $i,j$ in the conflict graph when
 \begin{equation}
  d_{ij}=\left|\,\norm{p_i-p_j}_2-\norm{b_i-b_j}_2\,\right|>2\eps .
  \label{eq:test}
 \end{equation}
-For any vertex-disjoint family $\mathcal C$ of cliques of this graph, every rigid motion has
-at most $n-L$ inliers among the $n$ supplied matches, where
+For any family $\mathcal C$ of nonempty, vertex-disjoint cliques in this graph,
+every rigid motion has at most $n-L$ inliers, where
 \begin{equation}
  L=\sum_{C\in\mathcal C}(|C|-1).
  \label{eq:bound}
@@ -183,6 +178,12 @@ At most one member of each clique can be an inlier. Disjointness prevents double
 when summing the remaining members.
 \end{proof}
 
+Equivalently, each conflict clique and each ungrouped vertex can receive its own
+colour in the compatibility graph. The resulting $n-L$ colours bound the size
+of any compatibility clique. If the incumbent has $s$ inliers and wins ties,
+one may skip a later map with $n-L\leq s$ when maximizing inlier count.
+This rule need not preserve a ranking that also rewards small residuals.
+
 \paragraph{Computing a witness.}
 We first pack disjoint edges greedily in decreasing degree order. We then try two greedy
 clique packings, starting in increasing and decreasing degree order. To grow a clique, we intersect the
@@ -191,38 +192,34 @@ We return the packing with the largest $L$, including its vertex indices. Figure
 why a clique can improve a pair bound. Constructing all distances requires quadratic storage and time.
 The greedy search does not guarantee the tightest packing. Comparisons add
 $64u\max(1,\norm{p_i-p_j}_2,\norm{b_i-b_j}_2)$ to the threshold, with $u$ the double-precision
-spacing at one. This guard reduces roundoff sensitivity; the proposition itself is in real arithmetic.
+spacing at one. This guard reduces sensitivity to rounding. The proof assumes exact arithmetic.
 
-\paragraph{Machine-checked statements.}
-The exact real-arithmetic statements in this paper are formalized in Lean 4 with Mathlib under
-\texttt{lean/}. The development has 24 theorems with no \texttt{sorry} and uses only Lean's
-standard axioms; \texttt{python scripts/check\_lean.py} builds it and prints \texttt{LEAN OK}.
-Proposition~\ref{prop:conflict} is checked as
-\texttt{Shomei.distance\_discrepancy\_le\_of\_inliers} and
-\texttt{Shomei.rigid\_inlier\_upper\_bound}. The collision floor below is
-\texttt{Shomei.collision\_floor}, the combined witness is
-\texttt{Shomei.combined\_witness\_bound}, and the sampling identities are
-\texttt{Shomei.all\_inlier\_probability} and
-\texttt{Shomei.screening\_conditional\_fraction}. The formalization does not cover the
-floating-point guard or the implementation.
-
-\paragraph{Why counting collisions is insufficient.}
-Under an injective ground-truth assignment, $n$ predictions using $m$ distinct target IDs must
-include at least
+\paragraph{Repeated targets.}
+Let $g$ assign a distinct correct target ID to each query, and write
+$a_{\mathrm{ID}}(i)$ for the prediction. At most one prediction per ID can equal
+$g(i)$, so Sharma's answer-collapse bound~\cite{sharma} gives at least
 \begin{equation}
- L_{\mathrm{collision}}=n-m,\qquad m=|\operatorname{image}(a)|,
+ L_{\mathrm{collision}}=n-m,\qquad m=|\operatorname{image}(a_{\mathrm{ID}})|
  \label{eq:collision}
 \end{equation}
-errors~\cite{sharma}. This answer-collapse count can be applied to vertices left after packing
-disjoint conflicts, but it misses a permutation of distinct IDs. Conversely, two points 4 cm
-apart may both lie within 2 cm of the same target. A collision in this case is compatible with
-two residual inliers. We therefore omit identity conflicts from all partial-overlap tests and
-use only Eq.~\eqref{eq:test} in the verifier.
+wrong IDs. If all correct predictions also satisfy the residual bound under one
+motion, we may count one error per disjoint conflict edge and apply
+Eq.~\eqref{eq:collision} to the remaining vertices alone. Without injectivity
+this argument fails. Two points 4 cm apart can both lie within 2 cm of the same
+target. In partial overlap we therefore test only Eq.~\eqref{eq:test}.
+
+\paragraph{Formal scope.}
+In Lean 4 we prove Proposition~\ref{prop:conflict} for a linear isometry
+followed by a translation. This includes proper rigid motions in three dimensions.
+The development also covers the collision and combined bounds, the skip rule
+and the sampling identities below. All 25 theorems use only standard Lean
+axioms. The proofs concern exact arithmetic. They do not verify the floating-point
+guard, the tightness of the greedy packing or the solver implementation.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.98\textwidth]{workflow.pdf}
-\caption{Timed split-shortlist verifier. The two lists share each fitted pose and suppress near duplicates independently.
+\caption{Timed split-shortlist verifier. The two lists draw from the same pose stream and suppress near duplicates independently.
 The alternate list uses a subsample for admission. Full reranking considers up to four target choices per source point.
 Only the three edges of a proposed triple need to be tested during screening.}
 \label{fig:pipeline}
@@ -234,24 +231,25 @@ or packing cliques. A conflicting triple cannot consist entirely of residual inl
 its fitted pose useless under a looser pose-error criterion. We test the effect of skipping such triples empirically.
 
 \subsection{Sampling and fitting}
-For each descriptor, take its nearest target by cosine similarity. A match is mutual if that target's nearest
-query points back to the source. A sample consists of three independent uniform indices in this mutual pool.
-We discard repeated indices and check the three pairwise length discrepancies, stopping at the first conflict.
-For a mutual pool of $M\geq 3$ matches with $I$ inliers under a given pose, the probability of an all-inlier
-sample conditional on distinct indices is
+For each source query, the forward match maximizes cosine similarity among target descriptors.
+A match is mutual if the reverse search over queries returns its source.
+We draw three independent uniform indices from the mutual pool, discard repeated indices
+and stop testing a triple at the first conflict. A pool with fewer than three matches
+cannot supply a pose. With $M\geq3$ matches, of which $I$ are inliers for a fixed pose,
+the all-inlier probability conditional on distinct indices is
 \[
  P_3=\frac{I(I-1)(I-2)}{M(M-1)(M-2)} .
 \]
-If a fraction $a>0$ of distinct triples survives the length test, the conditional all-inlier fraction among
-survivors is $P_3/a$. Every all-inlier triple survives in exact arithmetic. This argument concerns samples
-before degeneracy checks. Even an all-inlier triangle may be too narrow to estimate rotation reliably.
-
-A rejected proposal costs comparisons but no rigid fit. The verifier may draw another triple from the same
-stream until either its search budget or its supply of draws runs out. Support is evaluated on all forward
+Every all-inlier triple survives Eq.~\eqref{eq:test} in exact arithmetic.
+If a fraction $a>0$ of distinct ordered triples survives, dividing the unchanged
+all-inlier count by the number of surviving triples gives $P_3/a$.
+This is a probability before fitting. Even three inliers can form a triangle too
+narrow to estimate rotation reliably. Each rejection costs at most three edge checks
+and leaves a fit available for a later draw. We score valid poses on all forward
 matches, including those outside the mutual pool.
 
 For a surviving triple, a C11 kernel builds a right-handed frame on each triangle from its first edge and
-normal. In these frames the centred data have two nonzero coordinates. Let $C$ be the $2\times 2$
+normal. The centred points lie in the first two coordinate directions. Let $C$ be the $2\times 2$
 cross-covariance formed as the sum of centred target vectors times transposed centred source vectors.
 The in-plane rotation that maximizes alignment has angle
 \[
@@ -259,12 +257,14 @@ The in-plane rotation that maximizes alignment has angle
 \]
 We normalize this pair directly to obtain sine and cosine. Transforming back to the two original frames maps
 the triangle normals to one another. Translation aligns the centroids. We skip zero-height triangles and
-require the smaller singular value of $C$ to exceed $\max(10^{-12},10^{-6}\sigma_{\max})$.
+require the smaller singular value of $C$ to exceed $\max(10^{-12},10^{-6}\sigma_{\max})$,
+where $\sigma_{\max}$ is its larger singular value.
 This avoids a general singular value decomposition for each three-point fit. The final weighted fit uses
 a full three-dimensional decomposition with a determinant correction.
 
 \subsection{Forward and alternate evidence}
-Let $q_{ik}$ denote descriptor choice $k$ for query $i$, with $q_{i1}=b_i$. For squared residual $s$ define
+Let $q_{ik}$ be the target at descriptor rank $k$ for query $i$, with $q_{i1}=b_i$.
+For $\eps>0$ and squared residual $s$ define
 \begin{equation}
  h(s)=\begin{cases}2-s/\eps^2 & 0\leq s\leq\eps^2,\\
  0 & s>\eps^2.\end{cases}
@@ -275,8 +275,8 @@ The additional evidence for a query is
 \begin{equation}
  a_i=\max_{1\leq k\leq 4} h(s_{ik})-f_i \ \geq 0 .
 \end{equation}
-An alternative that only ties the forward choice earns nothing. Several equally good alternatives still
-supply at most one improvement. All finalists compete using
+The closest alternative earns a bonus only when it improves on the forward match.
+We rank poses by forward support $F$ and compare finalists with the combined score $S$,
 \begin{equation}
  F(T)=\sum_i f_i,\qquad S(T)=F(T)+0.75\sum_i a_i .
  \label{eq:score}
@@ -288,11 +288,13 @@ even when the fourth happens to fall close to a proposed pose.
 Six slots retain high $F$ scores. A second six consider a candidate only if $F$ reaches 60\% of the best
 forward score seen so far. For these candidates the second list uses
 $F+4.5\sum_{i=1,7,13,\ldots}a_i$. The factor $4.5=6\times0.75$ scales evidence from every sixth query.
-The query permutation is fixed per fragment. This inexpensive estimate may miss decisive matches, so we
-recompute Eq.~\eqref{eq:score} on every query when comparing finalists.
+The query permutation is fixed per fragment. A decisive match may fall between sampled
+queries, so we evaluate Eq.~\eqref{eq:score} on all queries for the final ranking.
+Under the clock we keep the forward winner
+if there is only one finalist or reranking cannot finish in time.
 
 Two candidates are close if both $\norm{t-t'}_2^2<0.04\,\mathrm{m}^2$ and
-$\norm{R-R'}_F^2<0.10$. Within a list, a new candidate must beat every close incumbent to replace them.
+$\norm{R-R'}_F^2<0.10$, using the Frobenius norm. Within a list, a new candidate must beat every close incumbent to replace them.
 With no close incumbent it competes for the weakest slot. The policies act independently, so the two lists can
 share a pose. Twelve slots are an upper limit on diversity.
 
@@ -304,35 +306,36 @@ The corresponding weighted least-squares fit uses
  w_i=\mathbf{1}_{s_i\leq\eps^2}\ c_i\max(0.05,1-s_i/\eps^2),
  \quad c_i=\begin{cases}1 & k_i=1,\\0.75 & k_i>1.\end{cases}
 \end{equation}
-The verifier tries this update when there are at least three forward inliers, sufficient reassigned support
-and enough time. It accepts a nondegenerate result only if the final ranking does not worsen before the
-internal cutoff. With too little time or evidence for reassignment the timed implementation may use
-a forward consensus or a local weighted fit. If refinement cannot finish, it keeps the last completed estimate.
-Reported inlier counts always use the original forward matches.
+Reassignment requires at least three forward inliers and three reassigned inliers.
+The timed verifier also requires a completed reranking and time for the update.
+Otherwise it may refit using forward inliers or local weights. A new fit replaces the
+winner only if it is nondegenerate, finishes before the applicable cutoff and preserves
+or improves the active ranking. Reported support always counts original forward matches.
 
 
 \section{Experimental design}
 \subsection{Data and outcomes}
-We use the 3DLoMatch pair lists distributed with PREDATOR~\cite{predator}, which defines low overlap as 10--30\%,
-and the
-\href{https://github.com/ZhiChen902/SC2-PCR-plusplus}{SC$^2$-PCR++ archive} of frozen FCGF descriptors.
-RedKitchen (525 pairs) served as an initial development scene. The other seven scenes supply 1,256 distinct pairs.
-We repeatedly inspected results on these scenes while tuning search width, margins and ranking. The ablations also
-reuse these scenes.
-They provide a common evaluation set for comparisons, with no claim of blind generalization.
+The PREDATOR lists~\cite{predator} identify 3DLoMatch pairs with nominal overlap
+of 10--30\%. We use the
+\href{https://github.com/ZhiChen902/SC2-PCR-plusplus}{SC$^2$-PCR++ archive}
+of frozen FCGF descriptors. RedKitchen (525 pairs) served as the initial development
+scene. The other seven scenes, all from SUN3D~\cite{sun3d}, supply 1,256 distinct
+pairs. We repeatedly inspected their results while tuning search width, timing
+margins and ranking. They support paired comparisons but cannot measure blind generalization.
 
 A scene- and fragment-specific permutation derived from seed 42 selects up to 5,000 points per fragment.
 We use up to 768 of the source points as queries. Four pairs have fewer. Cosine matching uses normalized
-descriptors on the GPU. All timed methods receive identical forward coordinates and mutual seed pools.
+descriptors on the GPU. All SHOMEI variants share forward matches and mutual seed pools.
 Shortlist methods also inspect the next three choices. Reference transforms play no part in sampling
 or inference. We project the logged rotation to the nearest proper rotation and invert the logged
 target-to-source transform before computing errors.
 
-The correspondence tolerance is $\eps=0.10$ m. We count a pose as correct when its relative rotation
-angle is at most $15^\circ$ and $\norm{t-t_{\mathrm{ref}}}_2\leq 0.30$ m. In the timing experiment it must also
-finish within $2.9\ms$. Missing poses and late calls remain in the denominator. These criteria differ
-from the registration recall protocol used in the 3DMatch literature. We report paired outcomes under
-our own definition.
+We test correspondence residuals at $\eps=0.10$ m. For pose evaluation the angle of
+$R R_{\mathrm{ref}}^\top$ must be at most $15^\circ$ and
+$\norm{t-t_{\mathrm{ref}}}_2\leq0.30$ m, where the subscript denotes the reference.
+On-time success additionally requires CPU verification within $2.9\ms$.
+Missing estimates and late calls count as failures. This is a custom criterion
+and differs from official 3DMatch registration recall.
 
 \subsection{Three complementary experiments}
 \paragraph{Bound audit.}
@@ -341,22 +344,23 @@ For each of 1,117 3DMatch and 1,256 3DLoMatch entries we use up to 256 queries a
 The first takes the nearest descriptor, the second subtracts the per-cloud descriptor mean before normalization
 and matching, and the third gives confident queries priority over unused targets among their top eight, falling
 back to the nearest. The lists share 81 scene--fragment pairs. Their 2,373 entries cover 2,292 distinct pairs.
-We compare the bound against outlier counts for the reference transform and a fitted pose.
+We compare each bound with the outlier counts for the reference and a RANSAC fit.
+A separate selection test chooses the map with the smallest bound, keeping the first on ties.
 
 \paragraph{Fixed fit cap.}
 For each of three seeds (42, 43, 44) we pregenerate 32,768 triples of uniform random numbers.
 The same stream for each seed is mapped to each pair's mutual pool. The unscreened control fits the first
-256 triples with distinct indices. Screening instead fits the first 256 distinct-index triples passing
-Eq.~\eqref{eq:test}, or all survivors if fewer are available. Repeated proposals are allowed.
+256 triples with distinct indices. Screening fits up to 256 such triples that pass the
+length test, rejecting any triple containing an edge from Eq.~\eqref{eq:test}.
+The same ordered triple can recur.
 Both paths use the same native solver and forward score. We fix the number of fit opportunities,
 allowing the screened path to inspect more draws.
 
-On the screened stream we compare three forward slots, twelve forward slots and six slots per score.
-Every policy receives identical proposals. For each list we ask whether \emph{any}
-retained pose meets the pose tolerance, whether its $S$ winner does, and whether the result after
-one reassignment attempt does. The first is a diagnostic using the reference pose. It bounds what
-selection alone can achieve before refitting. A refit can also move an initially unsuccessful pose into
-tolerance. No deadline applies in this experiment.
+The three screened policies see identical proposals. We record whether a correct
+pose was ever fitted, whether any such pose remains on the final list, whether the
+$S$ winner is correct, and whether the estimate passes after one attempted refit.
+Only evaluation uses the reference. Retention bounds what selection alone can
+achieve. A refit can move a failed pose into tolerance. No clock applies.
 
 
 \begin{table*}[t]
@@ -389,18 +393,19 @@ on the first pair and cyclically shifts the call order using the pair IDs and se
 garbage collector during a pass. The outer wall clock includes sampler setup, filtering, hypothesis generation,
 scoring, refitting and result construction. It excludes loading features, generating random arrays and computing
 descriptor matches. We measure a common GPU matching pass, including top-eight retrieval, reverse nearest
-neighbors, transfer to the CPU and forward array construction. We add alternate-coordinate gathering for
+neighbours, transfer to the CPU and forward array construction. We add alternate-coordinate gathering for
 finalist methods. Each pair reuses these measurements across seeds. Combined latency is the median of the
 per-trial sums. It measures the shared matching pipeline starting from cached descriptors.
 
 The hardware is an Intel Core i7-14650HX with an NVIDIA RTX 4060 Laptop GPU. The software is Windows x64,
 Python 3.12, NumPy 2.5.5, PyTorch 2.10.0 with CUDA 13.0 and a C11 library compiled with MSVC
 using \texttt{/O2} and \texttt{/fp:precise}. Native verification runs on the CPU.
-The Python baseline draws from the mutual pool and uses batched singular value decompositions.
-It ranks by inlier count, breaking ties by truncated residual cost. The Python filter screens before fitting.
-The refit variant can expand the inlier neighbourhood before the final consensus fit.
-We include a native filter, a streamed single winner using $F$, and a three-finalist method using $S$
-with forward-based local fitting. The split method adds the second list and alternate reassignment.
+The Python mutual baseline draws from the first 2,048 proposals, fits by batched
+singular value decomposition and ranks by inlier count, breaking ties by truncated
+residual cost. All Python controls refit the winning consensus when possible. The Python filter screens before fitting,
+and its refit variant can expand the inlier neighbourhood. Native variants include
+a filter, a single winner ranked by $F$, three finalists ranked by $S$ with forward
+local fitting, and the split list with reassignment.
 
 \paragraph{Time control.}
 The Python controls reserve 0.65 ms for remaining work. The native methods stop planned work
@@ -413,8 +418,9 @@ The deadline is consequently a measured target, with no worst-case execution gua
 We charge every attempted fit to the clock. Only valid poses in batches completed by the internal cutoff count as scored. The reported medians pool individual calls from both passes.
 
 \paragraph{Matched native timing.}
-We repeat the timing protocol with four native policies using the same kernel, schedule, margins and
-alternate reassignment. All allocate 0.36 ms for selection and fitting within the internal work window.
+A second set of passes interleaves four native policies with four controls.
+The four policies share the fitting kernel, schedule, timing margins and reassignment rule.
+Each reserves 0.36 ms for selection and fitting within the internal work window.
 To isolate screening we compare two twelve-slot forward lists. In the unscreened control, the conflict
 lookup uses an all-zero matrix, so every distinct-index sample reaches the fitter. Matrix allocation is
 charged to verification. The three screened policies compare three forward slots, twelve forward slots,
@@ -442,12 +448,13 @@ Retention & Any correct & $S$ winner & After refit\\
 All 7,119 candidate maps had a strictly higher outlier bound from clique packing than from disjoint
 pairs alone. The mean certified outlier fraction rose from 36.09\% to 63.63\% on 3DMatch and from
 47.07\% to 84.69\% on 3DLoMatch. Neither reference nor fitted inlier counts exceeded the corresponding
-upper limits. The clique bounds excluded 25\% support on 4,542 maps. Pair witnesses alone excluded none.
+upper limits. Clique witnesses ruled out 25\% support on 4,542 maps. Disjoint pairs
+can certify at most half the matches as outliers, so they can never rule out that level of support.
 
-A small bound can result from weak evidence. Selecting the map with the smallest clique bound on
-3DLoMatch led to 28.90\% pose success with 512 uniform RANSAC draws, compared with 29.38\% for the raw
-FCGF map. The verifier therefore uses contradictions locally, where they can save a fit, instead of assuming
-that the map with the fewest certified errors is the best one.
+A small bound may simply mean that the witnesses are weak. With 512 uniform RANSAC
+draws on 3DLoMatch, selecting the map with the smallest clique bound gave 28.90\%
+pose success, compared with 29.38\% for the raw FCGF map. The timed verifier
+screens triples on the forward map and allows reassignment only at refinement.
 
 \begin{figure*}[t]
 \centering
@@ -460,51 +467,48 @@ and blank cells contain no pairs. Nearly two fifths of all pairs occupy the bott
 \end{figure*}
 
 \subsection{Where the fixed-cap gains arise}
-With screening, 2,645 of 3,768 trials generated at least one correct pose, compared with 1,996 without
-screening. The diagnostic replays all valid fits in the consumed prefix and scores pose error against
-the reference. The forward winner's success count rose from 1,409 to 1,791. It recovered 497 trials and
-lost 115, a net gain of 10.14 percentage points. The screened search reached the fit cap in 3,762 of 3,768
-trials. It attempted 964,074 fits and produced 964,035 valid poses. It also examined a median of 3,292.5
-raw draws per trial. The savings from avoiding poor fits must therefore exceed the cost of thousands
-of edge tests for the method to help under a clock.
+Of 3,768 pair--seed trials, 1,996 generated a correct pose without screening and
+2,645 with screening. We checked every valid fit in the consumed prefix against
+the reference. Selecting by $F$ alone gave 1,409 and 1,791 successes respectively,
+a gain of 497 trials against 115 losses (10.14 percentage points net).
+Screening reached the cap in 3,762 trials, attempting 964,074 fits in total and
+producing 964,035 valid poses. Finding those triples took a median of 3,292.5 raw
+draws per trial. The fixed cap leaves this extra work uncharged.
 
-Table~\ref{tab:fixed} separates retention from selection. With three forward slots, a successful candidate
-was present in 56.13\% of trials. Twelve forward slots increased this fraction to 62.37\%.
-Although 235 extra trials contained a successful option, the net change in successful $S$ winners across all trials
-was only ten. After a common refit the net change was twelve. Enlarging the list created headroom that
-the reranker largely failed to use. Of the 2,645 screened trials generating a correct pose, 530
-lost every correct pose before the three-slot list. The twelve-slot list reduced that loss to 295.
+\paragraph{What happened to the extra poses?}
+Three forward slots retained a correct pose in 56.13\% of trials and twelve
+in 62.37\% (Table~\ref{tab:fixed}). Of the 2,645 trials that generated one,
+530 lost all correct options with three slots and 295 did so with twelve.
+In the 235 trials where only the wider list retained a correct pose, $S$ picked
+one just 19 times. Across all trials, widening the list gained 23 correct
+winners and lost 13. After refitting the gains and losses were 23 and 11,
+with 16 of the gains coming from those 235 trials.
 
-The split policy kept fewer successful options than twelve forward slots but picked six more correct
-winners before refitting. Its reassignment step converted 113 failures into successes and lost 18 successes,
-a net gain of 2.52 points. After refitting, twelve forward slots won 11 trials that the split lost,
-and lost ten that the split won. The difference of one trial offers little evidence for preferring either list
-at equal fit opportunity.
-
-The split list also illustrates why pre-refit retention is an imperfect predictor. Of 2,312 trials
-containing a successful option, 451 selected a failed pose before refinement. Reassignment rescued
-93 of those 451. It recovered a further 20 trials for which \emph{none} of the stored options met the
-pose criterion. A useful score might therefore estimate how a pose will change under refinement,
-in addition to measuring its current support.
+\paragraph{Refinement changes the target for selection.}
+The split list retained a correct pose in 2,312 trials but chose an incorrect
+winner in 451 of them. Reassignment rescued 93 of these failures and another
+20 trials in which every retained pose had failed. It also lost 18 successes,
+for a net gain of 2.52 points. Although the split list picked six more correct
+winners than twelve forward slots before refitting, the final success counts differed
+by one. The split list won ten trials that the forward list lost and lost eleven
+that it won. A score that predicts the outcome of refinement might make better
+use of the retained poses.
 
 \subsection{What fits inside 2.9 ms}
-Table~\ref{tab:timed} shows the effect of charging elapsed time.
-The Python filter scored a median of 145 hypotheses against 201 for mutual RANSAC, yet returned 624
-more correct poses on time at similar median latency. The Python refit produced 3,750 correct poses
-before enforcing the deadline. Of those, 91 arrived late, putting it behind the simpler filter on the
-declared metric.
+The Python filter scored fewer hypotheses than mutual RANSAC (median 145
+versus 201) yet added 624 on-time successes at similar latency
+(Table~\ref{tab:timed}). With local refitting, 91 of 3,750 correct poses
+arrived late, leaving fewer on-time successes than filtering alone.
 
-The split method gained 1,022 trials and lost 211 against the Python mutual baseline, adding 811 on-time
-successes. Its median CPU latency fell by 54.0\% compared with that implementation. Including matching, the reduction was smaller,
-from 6.856 to 5.606 ms. The 2.9 ms target thus applies only to the verifier. Three native configurations
-recorded zero misses in these passes. The split method had one overrun on Hotel UC, fragments 16 and 50.
-Its search took 0.723 ms and the refit stage took 3.973 ms. The total of 4.745 ms exceeded the budget
-even with an early search stop. The estimate also failed the pose criterion.
+Against Python mutual RANSAC the native split list gained 1,022 trials and
+lost 211, adding 811 on-time successes. Median verification time fell by
+54.0\%. Including matching, the median fell from 6.856 to 5.606 ms.
+Three native methods finished every call on time. The split list overran once,
+on Hotel UC fragments 16 and 50. Search took 0.723 ms but the refit stage
+alone took 3.973 ms. The call took 4.745 ms overall and returned an incorrect pose.
 
-Compared with three native finalists, the split method gained 153 on-time successes while scoring
-fewer hypotheses. These two implementations differ in their reserves, ranking policies and local fits.
-The fixed-cap experiment explains why it would be misleading to attribute the timed gain to splitting
-the list alone.
+The split list gave 153 more on-time successes than the three-finalist system.
+Different time reserves, scoring and local fits prevent attribution to the split alone.
 
 \begin{table*}[t]
 \caption{Matched native controls with identical fitting, final scoring, refit policy, and margins.
@@ -524,18 +528,19 @@ On & 6 forward + 6 alternate & 3,797 & 50.38\% & 251 & 1.126 & 2.940 & 1\\
 \end{tabular*}
 \end{table*}
 
-\subsection{Matched native timing isolates the screening gain}
-Table~\ref{tab:native} compares screening on and off with identical twelve-slot retention. Screening
-gains 872 trials and loses 210, an increase of 8.78 percentage points computed from counts. It improves
-the on-time rate in every scene while scoring fewer poses. The median latency of both controls is
-close to 1.1 ms. This result corroborates the fixed-cap evidence that screening improves which
-hypotheses reach the ranker.
+\subsection{Screening with the same native solver}
+With twelve forward slots, switching on screening gained 872 trials and lost 210
+(Table~\ref{tab:native}). The increase was 8.78 percentage points from the
+unrounded counts. Both controls took about 1.1 ms at the median.
+Screening sent fewer poses to the ranker overall, yet improved on-time
+success in all seven scenes. Gains ranged from 2.08 to 11.39 points by scene.
+Omitting one scene at a time left a pooled gain of 8.24 to 9.19 points.
 
-Three and twelve forward slots differ by two net successes. The split list gains 97 trials and loses
-132 against twelve forward slots. Its lower rate in both passes, and the near tie under the fixed cap,
-give no evidence here that split retention improves on a forward list with the same final refit.
-The split list scores fewer hypotheses before its cutoff. Both the sampling rate and the quality of
-retained hypotheses matter under a deadline.
+Widening the forward list from three to twelve cost two net successes.
+Compared with twelve forward slots, the split list gained 97 trials and lost
+132. It scored fewer hypotheses and had lower success in both passes.
+Together with the near tie at a fixed cap, these results give little reason
+to split the list when the final scoring and refit policies are held fixed.
 
 
 \begin{figure*}[t]
@@ -550,7 +555,8 @@ The same camera orientation and scale are used in all three panels.}
 \end{figure*}
 
 \subsection{Variation across scenes and pairs}
-The scene gains in Figure~\ref{fig:paired} range from 4.40 to 14.88 percentage points. Equal weighting
+In the system comparison, the split list gains 4.40 to 14.88 percentage points
+over mutual RANSAC across scenes (Figure~\ref{fig:paired}). Equal weighting
 of scenes gives a 10.09-point gain. Weighting by trial count gives 10.76 points. Removing any one scene
 from the latter calculation gives gains between 9.53 and 11.81 points. This deletion analysis describes
 sensitivity to individual scenes without treating repeated timings as independent observations.
@@ -561,10 +567,9 @@ Both methods failed on every call for 491 pairs. Improving those cases may requi
 correspondences or the evidence used to choose a pose.
 
 \subsection{Sensitivity to the pose criterion}
-We rescored the saved errors at two stricter thresholds without changing any estimate or latency.
-These are exploratory checks. The original criterion remains the primary comparison.
-Table~\ref{tab:threshold} shows that the split method also has the highest on-time rate among the
-listed variants at these thresholds, although absolute success declines sharply.
+We rescored the saved poses at two stricter thresholds, keeping the measured
+latencies. The split list still leads the system variants in Table~\ref{tab:threshold}
+in both exploratory checks, though absolute success falls sharply.
 
 \begin{table}[tb]
 \caption{On-time success (\%) at three joint rotation and translation tolerances. The last column repeats
@@ -587,96 +592,107 @@ Native split + refit & \textbf{19.57} & \textbf{40.96} & \textbf{51.54}\\
 
 Translation accounts for much of this drop. Tightening only the translation threshold to 0.10 m
 at $15^\circ$ leaves 1,566 successful split calls (20.78\%). Tightening rotation alone to $5^\circ$
-at 0.30 m leaves 2,764 (36.68\%). The difference matters for applications that need precise alignment
-before fusing two scans. Fusing a pair that passes the primary criterion could still duplicate a wall or a shelf.
+at 0.30 m leaves 2,764 (36.68\%). Even a pair that passes the primary criterion can produce a double wall when fused.
 
 \subsection{Controlled rendered-room check}
-To complement the reused scan scenes with a readable controlled example, we built a simple
-textured room in Blender 5.3. It has an oak floor, teal wainscot, patterned rug, walnut console
-with a striped ceramic vase, books, lamp, mustard armchair, plant and framed geometric print;
-materials use image albedo and generated normal maps, lit by a window key, cool fill and warm table
-lamp. Two $2400\times1800$ Cycles views at 256 samples from different angles (Figure~\ref{fig:room}) form a
-two-scan registration problem with an exact Blender camera pose as reference.
+The two cameras in Figure~\ref{fig:room} give an exact reference motion.
+We sampled the meshes of a textured room in Blender 5.3 once, tested visibility
+by ray casting from each camera and added independent Gaussian noise
+(2.5 mm standard deviation per coordinate). The clouds share underlying
+surface samples and use a common angular window slightly wider than the
+second render. Registration uses geometry alone. The images serve only
+to display the result.
 
-Visible surface samples from each camera form point clouds of 13,026 and 13,098 points with 2.5 mm
-synthetic noise. Open3D FPFH descriptors (4 cm voxel, 0.10 m normals, 0.20 m feature radius) yield
-406 mutual matches among 768 source queries; 45 top-1 matches and 96 top-4 shortlists contain a
-match within 0.08 m of the reference-consistent 3D match. On the same queries and 0.08 m
-tolerance, mutual-neighbor RANSAC returns $0.95^\circ$ / 0.0533 m with 47 inliers, while the
-native split shortlist returns $0.32^\circ$ / 0.0174 m with 48 inliers in a 1 s demo budget; both
-pass the $15^\circ$ / 0.30 m pose criterion. Figure~\ref{fig:room} overlays the source cloud on the
-target view using the reference and estimated poses; Figure~\ref{fig:room-matches} shows a spread
-subset of the inlier correspondences projected into both views. This controlled check tests the
-implementation and makes the alignment visible; it is not a real-sensor benchmark or a 2.9 ms
-timing claim.
+After 4 cm voxel downsampling, we computed Open3D fast point feature
+histograms (FPFH)~\cite{fpfh} with radii of 0.10 m for normals and 0.20 m
+for features. The original clouds had 13,026 and 13,098 points. Among
+768 queries, 406 matches were mutual. At the reference motion, 45 first
+choices fell within 0.08 m, and 96 queries had a match that close among
+their first four choices. Both methods passed the pose criterion using
+$\eps=0.08$ m and a 1~s budget. The split estimate reduced the pose error
+while adding only one forward inlier (Figure~\ref{fig:room}).
+Figure~\ref{fig:room-matches} shows the locations of selected matches.
+This single synthetic example tests neither sensor robustness nor 2.9 ms timing.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.86\textwidth]{room_check.png}
-\caption{Controlled Blender room check. (a) Source view A and (b) target view B are
-$2400\times1800$ Cycles renders at 256 samples of the same simple textured room. (c) Source cloud transformed by
-the exact Blender camera pose and (d) by the native split shortlist, overlaid on view B. Cyan is
-the target cloud and orange the transformed source cloud. The estimate has
-$0.32^\circ$ / 0.0174 m error (48 inliers) vs $0.95^\circ$ / 0.0533 m for mutual RANSAC
-(47 inliers).}
+\caption{Blender views A and B (top, $2400\times1800$ pixels, 256 Cycles samples).
+The lower panels project the target (cyan) and transformed source (orange) into B
+using the reference motion (left) and the split estimate (right). For display,
+we keep source points whose squared distance to the nearest target is at most
+$0.075\,\mathrm{m}^2$. The split estimate has $0.32^\circ$ / 0.0174 m error
+(48 inliers) and mutual RANSAC has $0.95^\circ$ / 0.0533 m (47 inliers).}
 \label{fig:room}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.94\textwidth]{room_matches.png}
-\caption{What the split shortlist tracks in the controlled room. A spread subset of 20 inlier
-queries from the 48 inlier matches is reprojected into View A (left) and View B (right) and
-joined. All shown matches are green: within 8 cm of the reference-consistent 3D match (an orange
-match would mark an estimate inlier outside that tolerance). Object labels and reference positions
-are used only to choose and colour this illustration, not by the solver.}
+\caption{Twenty of the 48 forward inliers for the split estimate, projected into A and B.
+We favoured matches on the same object and spread the endpoints across view A.
+Green marks a residual of at most 8 cm under the reference motion.
+All 20 shown meet this test, as do 45 of the 48 inliers overall.
+The solver sees neither the object labels nor the reference.}
 \label{fig:room-matches}
 \end{figure*}
 
 \section{Discussion}
 \paragraph{A larger consensus can be wrong.}
-Figure~\ref{fig:loss} shows a reversal of Figure~\ref{fig:hotel}.
-The split method finds more supporting correspondences than the baseline while moving a large part of
-the scan to the wrong side of the room. Two distinct questions arise. Is a subset of matches consistent with
-one rigid motion? Is that motion the physical camera transform? A repeated pattern or a symmetry can
-make the first answer positive even when the second is negative. The outlier bound only addresses the first.
-The reference pose resolves the ambiguity for evaluation, but the verifier does not have access to it.
+On the MIT study room pair (Figure~\ref{fig:loss}), the split verifier gains ten
+inliers but moves the fragment to the wrong side of the room. A repeated pattern
+can support a coherent alignment far from the camera motion. A bound on consensus
+size cannot distinguish these explanations of the same local geometry.
 
 \paragraph{Limits of a soft budget.}
-The initial system comparison yields 51.59\% and 51.49\% for the split verifier. The matched native
-comparison yields 50.88\% and 49.89\%. Changes in the comparison set alter the execution order, and the
-number of samples completed varies across passes. A single refit can exceed the budget. We report
-all passes within each experiment. A hard deadline would require worst-case execution and scheduling analysis.
+The split list reached 51.59\% and 51.49\% in the system passes,
+then 50.88\% and 49.89\% in the matched passes. The controls affect
+call order, and fit counts vary even between repeats. A hard deadline
+would require worst-case execution and scheduling analysis.
 
-\paragraph{Scope of the comparison.}
-The Python comparison combines algorithmic and implementation effects. The native ablation controls
-those factors within one solver, using a matrix lookup for the unscreened case and distance checks for
-screening. Its measured latencies pertain to these implementation choices. The fixed-cap comparison lets
-screening examine more raw draws. Comparisons against optimized prerejective solvers, MAC, or TEASER
-would require a common input and timing protocol. Our evaluation covers one descriptor family, one
-residual tolerance and indoor scenes that share fragments across pairs. Independent scenes and a
-published registration-recall protocol would test whether these effects transfer.
+\paragraph{External solver comparison.}
+In separate runs on the same FCGF rankings, the split verifier reached
+52.07\% and Python mutual RANSAC 40.79\%. The best Open3D 0.20 result
+was 38.85\% with a 0.9 edge ratio threshold on the mutual pool.
+On RedKitchen we maximized on-time successes across two passes subject
+to a median of at most 2.9 ms. This set RANSAC caps of 20 iterations
+without checks, 4,096 with edge checks and 5,120 with checks on the
+mutual pool. Open3D reported up to 24 threads (usage unmeasured).
+Its RANSAC used nearest-neighbour fitness without a clock cutoff.
+We excluded wrapper setup and counted late calls as failures.
+The serial SHOMEI kernel scores indexed matches and can use alternatives.
+The best Open3D variant sees only mutual pairs, while SHOMEI scores
+all forward matches. These differences preclude a general solver ranking.
 
-\clearpage
-\balance
+\paragraph{Transfer to other scenes.}
+The FCGF archive covers only the test scenes. For a separate FPFH
+check we chose the 3DMatch training scene with the most fragments in each
+of five source families. None had been used in development. Among the first
+32 fragments per scene (or all if fewer), we selected 325 pairs with
+10--30\% directed overlap, measured by a 3 cm nearest-neighbour test.
+Over three seeds and two passes the split verifier succeeded on time in
+624 of 1,950 calls (32.00\%), the Python filter in 10.10\% and mutual RANSAC
+in 5.95\%. Both the scenes and descriptors changed. A blind FCGF replication
+and comparisons with MAC and TEASER under shared inputs remain open.
+
 \section{Conclusion}
-Screening improved pose generation at a fixed fit cap and improved on-time success in the matched
-native comparison. Wider lists preserved more acceptable poses. The observed gains largely disappeared
-after selection and refitting, with three forward slots matching the twelve-slot policies under the clock.
-The gap between retained and selected poses identifies where a better ranking rule could improve the
-verifier.
+Screening helped the verifier fit a correct pose more often and return one
+on time. Three forward slots finished just two successes ahead of twelve
+under the clock. At a fixed fit cap, the wider list alone retained a correct
+pose in 235 trials, yet the ranker chose one in only 19. Those trials offer
+a direct test for a better ranking rule.
 
 \section*{Reproducibility}
-The \href{https://github.com/Debyte404/SHOMEI}{SHOMEI project} contains the C11 scorer, Python experiments,
-the Lean 4 formalization and trial records. The repository's \texttt{docs/EVIDENCE.md} records the
-measurement behind each number, \texttt{docs/CLAIMS.md} lists canonical values with evidence section
-pointers, and \texttt{docs/CRITIQUE.md} records the adversarial audit and open falsifiers. The
-accompanying material includes plotting code and a script for repeating the fixed-cap study; the
-latter reproduced all 3,768 rows on a second run. For
-Figures~\ref{fig:hotel} and~\ref{fig:loss} we selected contrasting outcomes, replayed the recorded
-proposal counts and checked both scalar pose errors to within $10^{-6}$ of the corresponding log values.
-The logs store errors rather than full transforms. These illustrations show reconstructed estimates
-rendered as point samples in Blender Cycles.
+The source archive includes the C11 kernel, Python experiments, Lean proofs,
+trial records and figure scripts. See \texttt{lean/README.md} for the proof map
+and \texttt{docs/CLAIMS.md} for the evidence behind each result.
+A repeat of the fixed-cap experiment reproduced all 3,768 rows.
+For Figures~\ref{fig:hotel} and~\ref{fig:loss} we replayed the recorded
+proposal counts for two contrasting pairs. Both scalar errors agreed with
+the logs to within $10^{-6}$ in degrees and metres. As the logs omit the
+transforms, the Blender renders show reconstructed poses.
+
+\balance
 
 \bibliographystyle{eg-alpha}
 \bibliography{refs}

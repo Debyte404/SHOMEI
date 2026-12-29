@@ -9,7 +9,7 @@ claim could fail.
 
 The certificate is exact real arithmetic: a distance discrepancy above
 `2 * epsilon` forces at least one outlier, clique packing bounds the consensus
-set, and the Lean 4 development checks 24 related statements with only Lean's
+set, and the Lean 4 development checks 25 related statements with only Lean's
 standard axioms. On 7,119 candidate maps, the empirical clique bounds were
 never exceeded and no pair-witness bound excluded 25% support. On the reused
 seven-scene FCGF 3DLoMatch split, screening raises fixed-cap pose generation
@@ -17,13 +17,14 @@ from 52.97% to 70.20% and matched native on-time success from 42.06% to 50.85%.
 The timed split shortlist reaches 51.54% on-time vs 40.78% for mutual RANSAC,
 but that is a whole-pipeline result and misses one deadline; it does not show a
 hard real-time guarantee or a component-level superiority. Twelve-slot
-retention is mostly wasted by selection: 235 extra trials retain a correct pose
-but only 12 net trials improve after refit. The split list's fixed-cap winner
+retention helps in 235 trials where three slots lose every correct pose.
+The reranker selects a correct pose in 19 of those trials. After refitting,
+the wider list gains 23 trials and loses 11 across the full sample. The split list's fixed-cap winner
 count is slightly higher before refit (1,861 vs 1,855) and essentially tied
 after refit (1,956 vs 1,957). Generalization beyond the seven reused scenes,
 FCGF descriptors and 0.10 m tolerance is not established. The Open3D baseline
-and the unseen-scene FPFH check are recorded transfer checks with their own
-different conditions, not universal rankings.
+and the FPFH check address different questions. The first compares solvers
+on the same pairs. The second changes both scenes and descriptors.
 
 ## What survived, and what is only conditional
 
@@ -31,15 +32,15 @@ different conditions, not universal rankings.
 |---|---|---|
 | Distance-conflict implication | **Proved** in exact real arithmetic | Paper Proposition 1; `lean/Shomei/Geometry.lean`; conditional on a single rigid motion and residual <= epsilon |
 | Clique-packing certificate | **Proved** and empirically consistent | `lean/Shomei/Certificate.lean`; 0 reference/fitted bound violations in 7,119 maps; greedy packing is not claimed optimal |
-| Collision floor and combined witness | **Proved** under injective truth; not used as an identity test for residual inliers | `docs/MATH.md` 1, 3, 5; `lean/Shomei/Certificate.lean`; paper explains why repeated targets can both be residual inliers |
+| Collision floor and combined witness | **Proved** under injective truth, with a common residual bound for correct matches in the geometric combination | `docs/MATH.md` 1, 3, 5; `lean/Shomei/Certificate.lean`; paper explains why repeated targets can both be residual inliers |
 | Screening improves fixed-cap pose generation | **Supported on this split and protocol** | 52.97% -> 70.20% generation; 1,409 -> 1,791 forward winners; `docs/paper/fixed_work.csv`, `docs.paper.tools.check` |
 | Retention vs selection gap | **Supported** | 235 extra retained, +10 S winners, +12 after refit; split 1,861 vs 1,855 winners, 1,956 vs 1,957 after refit |
 | Timed split vs mutual | **Supported for this whole pipeline on reused scenes** | 3,884 vs 3,073 on-time in 7,536 calls; +1,022/-211 paired; 1 late call; not component-isolated |
-| Matched native screening gain | **Supported within the shared native controls** | 3,170 -> 3,832 on-time; +872/-210; same solver, schedule and margins; 1 late per policy |
+| Matched native screening gain | **Supported within the shared native controls** | 3,170 -> 3,832 on-time; +872/-210; same solver, schedule and margins; gains of 8.24–9.19 pp omitting each scene in turn; 1 late per policy |
 | Split shortlist beats three forward slots under time? | **Not established** | Timed split 50.38% vs three forward 50.88%; fixed-cap near-tie; paper reports this as no evidence for split over a forward list |
 | Zero deadline misses or hard deadline | **Not claimed** | One split miss (4.745 ms) and one per matched policy in 7,536 calls; soft target on a general-purpose OS |
 | Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
-| Generalization / blind test | **Not claimed** | Seven scenes reused during development; Open3D/unseen checks have separate caveats (24 threads / different scoring; FPFH not FCGF, training scenes) |
+| Generalization / blind test | **Not claimed** | Seven scenes reused during development; Open3D/unseen checks have separate caveats (24-thread maximum / different scoring; FPFH not FCGF, training scenes) |
 | Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.32° / 0.0174 m vs mutual 0.95° / 0.0533 m; no real-sensor or 2.9 ms deadline claim |
 | Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
 
@@ -90,8 +91,12 @@ proof of the implementation.
   order, reserve and control policy. Do not mix their numbers.
 - The two Open3D development-calibration passes alone chose edge caps 4096 and
   3584; the frozen held-out caps are the pooled choice 20 / 4096 / 5120.
-- No public claim in the current paper has been withdrawn; the records above
-  are kept so superseded runs cannot be mistaken for current results.
+- The Lean checker originally missed an attributed theorem. The corrected
+  count of 25 includes `mem_inlierSet`. No proof or assumption changed.
+- The room images previously projected both views with the first lens.
+  Correcting the second projection preserved the recorded clouds, matches,
+  transforms and inliers. Only 45 of 48 estimated inliers pass the reference
+  residual test, although all 20 in the selected illustration do.
 
 ## High-priority attacks that remain open
 
@@ -102,8 +107,8 @@ proof of the implementation.
    mutual); it cannot substitute for an FCGF test-scene replication.
 2. **Same-input external solvers.** Open3D 0.20 with calibrated iteration caps
    gives native 52.07% vs best Open3D variant 38.85% on the same matches and
-   deadline, but Open3D uses 24 threads and different per-hypothesis scoring and
-   has no wall-clock cutoff. A wall-clock-preempted optimized solver or a
+   deadline, but Open3D reports a maximum of 24 threads, uses different per-hypothesis
+   scoring and has no wall-clock cutoff. Actual thread use was unmeasured. A wall-clock-preempted optimized solver or a
    different cap could change the comparison.
 3. **Hard deadlines.** A worst-case execution and scheduling analysis is absent.
    A run with a hard 2.9 ms constraint or pathological latency would test

@@ -34,7 +34,8 @@ python -m docs.paper.tools.check
 
 The first recomputes counts, gains, losses and timing statistics from the original two passes.
 The second checks the matched native passes, fixed-cap comparison, scene deletion analysis,
-threshold sweep, and geometric bounds. Each fixed-cap row represents one pair and seed.
+threshold sweep and geometric bounds. It compares every LaTeX table row with the trial records
+and checks for missing, unused or duplicate bibliography keys. Each fixed-cap row represents one pair and seed.
 The suffixes `oracle`, `forward`, `ranked`, and `refit` indicate whether any
 retained pose, the best forward score, the combined score winner, and the final
 estimate respectively meet the pose thresholds. The `generated` columns apply the
@@ -49,10 +50,13 @@ is [EVIDENCE.md](../EVIDENCE.md); the adversarial audit is
 [CRITIQUE.md](../CRITIQUE.md). The map of all documentation is
 [docs/README.md](../README.md). `python -m scripts.verify_claims` checks the
 claim/evidence cross-references and canonical values against the records.
+Section 7 of the paper discusses two separate follow-ups, the
+[Open3D comparison](../EXTERNAL_BASELINE.md) and the
+[FPFH transfer study](../UNSEEN_SCENES.md). Their calls are excluded from the four tables.
 
 ## Controlled Blender room figures
 
-The two rendered-room solids in the results section are produced from the
+The two rendered-room figures in the results section are produced from the
 [Blender room experiment](../../docs/BLENDER_ROOM.md). After running its scene
 and registration scripts, rebuild the clean paper composites with
 `python experiments/blender_room/make_paper_figures.py`.

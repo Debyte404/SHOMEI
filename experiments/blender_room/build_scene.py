@@ -595,8 +595,9 @@ def make_camera(name, location, target, lens=32.0):
     return cam
 
 
-cam_a = make_camera("Camera_A", (-1.62, -2.06, 1.57), (0.02, 1.22, 1.00), lens=29.5)
-cam_b = make_camera("Camera_B", (1.76, -1.72, 1.62), (0.02, 1.20, 1.00), lens=31.0)
+aim_a, aim_b = (0.02, 1.22, 1.00), (0.02, 1.20, 1.00)
+cam_a = make_camera("Camera_A", (-1.62, -2.06, 1.57), aim_a, lens=29.5)
+cam_b = make_camera("Camera_B", (1.76, -1.72, 1.62), aim_b, lens=31.0)
 
 
 def camera_cv_matrix(cam):
@@ -626,20 +627,27 @@ bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "room.blend"))
 # ---------------------------------------------------------------------------
 R_a, t_a = camera_cv_matrix(cam_a)
 R_b, t_b = camera_cv_matrix(cam_b)
-lens = cam_a.data.lens
-sensor = cam_a.data.sensor_width
-fx = width * lens / sensor
-fy = fx
-K = [[fx, 0.0, width / 2], [0.0, fy, height / 2], [0.0, 0.0, 1.0]]
+
+
+def render_intrinsics(cam):
+    # Horizontal sensor fit, square pixels and zero lens shift.
+    f = width * cam.data.lens / cam.data.sensor_width
+    return [[f, 0.0, width / 2], [0.0, f, height / 2], [0.0, 0.0, 1.0]]
+
+
+# Preserve the common angular sampling window of the recorded clouds. The
+# image of B has a narrower field of view, so use its own K for projection.
+K = render_intrinsics(cam_a)
+fx, fy = K[0][0], K[1][1]
 # Relative pose mapping source view A camera coordinates into target view B camera coordinates.
 R_rel = R_b.T @ R_a
 t_rel = R_b.T @ (t_a - t_b)
 meta = {
     "width": width,
     "height": height,
-    "camera_a": {"location": list(t_a), "R_wc": R_a.tolist(), "target": [0.16, 1.22, 1.02]},
-    "camera_b": {"location": list(t_b), "R_wc": R_b.tolist(), "target": [0.0, 1.20, 1.00]},
-    "K": K,
+    "camera_a": {"location": list(t_a), "R_wc": R_a.tolist(), "target": aim_a, "K": K},
+    "camera_b": {"location": list(t_b), "R_wc": R_b.tolist(), "target": aim_b, "K": render_intrinsics(cam_b)},
+    "sampling_K": K,
     "reference_pose": {"R": R_rel.tolist(), "t": t_rel.tolist()},
     "blender_engine": scene.render.engine,
     "samples": scene.cycles.samples,
@@ -720,7 +728,8 @@ if not args.draft:
             if hit and (Vector(loc) - wp).length < 0.045:
                 keep.append(idx)
         keep = np.array(keep, dtype=int)
-        # Add small depth noise, keeping the visible-cloud statistics realistic.
+        # Independent Gaussian noise on all three coordinates. Saved uv is
+        # in the common sampling window, before noise, not the render pixels.
         cloud = pc[keep].copy()
         cloud += rng.normal(0.0, 0.0025, size=cloud.shape)
         np.savez_compressed(OUT / name, points=cloud, uv=uv[keep],

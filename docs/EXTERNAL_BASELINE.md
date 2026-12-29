@@ -1,11 +1,11 @@
 # External solver baseline: Open3D correspondence RANSAC and FGR
 
 This check asks how the native SHOMEI verifier compares with an optimized third-party
-implementation on the **same** 1,256 held-out 3DLoMatch pairs, the same 768-query FCGF
-correspondences, the same mutual-neighbor pool, the same three seeds (42, 43, 44) and the
+implementation on the **same** 1,256 held-out 3DLoMatch pairs, the same FCGF
+rankings for up to 768 queries, the same three seeds (42, 43, 44) and the
 same 2.9 ms verification deadline as the [paired benchmark](PAIRED_RESULTS.md).
 
-The external library is **Open3D 0.20.0** (C++ with TBB). Open3D RANSAC takes an iteration
+The external library is **Open3D 0.20.0** (C++). Open3D RANSAC takes an iteration
 cap rather than a wall-clock limit, so iteration caps were calibrated on the RedKitchen
 development split before the held-out runs. The comparison is a solver-level comparison:
 the algorithms, scoring rules and per-iteration work differ.
@@ -14,16 +14,16 @@ the algorithms, scoring rules and per-iteration work differ.
 
 | Method | Input correspondences | Solver |
 |---|---|---|
-| `mutual` | 768 forward matches, mutual pool | SHOMEI Python mutual-neighbor RANSAC (adaptive harness) |
-| `native_shortlist_refit_large` | 768 forward matches, mutual pool, top-4 alternates | SHOMEI native split shortlist + refit (section 4.2 verifier) |
-| `open3d_ransac` | all 768 forward matches | Open3D `registration_ransac_based_on_correspondence`, no checker |
-| `open3d_ransac_edge` | all 768 forward matches | Open3D correspondence RANSAC + `CorrespondenceCheckerBasedOnEdgeLength(0.9)` |
+| `mutual` | up to 768 forward matches, mutual pool | SHOMEI Python mutual-neighbor RANSAC (adaptive harness) |
+| `native_shortlist_refit_large` | up to 768 forward matches, mutual pool, top-4 alternates | SHOMEI native split shortlist + refit |
+| `open3d_ransac` | all forward matches | Open3D `registration_ransac_based_on_correspondence`, no checker |
+| `open3d_ransac_edge` | all forward matches | Open3D correspondence RANSAC + `CorrespondenceCheckerBasedOnEdgeLength(0.9)` |
 | `open3d_ransac_pool_edge` | mutual pool only | Open3D correspondence RANSAC + edge-length checker, pool-sized clouds |
 | `open3d_fgr` | mutual pool only | Open3D `registration_fgr_based_on_correspondence`, default option, 0.10 m |
 
 All Open3D RANSAC calls use `ransac_n=3`, `TransformationEstimationPointToPoint(with_scaling=False)`,
 `RANSACConvergenceCriteria(max_iteration=..., confidence=0.999)` and a 0.10 m maximum
-correspondence distance. `open3d_ransac*` use the 768 query points and their 768 matched
+correspondence distance. `open3d_ransac*` use up to 768 query points and their matched
 target points as source/target clouds (correspondence `(i, i)`); the pool variants use
 only the mutual-pool points. Open3D evaluates a hypothesis by nearest-neighbour fitness
 between the transformed source cloud and the target cloud (KD-tree), not by indexed
@@ -59,7 +59,8 @@ Both passes reuse the 1,256 pairs and seeds; methods were interleaved in rotatin
 per pair and seed, and cyclic garbage collection was paused during the passes. Verification
 times include the solver call; wrapper construction for Open3D (`PointCloud`,
 `Vector2iVector`) is done before the timer, mirroring the pre-loaded NumPy arrays passed
-to SHOMEI. Open3D ran with its default 24-thread TBB pool; SHOMEI runs single-threaded.
+to SHOMEI. Open3D reported a maximum of 24 threads via `get_max_threads()`.
+SHOMEI uses a serial C kernel. Actual thread use per call was not measured.
 
 | Method | On time and correct | Rate | Over 2.9 ms | Median | Maximum | Match + verify |
 |---|---:|---:|---:|---:|---:|---:|
@@ -78,24 +79,23 @@ in individual per-trial outcomes because SHOMEI's timed search is timing-depende
 
 - On these pairs, the best Open3D variant trails the SHOMEI split shortlist by 13.2
   percentage points in on-time success and trails even the Python mutual baseline by 1.9
-  points, despite using 24 threads versus SHOMEI's one and a median runtime near the same
-  budget. This is evidence about this protocol and host, not a general ranking of the
-  libraries.
+  points. The solvers differ in their threading, inputs and scoring rules, so these
+  results apply to the tested configurations on this host.
 - Open3D RANSAC has no wall-clock cut-off. Its per-call time depends on iterations,
-  thread scheduling and TBB overhead, so overruns occur; every overrun counts as a failure
+  thread scheduling and other overhead, so overruns occur; every overrun counts as a failure
   in the on-time column, exactly as for the SHOMEI methods.
 - Open3D's per-hypothesis evaluation is different (KD-tree nearest-neighbour fitness over
-  the point clouds, plus sampling with replacement) and its default TBB parallelism gives
-  it substantially more CPU resources than the single-threaded SHOMEI kernel. The edge
-  checker rejects an edge-length inconsistent sample before fitness evaluation; it is not
-  the same test or threshold as SHOMEI's 2ε pairwise certificate.
+  the point clouds). The edge checker rejects samples before fitness evaluation using
+  a length ratio. SHOMEI instead checks an additive 2ε bound before fitting.
 - FGR is fast at the median but has a heavy tail (maximum 122 ms) and low success on these
   low-overlap correspondences.
 - The full Open3D RANSAC implementation constructs 0.10 m inlier sets differently from
   SHOMEI's indexed residual masks, so inlier counts are not comparable directly; only the
   reference-pose success criterion and timings are compared.
-- Matching time includes only the shared GPU FCGF matching (top-8 retrieval); feature
-  loading is outside both timers. The deadline applies to verification only.
+- The shared matching timer includes top-eight retrieval and the reverse lookup.
+  Unlike the system comparison, it excludes gathering coordinates from the returned
+  indices. Feature loading is outside both timers. Only verification is timed against
+  the deadline.
 
 ## Verify and reproduce
 

@@ -1,0 +1,29 @@
+{
+  "overlay_reference": 4846,
+  "overlay_estimate": 4848,
+  "reference_consistent_inliers": 45,
+  "chosen": 20,
+  "query_indices": [
+    494,
+    397,
+    306,
+    74,
+    114,
+    706,
+    200,
+    700,
+    135,
+    687,
+    563,
+    370,
+    480,
+    160,
+    400,
+    202,
+    463,
+    629,
+    146,
+    90
+  ],
+  "amber": 0
+}

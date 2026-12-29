@@ -153,7 +153,8 @@ def main():
     out = args.output.resolve() if args.output else inp
     out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((inp / "scene_meta.json").read_text(encoding="utf-8"))
-    K = np.array(meta["K"], dtype=np.float64)
+    K_a = np.array(meta["camera_a"]["K"], dtype=np.float64)
+    K_b = np.array(meta["camera_b"]["K"], dtype=np.float64)
     reference = Pose(np.array(meta["reference_pose"]["R"], dtype=np.float64),
                      np.array(meta["reference_pose"]["t"], dtype=np.float64))
     cloud_a = np.load(inp / "cloud_a.npz")
@@ -260,25 +261,23 @@ def main():
     photo_b = Image.open(inp / "view_b.png").convert("RGB")
 
     def filtered_overlay(pose):
-        # Target points are visible by construction. Keep source points whose
-        # transformed position lands near the target cloud (visible overlap),
-        # avoiding ghost points from occluded geometry behind walls/furniture.
+        # This display mask uses squared nearest-neighbour distances (m^2).
+        # Counts are before image clipping. It is not an inlier/visibility test.
         src_b = points_a @ pose.rotation.T + pose.translation
         tree = o3d.geometry.KDTreeFlann(o3d.geometry.PointCloud(o3d.utility.Vector3dVector(points_b)))
         keep = np.array([tree.search_knn_vector_3d(p, 1)[2][0] <= 0.075 for p in src_b], dtype=bool)
         src_vis = src_b[keep]
-        overlay = soft_overlay(photo_b, points_b, src_vis, K)
+        overlay = soft_overlay(photo_b, points_b, src_vis, K_b)
         return overlay, int(keep.sum())
 
     reference_overlay, reference_n = filtered_overlay(reference)
-    estimate_pose = split_fit.pose if split_fit.pose is not None else mutual_fit.pose
-    estimate_overlay, estimate_n = filtered_overlay(estimate_pose)
+    if split_fit.pose is None:
+        raise ValueError("No split pose for the SHOMEI illustration")
+    estimate_overlay, estimate_n = filtered_overlay(split_fit.pose)
     reference_overlay.save(out / "overlay_reference_b.png")
     estimate_overlay.save(out / "overlay_estimate_b.png")
 
     est = results["native_shortlist_refit_large"]
-    if not est["pose_found"]:
-        est = results["mutual"]
     status = "passes" if est["pose_success"] else "fails pose tolerance"
     make_board(
         "Controlled Blender room - two RGB views and SHOMEI rigid registration",
@@ -290,7 +289,7 @@ def main():
             (photo_b, f"(b) View B - target RGB\n{meta['width']} x {meta['height']} Cycles render",
              (18, 34, 48)),
             (reference_overlay,
-             f"(c) Reference pose overlay on View B\n{reference_n} overlapping source points", (70, 90, 105)),
+             f"(c) Reference pose overlay on View B\n{reference_n} source points before clipping", (70, 90, 105)),
             (estimate_overlay,
              f"(d) SHOMEI split shortlist overlay on View B\n"
              f"{est['rotation_error_deg']:.2f}° / {est['translation_error_m']:.3f} m error — {status}",
@@ -302,8 +301,7 @@ def main():
     # ------------------------------------------------------------------
     # What is being tracked: inlier correspondence lines between A and B.
     # ------------------------------------------------------------------
-    fit = split_fit if split_fit.pose is not None else mutual_fit
-    inlier_idx = np.flatnonzero(fit.inliers)
+    inlier_idx = np.flatnonzero(split_fit.inliers)
     # Prefer matches on structured objects for the illustration: flat wall or
     # floor patches have ambiguous geometry, so a geometrically valid match can
     # sit anywhere on the plane and makes a confusing line.
@@ -336,9 +334,12 @@ def main():
     structured = same_object if len(same_object) >= 10 else structured
     if len(structured) < 10:
         structured = list(map(int, inlier_idx))
-    # Farthest-point sampling in the source image keeps the lines readable.
-    uv_a, _ = project_cv(query_points, K)
-    uv_b, _ = project_cv(matched, K)
+    # Alternate distant source locations, keeping both endpoints in frame.
+    uv_a, _ = project_cv(query_points, K_a)
+    uv_b, _ = project_cv(matched, K_b)
+    def in_frame(uv):
+        return 0 <= uv[0] < photo_a.width and 0 <= uv[1] < photo_a.height
+    structured = [i for i in structured if in_frame(uv_a[i]) and in_frame(uv_b[i])]
     chosen = []
     if structured:
         remaining = list(structured)
@@ -407,6 +408,13 @@ def main():
     Image.alpha_composite(clean.convert("RGBA"), layer).convert("RGB").save(out / "matches_clean.png")
     print("saved", out / "matches_clean.png")
     print("overlap points for overlay: reference", reference_n, "estimate", estimate_n)
+    diagnostics = {
+        "overlay_reference": reference_n, "overlay_estimate": estimate_n,
+        "reference_consistent_inliers": int((residuals_ref[inlier_idx] <= args.epsilon).sum()),
+        "chosen": len(chosen), "query_indices": chosen,
+        "amber": int(sum(residuals_ref[i] > args.epsilon for i in chosen)),
+    }
+    (out / "projection.json").write_text(json.dumps(diagnostics, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

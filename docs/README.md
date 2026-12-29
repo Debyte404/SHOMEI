@@ -17,13 +17,13 @@ experiment documents. The short answer to "where is a number from?" is:
 
 | File | What it is |
 |---|---|
-| [CLAIMS.md](CLAIMS.md) | Canonical claims C01-C18 with exact values and EVIDENCE section pointers. |
+| [CLAIMS.md](CLAIMS.md) | Canonical claims C01-C24 with exact values and EVIDENCE section pointers. |
 | [EVIDENCE.md](EVIDENCE.md) | Measurement ledger: protocol, per-study tables, result paths, corrections, limits and reproduction commands. |
 | [CRITIQUE.md](CRITIQUE.md) | Self-audit of claims, code-audit findings, superseded runs and active falsifiers. |
 | [MATH.md](MATH.md) | Certificate assumptions, proof outline and limits. |
 | [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) | Open3D 0.20 RANSAC/FGR comparison on the same matches and deadline. |
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
-| [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, optional textures/normal maps and ground-truth-pose overlays. |
+| [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, procedural textures and normal maps and ground-truth-pose overlays. |
 | [PAIRED_RESULTS.md](PAIRED_RESULTS.md) | Timed 768-query protocol and headline comparison. |
 | [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md), [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) | Fragment bound audit and candidate selection. |
 | [FAILURE_AUDIT.md](FAILURE_AUDIT.md) | Failure replay and ranking/width development checks. |
@@ -51,7 +51,7 @@ claims, is [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
 | `python -m scripts.verify_external_baseline` | Open3D held-out passes and pooled table. |
 | `python -m scripts.verify_unseen_scenes` | Unseen-scene pairs, passes and pooled table. |
 | `python -m scripts.verify_claims` | CLAIMS/EVIDENCE cross-references and canonical values against records. |
-| `python -m docs.paper.tools.check` | Paper-specific fixed-cap, native, fragment and threshold numbers. |
+| `python -m docs.paper.tools.check` | Trial-level checks of all four LaTeX tables, citation keys and geometric bounds. |
 | `python -W error::RuntimeWarning -m unittest discover -s tests` | Package, native binding, evidence and Lean-source hygiene tests. |
 | `python scripts/check_lean.py` | Lean 4 build, no `sorry`/`admit`/user axioms, standard axioms only. |
 

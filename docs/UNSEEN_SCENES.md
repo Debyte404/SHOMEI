@@ -37,8 +37,8 @@ split, taking the scene with the most fragments per family (alphabetical tie-bre
 **Pair rule:** first 32 fragments per scene (all 22 for `rgbd-scenes-v2-scene_05`); all
 fragment pairs `i < j`; source-to-target overlap is the fraction of source fragment points
 whose nearest target fragment point is within 3 cm in the world frame; keep pairs with
-overlap in [0.10, 0.30] (the 3DLoMatch range). This yields 325 pairs (2,925 trials per
-method over three seeds and two passes).
+overlap in [0.10, 0.30] (the 3DLoMatch range). This yields 325 pairs (1,950 trials per
+method over three seeds and two passes). Each pass has 2,925 rows across all three methods.
 
 **Matching and verification:** same protocol as the 768-query benchmark: feature seed 42,
 up to 768 source queries per fragment pair, up to 5,000 target points, top-8 cosine
@@ -76,7 +76,8 @@ in both passes.
 
 - On these five training-split scenes with FPFH descriptors, the native split shortlist
   improves on-time success over both the Python mutual baseline and the Python fast filter,
-  and does so in every scene, with near-identical median latency. The direction agrees with
+  and does so in every scene. Its median verification time is 1.086 ms, compared with
+  2.355 ms for mutual and 2.367 ms for the fast filter. The direction agrees with
   the FCGF test-scene results, but the descriptor family, scene set, pair mix and match
   quality differ; the numbers are not comparable to the 768-query FCGF table.
 - Scenes are from the same 3D indoor RGB-D benchmark family (and the same fragment
@@ -87,7 +88,7 @@ in both passes.
   frozen FCGF features; the descriptor pipeline itself follows the SC2-PCR FPFH recipe and
   was checked against their RedKitchen NPZ as described above.
 - Results are from one host (Windows, RTX 4060 Laptop GPU, i7-14650HX class) and two
-  timing passes; verification is single-threaded. Timing on a general-purpose OS varies
+  timing passes. The native kernel is serial. Timing on a general-purpose OS varies
   between runs, as in the earlier benchmarks. The 2.9 ms deadline is a soft budget.
 - On-time pose success is this project's criterion, not official 3DMatch registration
   recall, and no claim of generalization to arbitrary scenes or sensors is made.
