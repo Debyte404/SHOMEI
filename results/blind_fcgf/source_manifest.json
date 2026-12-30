@@ -1,0 +1,19 @@
+{
+  "capture_utc": "2026-12-30T02:22:17.0685095Z",
+  "parent_revision": "c416185326aa3267da03c7c9b893b5aec75ae7db",
+  "frozen_protocol_sha256": "a255ce72f0fd63a93ed39b2849bda5e7a49d064dcb08e1c0f2ce00b47d5baaf3",
+  "files": {
+    "shomei/fcgf_frozen.py": {
+      "sha256": "59f2a618b78ff0c692f507f768da49a4186eebdf5aa9d788feb01eb801402f0d"
+    },
+    "shomei/fcgf_holdout_inputs.py": {
+      "sha256": "99bbe4bf8e0cf97dc3044722f53e1ed2cbd31134578fdc08ada28b40dadc5ec7"
+    },
+    "shomei/blind_benchmark.py": {
+      "sha256": "c4393f5e9e7ceb9c60174cc3b84e853ea4334862ad950991f8fd63e4c1e1110a"
+    },
+    "scripts/verify_blind_benchmark.py": {
+      "sha256": "1306dda0986d1fc9660c5af8e37df4d7d0424f6d6663eaa3b1022d9de87ca84e"
+    }
+  }
+}

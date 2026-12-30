@@ -57,6 +57,9 @@ Section 7 of the paper discusses the
 [label-blind ETH experiment](../BLIND_ETH.md). To reproduce the ETH table
 from archived timing records and pose errors, install NumPy and run
 `python -m scripts.verify_blind_archive`.
+The [low-overlap FCGF replication](../BLIND_FCGF.md) uses the same CPU budgets
+and compares screened and unscreened native controls on ETH3D. Verify it with
+`python -m scripts.verify_blind_archive --directory results/blind_fcgf`.
 
 ## Controlled Blender room figures
 

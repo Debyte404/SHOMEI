@@ -66,8 +66,8 @@ def _fragment_ids(archive, scene):
     return ids
 
 
-def _load_cloud(archive, scene, fragment):
-    raw = archive.read(f"data/indoor/train/{scene}/cloud_bin_{fragment}.pth")
+def _load_cloud(archive, scene, fragment, *, split="train"):
+    raw = archive.read(f"data/indoor/{split}/{scene}/cloud_bin_{fragment}.pth")
     points = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=False)
     return np.asarray(points, dtype=np.float64)
 

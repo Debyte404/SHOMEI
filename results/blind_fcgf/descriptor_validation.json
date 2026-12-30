@@ -1,0 +1,148 @@
+{
+  "descriptor_rows": 22498,
+  "eth3d_holdout_scenes": [
+    "cables_3",
+    "mannequin_1",
+    "sfm_bench",
+    "sfm_lab_room_1"
+  ],
+  "extractor": {
+    "checkpoint": "2019-08-16_19-21-47.pth",
+    "checkpoint_url": "https://huggingface.co/chrischoy/FCGF/resolve/a373c872980bdc2795394a56e7c30e27935867de/2019-08-16_19-21-47.pth",
+    "code_sha256": "59f2a618b78ff0c692f507f768da49a4186eebdf5aa9d788feb01eb801402f0d",
+    "descriptor": "FCGF ResUNetBN2C",
+    "descriptor_dimensions": 32,
+    "fcgf_revision": "499813ea35f57d885cbc3458cd74fc57dae860c7",
+    "minkowskiengine_reference_revision": "9f81ae66b33b883cd08ee4f64d08cf633608b118",
+    "numeric_backend": "PyTorch 2.10.0+cu130 on cuda, float32",
+    "preprocessing": "Float64 XYZ in metres, floor(XYZ / voxel_m), first point per occupied voxel, unit occupancy input and L2-normalized descriptors",
+    "voxel_m": 0.05,
+    "weights_sha256": "9898057dc98e8e89e7ac50a76063378e868bfb83947ae65682c6ccc8b8e2525f"
+  },
+  "max_abs_error": 4.76837158203125e-07,
+  "published_3dmatch_splits": {
+    "test": {
+      "path": "config/test_3dmatch.txt",
+      "scenes": [
+        "7-scenes-redkitchen",
+        "sun3d-home_at-home_at_scan1_2013_jan_1",
+        "sun3d-home_md-home_md_scan9_2012_sep_30",
+        "sun3d-hotel_uc-scan3",
+        "sun3d-hotel_umd-maryland_hotel1",
+        "sun3d-hotel_umd-maryland_hotel3",
+        "sun3d-mit_76_studyroom-76-1studyroom2",
+        "sun3d-mit_lab_hj-lab_hj_tea_nov_2_2012_scan1_erika"
+      ],
+      "sha256": "1640d9cfb75acea826dcabaf7273bd6e260345bcec803688f8fbb882b4f0e677"
+    },
+    "train": {
+      "path": "config/train_3dmatch.txt",
+      "scenes": [
+        "7-scenes-chess",
+        "7-scenes-fire",
+        "7-scenes-office",
+        "7-scenes-pumpkin",
+        "7-scenes-stairs",
+        "analysis-by-synthesis-apt1-kitchen",
+        "analysis-by-synthesis-apt1-living",
+        "analysis-by-synthesis-apt2-bed",
+        "analysis-by-synthesis-apt2-living",
+        "analysis-by-synthesis-apt2-luke",
+        "analysis-by-synthesis-office2-5a",
+        "analysis-by-synthesis-office2-5b",
+        "bundlefusion-apt0",
+        "bundlefusion-apt1",
+        "bundlefusion-apt2",
+        "bundlefusion-copyroom",
+        "bundlefusion-office1",
+        "bundlefusion-office2",
+        "bundlefusion-office3",
+        "rgbd-scenes-v2-scene_01",
+        "rgbd-scenes-v2-scene_02",
+        "rgbd-scenes-v2-scene_03",
+        "rgbd-scenes-v2-scene_04",
+        "rgbd-scenes-v2-scene_05",
+        "rgbd-scenes-v2-scene_06",
+        "rgbd-scenes-v2-scene_07",
+        "rgbd-scenes-v2-scene_08",
+        "rgbd-scenes-v2-scene_09",
+        "rgbd-scenes-v2-scene_11",
+        "rgbd-scenes-v2-scene_12",
+        "rgbd-scenes-v2-scene_13",
+        "rgbd-scenes-v2-scene_14",
+        "sun3d-brown_bm_1-brown_bm_1",
+        "sun3d-brown_cogsci_1-brown_cogsci_1",
+        "sun3d-brown_cs_2-brown_cs2",
+        "sun3d-brown_cs_3-brown_cs3",
+        "sun3d-harvard_c3-hv_c3_1",
+        "sun3d-harvard_c5-hv_c5_1",
+        "sun3d-harvard_c6-hv_c6_1",
+        "sun3d-harvard_c8-hv_c8_3",
+        "sun3d-home_bksh-home_bksh_oct_30_2012_scan2_erika",
+        "sun3d-hotel_nips2012-nips_4",
+        "sun3d-hotel_sf-scan1",
+        "sun3d-mit_32_d507-d507_2",
+        "sun3d-mit_46_ted_lab1-ted_lab_2",
+        "sun3d-mit_76_417-76-417b",
+        "sun3d-mit_dorm_next_sj-dorm_next_sj_oct_30_2012_scan1_erika",
+        "sun3d-mit_w20_athena-sc_athena_oct_29_2012_scan1_erika"
+      ],
+      "sha256": "555d081489fead26754e705ff3907669aacf7818afe87719a2c6a853928542ab"
+    },
+    "val": {
+      "path": "config/val_3dmatch.txt",
+      "scenes": [
+        "7-scenes-heads",
+        "analysis-by-synthesis-apt2-kitchen",
+        "bundlefusion-office0",
+        "rgbd-scenes-v2-scene_10",
+        "sun3d-brown_bm_4-brown_bm_4",
+        "sun3d-harvard_c11-hv_c11_2"
+      ],
+      "sha256": "2c1086521039b2f7236eabc37b3e4183e72baa156542bf79fc4a77a10dabefc9"
+    }
+  },
+  "redkitchen": [
+    {
+      "fragment": 0,
+      "input_sha256": "52e2f671114fc323aa5679cabacfb5c7252d98cffde281cac77fed33811b1f89",
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 5.1639272413694925e-08,
+      "rows": 5182,
+      "xyz_match": true
+    },
+    {
+      "fragment": 10,
+      "input_sha256": "e0c0aaf7ccd01ed8995ea72f9eb907c3c6cc86ea2f769b1dfdf074ddf4d80a03",
+      "max_abs_error": 3.8743019104003906e-07,
+      "mean_abs_error": 5.1111861409935955e-08,
+      "rows": 4870,
+      "xyz_match": true
+    },
+    {
+      "fragment": 11,
+      "input_sha256": "de92e029ab673c9175bc87479bd18b375cb457ec5cf58395f4163d5b92cd5e96",
+      "max_abs_error": 3.334134817123413e-07,
+      "mean_abs_error": 5.229892252600621e-08,
+      "rows": 4501,
+      "xyz_match": true
+    },
+    {
+      "fragment": 12,
+      "input_sha256": "2571546ba002858f44af4059c686bc945b156ee23b80e039615654419e15ebd2",
+      "max_abs_error": 3.5762786865234375e-07,
+      "mean_abs_error": 5.0825121888919966e-08,
+      "rows": 4312,
+      "xyz_match": true
+    },
+    {
+      "fragment": 13,
+      "input_sha256": "2044b31fc0cfc49e4d54f889369cf7ddaa095d2fc8ff3fc91a386f0f30a0fcc0",
+      "max_abs_error": 3.3527612686157227e-07,
+      "mean_abs_error": 5.142310399719463e-08,
+      "rows": 3633,
+      "xyz_match": true
+    }
+  ],
+  "upstream_revision": "499813ea35f57d885cbc3458cd74fc57dae860c7"
+}

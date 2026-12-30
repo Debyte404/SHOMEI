@@ -28,6 +28,12 @@ ETH_LABELS = {
     "open3d_fgr": "FGR",
     "sc2_pcr": "SC$^2$-PCR",
 }
+FCGF_LABELS = {
+    **ETH_LABELS,
+    "shomei_screened": "12 forward, screened",
+    "shomei_unscreened": "12 forward, unscreened",
+    "shomei_three": "3 forward, screened",
+}
 
 
 def check_eth(tables):
@@ -39,6 +45,15 @@ def check_eth(tables):
             row = totals[method, budget]
             cells.extend((f'{row["on_time_correct"]:,}', f'{row["late"]:,}'))
         tables["eth"].append((label, *cells))
+
+
+def check_fcgf(tables):
+    path = Path("results/blind_fcgf/report.json")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    totals = {(row["method"], row["budget_ms"]): row for row in report["groups"] if row["scene"] == "all"}
+    for method, label in FCGF_LABELS.items():
+        cells = tuple(f'{totals[method, budget]["on_time_correct"]:,}' for budget in ("2.9", "10", "30"))
+        tables["fcgf"].append((label, *cells))
 
 
 def check_tables(expected):
@@ -105,7 +120,7 @@ def check_native(original_pairs, tables):
 
 def main():
     passes, pairs = checked_passes(DEFAULT_FOLDERS)
-    tables = {label: [] for label in ("native", "timed", "threshold", "fixed", "eth")}
+    tables = {label: [] for label in ("native", "timed", "threshold", "fixed", "eth", "fcgf")}
     check_native(pairs, tables)
     trials = defaultdict(list)
     for folder in DEFAULT_FOLDERS:
@@ -180,6 +195,7 @@ def main():
         print(tag, [round(100*mean(int(r[k])/int(r["n"]) for r in group),2)
                     for k in ("pair_bound","clique_bound")])
     check_eth(tables)
+    check_fcgf(tables)
     check_tables(tables)
     print("Paper checks passed.")
 

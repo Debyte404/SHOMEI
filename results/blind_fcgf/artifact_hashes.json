@@ -1,0 +1,13 @@
+{
+  "descriptor_validation.json": "1bb15b0887cdc456847274336f04dab5cec31b48c472581f68aabed84c967c68",
+  "dev_predictions.csv.gz": "80be1b42739888f3774958c7537132539a0f6f4fc1883d426e865bedfd5451ba",
+  "overlaps.csv": "6d6b8e6ebc8a79c781d99d497fa687fcad9de44c63db701550fefec6b09d09d0",
+  "pose_errors.csv.gz": "52ac03fd876ac10652f518bb57eec99324adffacf9d640f90b895491c5d274b1",
+  "prediction_manifest.json": "e5b659fe32b381d1648e51e339b3d9fa6bb8347c31750ec220599901768207ca",
+  "predictions.csv.gz": "f12b981ee37b7b24d116a2e29ed41b3eda54c1eca491281f43d7359e035424aa",
+  "protocol.json": "a255ce72f0fd63a93ed39b2849bda5e7a49d064dcb08e1c0f2ce00b47d5baaf3",
+  "report.json": "f4291c091ac565856d1fa2bbb2f825e360e4794cba126565f35062aacd4f5200",
+  "roster.csv": "afbd0bd90340333d72ac262f6ab51a487b4c22fbcdcaeb6aa3c1dee3a137b5bc",
+  "runner_at_measurement.py.txt": "c4393f5e9e7ceb9c60174cc3b84e853ea4334862ad950991f8fd63e4c1e1110a",
+  "source_manifest.json": "36c1bd21d55bf6806912b355cf08107f533e4fa703e32bb0bc9acb33a07961c7"
+}

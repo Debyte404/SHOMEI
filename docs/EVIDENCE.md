@@ -518,3 +518,27 @@ SC2-PCR returned 366 correct poses at each budget. Its median call
 took about 28 ms. At 30 ms, 120 of its calls were late, including 31
 with correct poses. The split shortlist had zero late calls at all three
 targets. The median shared CPU matching time was 46.756 ms per pair.
+
+## 14. Low-overlap FCGF replication
+
+The [ETH3D protocol](BLIND_FCGF.md) uses 299 held-out pairs from 113
+fragments. The pair counts for cable clutter, mannequin, bench and lab
+are 42, 88, 120 and 49. All pairs have 10–30% directed overlap at 3 cm
+and use disjoint depth frames. Two sequences use Vicon trajectories and
+two use structure-from-motion references. The offline descriptor audit
+checked 22,498 RedKitchen rows against the pinned 5 cm FCGF checkpoint.
+
+| Native control | On time at 2.9 ms | On time at 10 ms | On time at 30 ms |
+|---|---:|---:|---:|
+| Twelve forward slots, no screening | 98 | 101 | 95 |
+| Twelve forward slots, screening | 110 | 109 | 111 |
+| Three forward slots, screening | 115 | 112 | 115 |
+
+All entries use the same 897 pair–seed cases and a 1.75 ms reserve.
+Screening gains 40 and loses 28 at 2.9 ms, gains 27 and loses 19 at
+10 ms, and gains 24 and loses 8 at 30 ms. At 2.9 ms, the bench sequence
+loses six net successes and no solver succeeds on cable clutter. The
+shared matching median is 18.627 ms. The nine configurations produce
+24,219 verification trials in total. The
+[archived report](../results/blind_fcgf/report.json) includes all
+comparators, per-sequence results and latency tails.

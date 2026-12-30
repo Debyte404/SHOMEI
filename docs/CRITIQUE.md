@@ -40,7 +40,7 @@ on the same pairs. The second changes both scenes and descriptors.
 | Split shortlist beats three forward slots under time? | **Not established** | Timed split 50.38% vs three forward 50.88%; fixed-cap near-tie; paper reports this as no evidence for split over a forward list |
 | Zero deadline misses or hard deadline | **Not claimed** | One split miss (4.745 ms) and one per matched policy in 7,536 calls; soft target on a general-purpose OS |
 | Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
-| Generalization / blind test | **External FPFH evidence** | The label-blind ETH test uses four sequences at two sites, with published overlapping pairs. The main 3DLoMatch FCGF scenes were reused during development. |
+| Generalization / blind test | **External FPFH and FCGF evidence** | ETH uses published overlapping laser pairs with FPFH. ETH3D uses 299 derived low-overlap FCGF pairs and four RGB-D scenes. The main 3DLoMatch scenes were reused during development. |
 | Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.32° / 0.0174 m vs mutual 0.95° / 0.0533 m; no real-sensor or 2.9 ms deadline claim |
 | Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
 
@@ -100,10 +100,11 @@ proof of the implementation.
 
 ## High-priority attacks that remain open
 
-1. **Independent low-overlap FCGF replication.** The
-   [label-blind ETH test](BLIND_ETH.md) evaluates transfer under a shared
-   FPFH front end on public overlapping laser scans. The fixed-cap findings
-   and the low-overlap timing gap still need an independent FCGF replication.
+1. **Broader FCGF replication.** The [ETH3D replication](BLIND_FCGF.md)
+   repeats the timed screening and shortlist comparisons under frozen
+   FCGF on four RGB-D scenes. At 2.9 ms screening loses six net successes
+   on the bench, and every solver fails on cable clutter. The fixed-cap
+   generation and retention analysis still lacks an independent replication.
 2. **Broader solver comparison.** The ETH comparison uses one logical CPU
    and equal wall-clock targets, with public Open3D and upstream SC2-PCR
    implementations. It leaves larger correspondence sets, GPU solver

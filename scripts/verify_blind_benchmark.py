@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import median
 
 from shomei.blind_benchmark import (
-    BUDGETS, DEV_SEEDS, GRIDS, KEY, POSE, TEST_SEEDS, digest, key, read_csv, write_json,
+    BUDGETS, DEV_SEEDS, GRIDS, KEY, POSE, PROFILES, TEST_SEEDS, digest, key, read_csv, write_json,
 )
 
 DEFAULT_RESULT = Path("results/blind_eth")
@@ -106,9 +106,9 @@ def validate_rows(rows, reference, seeds, options):
     return shared
 
 
-def pick_settings(rows, references):
+def pick_settings(rows, references, *, grids=GRIDS):
     reference = labels_by_pair(references)
-    validate_rows(rows, reference, DEV_SEEDS, dict.fromkeys(map(str, BUDGETS), GRIDS))
+    validate_rows(rows, reference, DEV_SEEDS, dict.fromkeys(map(str, BUDGETS), grids))
     candidates = defaultdict(list)
     for row in rows:
         identifier = str(row["budget_ms"]), row["method"], int(row["setting"])
@@ -118,7 +118,7 @@ def pick_settings(rows, references):
     selected = {}
     for budget in BUDGETS:
         selected[str(budget)] = {}
-        for method in GRIDS:
+        for method in grids:
             eligible = [row for row in table if row["budget_ms"] == str(budget) and row["method"] == method]
             # Maximize useful responses; prefer fewer misses, then lower tail latency.
             best = min(eligible, key=lambda row: (-row["on_time_correct"], row["late"], row["p95_ms"], row["setting"]))
@@ -131,6 +131,30 @@ def read_predictions(path):
         return list(csv.DictReader(stream))
 
 
+def fcgf_summary(paired, shared):
+    """Count matched screening and shortlist outcomes on exactly the same trials."""
+    contrasts = (("shomei_screened", "shomei_unscreened"), ("shomei_screened", "shomei_three"))
+    comparisons = {}
+    for budget in map(str, BUDGETS):
+        comparisons[budget] = []
+        for left, right in contrasts:
+            first = paired[budget, left]
+            second = paired[budget, right]
+            per_scene = defaultdict(lambda: {"left_only": 0, "right_only": 0})
+            for row, success in first.items():
+                scene = per_scene[row[0]]
+                scene["left_only"] += int(success and not second[row])
+                scene["right_only"] += int(second[row] and not success)
+            comparisons[budget].append({
+                "left": left, "right": right,
+                "left_only": sum(scene["left_only"] for scene in per_scene.values()),
+                "right_only": sum(scene["right_only"] for scene in per_scene.values()),
+                "by_scene": dict(per_scene),
+            })
+    return {"matched_native": comparisons, "pairs_fewer_than_768_queries": sum(v[0] < 768 for v in shared.values()),
+            "median_mutual_matches": median(v[1] for v in shared.values())}
+
+
 def calculate(directory):
     lock_path = directory / "protocol.json"
     manifest = json.loads((directory / "prediction_manifest.json").read_text(encoding="utf-8"))
@@ -138,6 +162,7 @@ def calculate(directory):
     if manifest["lock"] != digest(lock_path) or manifest["predictions"] != digest(path):
         raise ValueError("Prediction data or protocol changed")
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    methods = PROFILES[lock.get("profile", "eth")]
     roster = directory / "roster.csv"
     labels = directory / "labels.csv"
     dev_labels = directory / "dev_labels.csv"
@@ -145,7 +170,7 @@ def calculate(directory):
     if (digest(roster) != lock["test_roster"] or digest(labels) != lock["provenance"]["labels_sha256"]
             or digest(dev_labels) != lock["dev_labels"] or digest(dev_predictions) != lock["dev_predictions"]):
         raise ValueError("Roster, reference labels, or calibration changed")
-    choice, table = pick_settings(read_predictions(dev_predictions), read_csv(dev_labels))
+    choice, table = pick_settings(read_predictions(dev_predictions), read_csv(dev_labels), grids=methods)
     if choice != lock["settings"] or table != lock["grid_results"]:
         raise ValueError("Calibration configuration cannot be reproduced")
     reference = labels_by_pair(read_csv(labels))
@@ -155,7 +180,7 @@ def calculate(directory):
     rows = read_predictions(path)
     if manifest["pairs"] != len(refs) or manifest["rows"] != len(rows):
         raise ValueError("Manifest counts differ from predictions")
-    options = {b: {m: [choice[b][m]] for m in GRIDS} for b in map(str, BUDGETS)}
+    options = {b: {m: [choice[b][m]] for m in methods} for b in map(str, BUDGETS)}
     shared = validate_rows(rows, reference, TEST_SEEDS, options)
     groups = defaultdict(list)
     paired = defaultdict(dict)
@@ -171,7 +196,7 @@ def calculate(directory):
         head_to_head[budget] = {
             method: {"shomei_only": sum(a and not comparison[k] for k, a in base.items()),
                      "other_only": sum(comparison[k] and not a for k, a in base.items())}
-            for method in GRIDS if method != "shomei"
+            for method in methods if method != "shomei"
             for comparison in (paired[budget, method],)
         }
     return {"test_pairs": len(refs), "seeds": list(TEST_SEEDS), "trial_count": len(rows),
@@ -179,7 +204,8 @@ def calculate(directory):
             "shared_matching_median_ms": median(x[2] for x in shared.values()) / 1e6,
             "groups": [{"budget_ms": budget, "method": method, "scene": scene, **summarize(values)}
                        for (budget, method, scene), values in sorted(groups.items())],
-            "paired_on_time": head_to_head}
+            "paired_on_time": head_to_head,
+            **(fcgf_summary(paired, shared) if lock.get("profile") == "fcgf" else {})}
 
 
 def main():
@@ -195,7 +221,7 @@ def main():
         write_json(report, calculated)
     elif json.loads(report.read_text(encoding="utf-8")) != calculated:
         raise ValueError("Stored report differs from the recomputed report")
-    print(f"Blind ETH verified: {calculated['test_pairs']} pairs, {calculated['trial_count']} trials")
+    print(f"Blind benchmark verified: {calculated['test_pairs']} pairs, {calculated['trial_count']} trials")
 
 
 if __name__ == "__main__":

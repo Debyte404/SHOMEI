@@ -25,6 +25,7 @@ experiment documents. The short answer to "where is a number from?" is:
 | [EXTERNAL_BASELINE.md](EXTERNAL_BASELINE.md) | Open3D 0.20 RANSAC/FGR comparison on the same matches and deadline. |
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
 | [BLIND_ETH.md](BLIND_ETH.md) | Label-blind external ETH evaluation and single-CPU solver comparison. |
+| [BLIND_FCGF.md](BLIND_FCGF.md) | Label-blind low-overlap FCGF replication on ETH3D RGB-D sequences. |
 | [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, procedural textures and normal maps and ground-truth-pose overlays. |
 | [PAIRED_RESULTS.md](PAIRED_RESULTS.md) | Timed 768-query protocol and headline comparison. |
 | [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md), [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) | Fragment bound audit and candidate selection. |

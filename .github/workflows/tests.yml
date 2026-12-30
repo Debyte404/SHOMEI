@@ -30,9 +30,10 @@ jobs:
           python -m scripts.verify_claims
       - name: Install the core package
         run: python -m pip install .
-      - name: Verify the archived ETH experiment and paper tables
+      - name: Verify blind experiment archives and paper tables
         run: |
           python -m scripts.verify_blind_archive
+          python -m scripts.verify_blind_archive --directory results/blind_fcgf
           python -m docs.paper.tools.check
       - name: Build the native scorer
         if: runner.os == 'Windows'

@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CLAIMS_PATH = DOCS / "CLAIMS.md"
 EVIDENCE_PATH = DOCS / "EVIDENCE.md"
-EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 26))
+EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 27))
 NATIVE_METHODS = (
     "mutual", "fast_filter", "certificate_refit", "native_filter",
     "native_shortlist_refit_unscreened", "native_shortlist_refit_three",
@@ -694,6 +694,30 @@ def check_blind_eth(claims):
         check_tokens(claims, "C25", f"{budget} ms: {counts}")
 
 
+def check_blind_fcgf(claims):
+    report = json.loads((ROOT / "results/blind_fcgf/report.json").read_text(encoding="utf-8"))
+    totals = {(r["budget_ms"], r["method"]): r for r in report["groups"] if r["scene"] == "all"}
+    pair_count = report["test_pairs"]
+    sequences = len(report["pairs_by_scene"])
+    trials_per_entry = pair_count * len(report["seeds"])
+    if (sum(report["pairs_by_scene"].values()) != pair_count
+            or any(r["trials"] != trials_per_entry for r in totals.values())
+            or len(totals) * trials_per_entry != report["trial_count"]):
+        fail("C26: inconsistent FCGF trial coverage")
+    check_tokens(claims, "C26", f"{pair_count} pairs", f"{sequences} sequences", f"{trials_per_entry} trials per row")
+    three = []
+    for budget in ("2.9", "10", "30"):
+        screen, unscreen = (totals[budget, method]["on_time_correct"]
+                            for method in ("shomei_screened", "shomei_unscreened"))
+        paired, = (r for r in report["matched_native"][budget] if r["right"] == "shomei_unscreened")
+        gained, lost = paired["left_only"], paired["right_only"]
+        if gained - lost != screen - unscreen:
+            fail(f"C26: paired screening changes differ from the totals at {budget} ms")
+        check_tokens(claims, "C26", f"{budget} ms: {screen} / {unscreen} (+{gained}/-{lost})")
+        three.append(str(totals[budget, "shomei_three"]["on_time_correct"]))
+    check_tokens(claims, "C26", "three slots: " + " / ".join(three))
+
+
 def main():
     claims = parse_claims()
     sections = parse_evidence_sections()
@@ -715,6 +739,7 @@ def main():
     check_history(claims)
     check_unseen(claims)
     check_blind_eth(claims)
+    check_blind_fcgf(claims)
     check_lean(claims)
     check_blender_room(claims)
     print(f"{len(claims)} claims, {len(sections)} evidence sections, links and values checked")

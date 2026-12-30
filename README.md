@@ -44,6 +44,8 @@ on the same matches and deadline, and test [unseen training-split scenes](docs/U
 with FPFH descriptors. The [label-blind ETH study](docs/BLIND_ETH.md) uses
 the same FPFH front end for all solvers and tests three CPU time budgets
 with process affinity to one logical CPU.
+The [low-overlap FCGF replication](docs/BLIND_FCGF.md) uses those budgets
+on distinct RGB-D sequences and repeats the matched screening comparison.
 
 With at most 256 fits, twelve forward slots retained a correct pose in 235
 trials where three slots retained none. The reranker picked a correct pose

@@ -1,2 +1,4 @@
 # The protocol and archive manifests hash these files byte for byte.
 results/blind_eth/* -text
+results/blind_fcgf/* -text
+shomei/fcgf_frozen.py text eol=lf

@@ -33,3 +33,4 @@ executable authorities; update this table whenever one of those changes.
 | C23 | Illustrated FCGF cases, pass 1, seed 42, mutual then split | Hotel UMD 1 42→55: 179.77° / 2.220 m (53), 1.89° / 0.045 m (63); MIT study 8→34: 9.93° / 0.146 m (30), 91.61° / 2.506 m (40) | EVIDENCE 4.2 |
 | C24 | Historical runs only | earlier shared inputs 51.94% split (2 late) vs 40.98% mutual; earlier shortlist follow-up 52.04% split (0 late) | EVIDENCE 0.2 |
 | C25 | Label-blind ETH, single-CPU verification | 713 pairs, 4 sequences, 2,139 trials per row; on-time counts in table order at 2.9 ms: 239 / 205 / 11 / 17 / 5 / 0; 10 ms: 238 / 205 / 5 / 60 / 107 / 0; 30 ms: 238 / 205 / 208 / 162 / 107 / 335 | EVIDENCE 13 |
+| C26 | Label-blind low-overlap ETH3D with frozen FCGF | 299 pairs, 4 sequences, 897 trials per row; twelve slots with and without screening at 2.9 ms: 110 / 98 (+40/-28); 10 ms: 109 / 101 (+27/-19); 30 ms: 111 / 95 (+24/-8); three slots: 115 / 112 / 115 | EVIDENCE 14 |
