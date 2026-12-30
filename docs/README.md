@@ -26,6 +26,7 @@ experiment documents. The short answer to "where is a number from?" is:
 | [UNSEEN_SCENES.md](UNSEEN_SCENES.md) | Training-split FPFH transfer check. |
 | [BLIND_ETH.md](BLIND_ETH.md) | Label-blind external ETH evaluation and single-CPU solver comparison. |
 | [BLIND_FCGF.md](BLIND_FCGF.md) | Label-blind low-overlap FCGF replication on ETH3D RGB-D sequences. |
+| [FCGF_FIXED_CAP.md](FCGF_FIXED_CAP.md) | Equal-fit and equal-prefix FCGF replay, with cable and bench failure analysis. |
 | [BLENDER_ROOM.md](BLENDER_ROOM.md) | Controlled Blender room with two rendered views, procedural textures and normal maps and ground-truth-pose overlays. |
 | [PAIRED_RESULTS.md](PAIRED_RESULTS.md) | Timed 768-query protocol and headline comparison. |
 | [FRAGMENT_BENCHMARK.md](FRAGMENT_BENCHMARK.md), [FRAGMENT_RESULTS.md](FRAGMENT_RESULTS.md) | Fragment bound audit and candidate selection. |
@@ -55,6 +56,7 @@ claims, is [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md),
 | `python -m scripts.verify_unseen_scenes` | Unseen-scene pairs, passes and pooled table. |
 | `python -m scripts.verify_blind_archive` | ETH trial coverage, deadlines, per-sequence outcomes and aggregate results from archived errors. |
 | `python -m scripts.verify_claims` | CLAIMS/EVIDENCE cross-references and canonical values against records. |
+| `python -m scripts.fcgf_fixed_cap score --directory results/blind_fcgf_fixedcap` | Re-scores the fixed-cap FCGF archive after verifying its labels commitment and artifact hashes. |
 | `python -m docs.paper.tools.check` | Checks of LaTeX table entries, citation keys and geometric bounds. |
 | `python -W error::RuntimeWarning -m unittest discover -s tests` | Package, native binding, evidence and Lean-source hygiene tests. |
 | `python scripts/check_lean.py` | Lean 4 build, no `sorry`/`admit`/user axioms, standard axioms only. |

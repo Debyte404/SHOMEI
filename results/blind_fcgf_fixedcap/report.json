@@ -1,0 +1,2025 @@
+{
+  "correspondence_support": {
+    "all": {
+      "mutual_inlier_rate": 0.060202120404240805,
+      "mutual_inliers": 971,
+      "mutual_matches": 16129,
+      "overlap_max": 0.2994880428332896,
+      "overlap_median": 0.19509876088823458,
+      "overlap_min": 0.10072383756594283,
+      "pairs": 299,
+      "pairs_with_zero_mutual_inliers": 115,
+      "queries": 227027,
+      "top1_inlier_rate": 0.02170666925079396,
+      "top1_inliers": 4928,
+      "top4_support_rate": 0.039770599972690474,
+      "top4_supported_queries": 9029
+    },
+    "cables_3": {
+      "mutual_inlier_rate": 0.015151515151515152,
+      "mutual_inliers": 20,
+      "mutual_matches": 1320,
+      "overlap_max": 0.2994880428332896,
+      "overlap_median": 0.1852931786740449,
+      "overlap_min": 0.10091877218626018,
+      "pairs": 42,
+      "pairs_with_zero_mutual_inliers": 33,
+      "queries": 29841,
+      "top1_inlier_rate": 0.012667135819845179,
+      "top1_inliers": 378,
+      "top4_support_rate": 0.029891759659528835,
+      "top4_supported_queries": 892
+    },
+    "mannequin_1": {
+      "mutual_inlier_rate": 0.07173295454545454,
+      "mutual_inliers": 404,
+      "mutual_matches": 5632,
+      "overlap_max": 0.2976369726208401,
+      "overlap_median": 0.188064987155311,
+      "overlap_min": 0.10093656391005953,
+      "pairs": 88,
+      "pairs_with_zero_mutual_inliers": 24,
+      "queries": 67584,
+      "top1_inlier_rate": 0.019782788825757576,
+      "top1_inliers": 1337,
+      "top4_support_rate": 0.03465317234848485,
+      "top4_supported_queries": 2342
+    },
+    "sfm_bench": {
+      "mutual_inlier_rate": 0.055283414975507345,
+      "mutual_inliers": 316,
+      "mutual_matches": 5716,
+      "overlap_max": 0.29945574499415323,
+      "overlap_median": 0.20100161246731973,
+      "overlap_min": 0.10072383756594283,
+      "pairs": 120,
+      "pairs_with_zero_mutual_inliers": 43,
+      "queries": 91970,
+      "top1_inlier_rate": 0.023072741111231924,
+      "top1_inliers": 2122,
+      "top4_support_rate": 0.042622594324236165,
+      "top4_supported_queries": 3920
+    },
+    "sfm_lab_room_1": {
+      "mutual_inlier_rate": 0.0667437156891072,
+      "mutual_inliers": 231,
+      "mutual_matches": 3461,
+      "overlap_max": 0.29664694280078896,
+      "overlap_median": 0.1909553890602811,
+      "overlap_min": 0.10196870267541645,
+      "pairs": 49,
+      "pairs_with_zero_mutual_inliers": 15,
+      "queries": 37632,
+      "top1_inlier_rate": 0.028991284013605442,
+      "top1_inliers": 1091,
+      "top4_support_rate": 0.04982461734693878,
+      "top4_supported_queries": 1875
+    }
+  },
+  "groups": [
+    {
+      "policy": "screened12",
+      "rate": 0.3935340022296544,
+      "scene": "all",
+      "stage": "fitcap_generated_correct",
+      "successes": 353,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.007936507936507936,
+      "scene": "cables_3",
+      "stage": "fitcap_generated_correct",
+      "successes": 1,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.5454545454545454,
+      "scene": "mannequin_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 144,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.3861111111111111,
+      "scene": "sfm_bench",
+      "stage": "fitcap_generated_correct",
+      "successes": 139,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.46938775510204084,
+      "scene": "sfm_lab_room_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 69,
+      "trials": 147
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.19620958751393533,
+      "scene": "all",
+      "stage": "rawprefix_generated_correct",
+      "successes": 176,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "rawprefix_generated_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.26136363636363635,
+      "scene": "mannequin_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 69,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.2222222222222222,
+      "scene": "sfm_bench",
+      "stage": "rawprefix_generated_correct",
+      "successes": 80,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.1836734693877551,
+      "scene": "sfm_lab_room_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 27,
+      "trials": 147
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.25752508361204013,
+      "scene": "all",
+      "stage": "retained_correct",
+      "successes": 231,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "retained_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.3143939393939394,
+      "scene": "mannequin_1",
+      "stage": "retained_correct",
+      "successes": 83,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.25833333333333336,
+      "scene": "sfm_bench",
+      "stage": "retained_correct",
+      "successes": 93,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.3741496598639456,
+      "scene": "sfm_lab_room_1",
+      "stage": "retained_correct",
+      "successes": 55,
+      "trials": 147
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.11259754738015608,
+      "scene": "all",
+      "stage": "forward_correct",
+      "successes": 101,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "forward_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.14015151515151514,
+      "scene": "mannequin_1",
+      "stage": "forward_correct",
+      "successes": 37,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.08888888888888889,
+      "scene": "sfm_bench",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.21768707482993196,
+      "scene": "sfm_lab_room_1",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 147
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.11036789297658862,
+      "scene": "all",
+      "stage": "ranked_correct",
+      "successes": 99,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "ranked_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.11742424242424243,
+      "scene": "mannequin_1",
+      "stage": "ranked_correct",
+      "successes": 31,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.08611111111111111,
+      "scene": "sfm_bench",
+      "stage": "ranked_correct",
+      "successes": 31,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.25170068027210885,
+      "scene": "sfm_lab_room_1",
+      "stage": "ranked_correct",
+      "successes": 37,
+      "trials": 147
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.1282051282051282,
+      "scene": "all",
+      "stage": "refit_correct",
+      "successes": 115,
+      "trials": 897
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "refit_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.14015151515151514,
+      "scene": "mannequin_1",
+      "stage": "refit_correct",
+      "successes": 37,
+      "trials": 264
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.10555555555555556,
+      "scene": "sfm_bench",
+      "stage": "refit_correct",
+      "successes": 38,
+      "trials": 360
+    },
+    {
+      "policy": "screened12",
+      "rate": 0.272108843537415,
+      "scene": "sfm_lab_room_1",
+      "stage": "refit_correct",
+      "successes": 40,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.2954292084726867,
+      "scene": "all",
+      "stage": "fitcap_generated_correct",
+      "successes": 265,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.03968253968253968,
+      "scene": "cables_3",
+      "stage": "fitcap_generated_correct",
+      "successes": 5,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.4166666666666667,
+      "scene": "mannequin_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 110,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.3138888888888889,
+      "scene": "sfm_bench",
+      "stage": "fitcap_generated_correct",
+      "successes": 113,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.25170068027210885,
+      "scene": "sfm_lab_room_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 37,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.2842809364548495,
+      "scene": "all",
+      "stage": "rawprefix_generated_correct",
+      "successes": 255,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.03968253968253968,
+      "scene": "cables_3",
+      "stage": "rawprefix_generated_correct",
+      "successes": 5,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.4015151515151515,
+      "scene": "mannequin_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 106,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.2972222222222222,
+      "scene": "sfm_bench",
+      "stage": "rawprefix_generated_correct",
+      "successes": 107,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.25170068027210885,
+      "scene": "sfm_lab_room_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 37,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.19509476031215162,
+      "scene": "all",
+      "stage": "retained_correct",
+      "successes": 175,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "retained_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.2537878787878788,
+      "scene": "mannequin_1",
+      "stage": "retained_correct",
+      "successes": 67,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.20555555555555555,
+      "scene": "sfm_bench",
+      "stage": "retained_correct",
+      "successes": 74,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.23129251700680273,
+      "scene": "sfm_lab_room_1",
+      "stage": "retained_correct",
+      "successes": 34,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.08361204013377926,
+      "scene": "all",
+      "stage": "forward_correct",
+      "successes": 75,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "forward_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.09848484848484848,
+      "scene": "mannequin_1",
+      "stage": "forward_correct",
+      "successes": 26,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.08333333333333333,
+      "scene": "sfm_bench",
+      "stage": "forward_correct",
+      "successes": 30,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.1292517006802721,
+      "scene": "sfm_lab_room_1",
+      "stage": "forward_correct",
+      "successes": 19,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.08361204013377926,
+      "scene": "all",
+      "stage": "ranked_correct",
+      "successes": 75,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "ranked_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.09090909090909091,
+      "scene": "mannequin_1",
+      "stage": "ranked_correct",
+      "successes": 24,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.08888888888888889,
+      "scene": "sfm_bench",
+      "stage": "ranked_correct",
+      "successes": 32,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.1292517006802721,
+      "scene": "sfm_lab_room_1",
+      "stage": "ranked_correct",
+      "successes": 19,
+      "trials": 147
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.10033444816053512,
+      "scene": "all",
+      "stage": "refit_correct",
+      "successes": 90,
+      "trials": 897
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "refit_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.0946969696969697,
+      "scene": "mannequin_1",
+      "stage": "refit_correct",
+      "successes": 25,
+      "trials": 264
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.10833333333333334,
+      "scene": "sfm_bench",
+      "stage": "refit_correct",
+      "successes": 39,
+      "trials": 360
+    },
+    {
+      "policy": "unscreened12",
+      "rate": 0.17687074829931973,
+      "scene": "sfm_lab_room_1",
+      "stage": "refit_correct",
+      "successes": 26,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.3935340022296544,
+      "scene": "all",
+      "stage": "fitcap_generated_correct",
+      "successes": 353,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.007936507936507936,
+      "scene": "cables_3",
+      "stage": "fitcap_generated_correct",
+      "successes": 1,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.5454545454545454,
+      "scene": "mannequin_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 144,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.3861111111111111,
+      "scene": "sfm_bench",
+      "stage": "fitcap_generated_correct",
+      "successes": 139,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.46938775510204084,
+      "scene": "sfm_lab_room_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 69,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.19620958751393533,
+      "scene": "all",
+      "stage": "rawprefix_generated_correct",
+      "successes": 176,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "rawprefix_generated_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.26136363636363635,
+      "scene": "mannequin_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 69,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.2222222222222222,
+      "scene": "sfm_bench",
+      "stage": "rawprefix_generated_correct",
+      "successes": 80,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.1836734693877551,
+      "scene": "sfm_lab_room_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 27,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.16722408026755853,
+      "scene": "all",
+      "stage": "retained_correct",
+      "successes": 150,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "retained_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.1856060606060606,
+      "scene": "mannequin_1",
+      "stage": "retained_correct",
+      "successes": 49,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.15,
+      "scene": "sfm_bench",
+      "stage": "retained_correct",
+      "successes": 54,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.3197278911564626,
+      "scene": "sfm_lab_room_1",
+      "stage": "retained_correct",
+      "successes": 47,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.11259754738015608,
+      "scene": "all",
+      "stage": "forward_correct",
+      "successes": 101,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "forward_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.14015151515151514,
+      "scene": "mannequin_1",
+      "stage": "forward_correct",
+      "successes": 37,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.08888888888888889,
+      "scene": "sfm_bench",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.21768707482993196,
+      "scene": "sfm_lab_room_1",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.11148272017837235,
+      "scene": "all",
+      "stage": "ranked_correct",
+      "successes": 100,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "ranked_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.12121212121212122,
+      "scene": "mannequin_1",
+      "stage": "ranked_correct",
+      "successes": 32,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.08333333333333333,
+      "scene": "sfm_bench",
+      "stage": "ranked_correct",
+      "successes": 30,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.2585034013605442,
+      "scene": "sfm_lab_room_1",
+      "stage": "ranked_correct",
+      "successes": 38,
+      "trials": 147
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.12931995540691194,
+      "scene": "all",
+      "stage": "refit_correct",
+      "successes": 116,
+      "trials": 897
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "refit_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.14772727272727273,
+      "scene": "mannequin_1",
+      "stage": "refit_correct",
+      "successes": 39,
+      "trials": 264
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.10277777777777777,
+      "scene": "sfm_bench",
+      "stage": "refit_correct",
+      "successes": 37,
+      "trials": 360
+    },
+    {
+      "policy": "screened3",
+      "rate": 0.272108843537415,
+      "scene": "sfm_lab_room_1",
+      "stage": "refit_correct",
+      "successes": 40,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.3935340022296544,
+      "scene": "all",
+      "stage": "fitcap_generated_correct",
+      "successes": 353,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.007936507936507936,
+      "scene": "cables_3",
+      "stage": "fitcap_generated_correct",
+      "successes": 1,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.5454545454545454,
+      "scene": "mannequin_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 144,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.3861111111111111,
+      "scene": "sfm_bench",
+      "stage": "fitcap_generated_correct",
+      "successes": 139,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.46938775510204084,
+      "scene": "sfm_lab_room_1",
+      "stage": "fitcap_generated_correct",
+      "successes": 69,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.19620958751393533,
+      "scene": "all",
+      "stage": "rawprefix_generated_correct",
+      "successes": 176,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "rawprefix_generated_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.26136363636363635,
+      "scene": "mannequin_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 69,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.2222222222222222,
+      "scene": "sfm_bench",
+      "stage": "rawprefix_generated_correct",
+      "successes": 80,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.1836734693877551,
+      "scene": "sfm_lab_room_1",
+      "stage": "rawprefix_generated_correct",
+      "successes": 27,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.2329988851727982,
+      "scene": "all",
+      "stage": "retained_correct",
+      "successes": 209,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "retained_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.2689393939393939,
+      "scene": "mannequin_1",
+      "stage": "retained_correct",
+      "successes": 71,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.23333333333333334,
+      "scene": "sfm_bench",
+      "stage": "retained_correct",
+      "successes": 84,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.3673469387755102,
+      "scene": "sfm_lab_room_1",
+      "stage": "retained_correct",
+      "successes": 54,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.11259754738015608,
+      "scene": "all",
+      "stage": "forward_correct",
+      "successes": 101,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "forward_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.14015151515151514,
+      "scene": "mannequin_1",
+      "stage": "forward_correct",
+      "successes": 37,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.08888888888888889,
+      "scene": "sfm_bench",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.21768707482993196,
+      "scene": "sfm_lab_room_1",
+      "stage": "forward_correct",
+      "successes": 32,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.11817168338907469,
+      "scene": "all",
+      "stage": "ranked_correct",
+      "successes": 106,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "ranked_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.13257575757575757,
+      "scene": "mannequin_1",
+      "stage": "ranked_correct",
+      "successes": 35,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.09444444444444444,
+      "scene": "sfm_bench",
+      "stage": "ranked_correct",
+      "successes": 34,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.25170068027210885,
+      "scene": "sfm_lab_room_1",
+      "stage": "ranked_correct",
+      "successes": 37,
+      "trials": 147
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.13377926421404682,
+      "scene": "all",
+      "stage": "refit_correct",
+      "successes": 120,
+      "trials": 897
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.0,
+      "scene": "cables_3",
+      "stage": "refit_correct",
+      "successes": 0,
+      "trials": 126
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.14772727272727273,
+      "scene": "mannequin_1",
+      "stage": "refit_correct",
+      "successes": 39,
+      "trials": 264
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.1111111111111111,
+      "scene": "sfm_bench",
+      "stage": "refit_correct",
+      "successes": 40,
+      "trials": 360
+    },
+    {
+      "policy": "screened_split",
+      "rate": 0.2789115646258503,
+      "scene": "sfm_lab_room_1",
+      "stage": "refit_correct",
+      "successes": 41,
+      "trials": 147
+    }
+  ],
+  "paired": {
+    "fitcap_generated_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -4,
+            "right": "unscreened12",
+            "right_only": 4,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 43,
+            "net": 34,
+            "right": "unscreened12",
+            "right_only": 9,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 43,
+            "net": 26,
+            "right": "unscreened12",
+            "right_only": 17,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 33,
+            "net": 32,
+            "right": "unscreened12",
+            "right_only": 1,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened3",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened_split",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 119,
+        "net": 88,
+        "right": "unscreened12",
+        "right_only": 31,
+        "trials": 897
+      }
+    },
+    "forward_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "unscreened12",
+            "right_only": 0,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 15,
+            "net": 11,
+            "right": "unscreened12",
+            "right_only": 4,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 12,
+            "net": 2,
+            "right": "unscreened12",
+            "right_only": 10,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 17,
+            "net": 13,
+            "right": "unscreened12",
+            "right_only": 4,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened3",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened_split",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 44,
+        "net": 26,
+        "right": "unscreened12",
+        "right_only": 18,
+        "trials": 897
+      }
+    },
+    "ranked_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "unscreened12",
+            "right_only": 0,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 2,
+            "net": -1,
+            "right": "screened3",
+            "right_only": 3,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -4,
+            "right": "screened_split",
+            "right_only": 4,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 12,
+            "net": 7,
+            "right": "unscreened12",
+            "right_only": 5,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": 1,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -3,
+            "right": "screened_split",
+            "right_only": 3,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 10,
+            "net": -1,
+            "right": "unscreened12",
+            "right_only": 11,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -1,
+            "right": "screened3",
+            "right_only": 1,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 1,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 19,
+            "net": 18,
+            "right": "unscreened12",
+            "right_only": 1,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 3,
+        "net": -1,
+        "right": "screened3",
+        "right_only": 4,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 1,
+        "net": -7,
+        "right": "screened_split",
+        "right_only": 8,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 41,
+        "net": 24,
+        "right": "unscreened12",
+        "right_only": 17,
+        "trials": 897
+      }
+    },
+    "rawprefix_generated_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -5,
+            "right": "unscreened12",
+            "right_only": 5,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -37,
+            "right": "unscreened12",
+            "right_only": 37,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -27,
+            "right": "unscreened12",
+            "right_only": 27,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -10,
+            "right": "unscreened12",
+            "right_only": 10,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened3",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": 0,
+        "right": "screened_split",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 0,
+        "net": -79,
+        "right": "unscreened12",
+        "right_only": 79,
+        "trials": 897
+      }
+    },
+    "refit_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "unscreened12",
+            "right_only": 0,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": -2,
+            "right": "screened3",
+            "right_only": 3,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -2,
+            "right": "screened_split",
+            "right_only": 2,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 16,
+            "net": 12,
+            "right": "unscreened12",
+            "right_only": 4,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": 1,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": -2,
+            "right": "screened_split",
+            "right_only": 3,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 12,
+            "net": -1,
+            "right": "unscreened12",
+            "right_only": 13,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 1,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 1,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": -1,
+            "right": "screened_split",
+            "right_only": 1,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 18,
+            "net": 14,
+            "right": "unscreened12",
+            "right_only": 4,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 3,
+        "net": -1,
+        "right": "screened3",
+        "right_only": 4,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 1,
+        "net": -5,
+        "right": "screened_split",
+        "right_only": 6,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 46,
+        "net": 25,
+        "right": "unscreened12",
+        "right_only": 21,
+        "trials": 897
+      }
+    },
+    "retained_correct": {
+      "by_scene": {
+        "cables_3": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "screened_split",
+            "right_only": 0,
+            "trials": 126
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 0,
+            "net": 0,
+            "right": "unscreened12",
+            "right_only": 0,
+            "trials": 126
+          }
+        },
+        "mannequin_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 34,
+            "net": 34,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 264
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 14,
+            "net": 12,
+            "right": "screened_split",
+            "right_only": 2,
+            "trials": 264
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 27,
+            "net": 16,
+            "right": "unscreened12",
+            "right_only": 11,
+            "trials": 264
+          }
+        },
+        "sfm_bench": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 39,
+            "net": 39,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 360
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 16,
+            "net": 9,
+            "right": "screened_split",
+            "right_only": 7,
+            "trials": 360
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 30,
+            "net": 19,
+            "right": "unscreened12",
+            "right_only": 11,
+            "trials": 360
+          }
+        },
+        "sfm_lab_room_1": {
+          "screened12_vs_screened3": {
+            "left": "screened12",
+            "left_only": 8,
+            "net": 8,
+            "right": "screened3",
+            "right_only": 0,
+            "trials": 147
+          },
+          "screened12_vs_screened_split": {
+            "left": "screened12",
+            "left_only": 2,
+            "net": 1,
+            "right": "screened_split",
+            "right_only": 1,
+            "trials": 147
+          },
+          "screened12_vs_unscreened12": {
+            "left": "screened12",
+            "left_only": 23,
+            "net": 21,
+            "right": "unscreened12",
+            "right_only": 2,
+            "trials": 147
+          }
+        }
+      },
+      "screened12_vs_screened3": {
+        "left": "screened12",
+        "left_only": 81,
+        "net": 81,
+        "right": "screened3",
+        "right_only": 0,
+        "trials": 897
+      },
+      "screened12_vs_screened_split": {
+        "left": "screened12",
+        "left_only": 32,
+        "net": 22,
+        "right": "screened_split",
+        "right_only": 10,
+        "trials": 897
+      },
+      "screened12_vs_unscreened12": {
+        "left": "screened12",
+        "left_only": 80,
+        "net": 56,
+        "right": "unscreened12",
+        "right_only": 24,
+        "trials": 897
+      }
+    }
+  },
+  "pairs": 299,
+  "protocol": "fixed 256 fit opportunities plus separate fixed 256 raw-triplet prefix",
+  "raw_prefix_work": {
+    "rawprefix_screened": {
+      "accepted_fit_attempts": 31808,
+      "trials": 897,
+      "valid_poses": 31808
+    },
+    "rawprefix_unscreened": {
+      "accepted_fit_attempts": 210977,
+      "trials": 897,
+      "valid_poses": 210977
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "timed_screening_diagnostics": {
+    "by_budget_ms": {
+      "10": {
+        "all": {
+          "both": 82,
+          "neither": 769,
+          "screened_only": 27,
+          "trials": 897,
+          "unscreened_only": 19
+        },
+        "by_scene": {
+          "cables_3": {
+            "both": 0,
+            "neither": 126,
+            "screened_only": 0,
+            "trials": 126,
+            "unscreened_only": 0
+          },
+          "mannequin_1": {
+            "both": 23,
+            "neither": 223,
+            "screened_only": 13,
+            "trials": 264,
+            "unscreened_only": 5
+          },
+          "sfm_bench": {
+            "both": 22,
+            "neither": 319,
+            "screened_only": 6,
+            "trials": 360,
+            "unscreened_only": 13
+          },
+          "sfm_lab_room_1": {
+            "both": 37,
+            "neither": 101,
+            "screened_only": 8,
+            "trials": 147,
+            "unscreened_only": 1
+          }
+        }
+      },
+      "2.9": {
+        "all": {
+          "both": 70,
+          "neither": 759,
+          "screened_only": 40,
+          "trials": 897,
+          "unscreened_only": 28
+        },
+        "by_scene": {
+          "cables_3": {
+            "both": 0,
+            "neither": 126,
+            "screened_only": 0,
+            "trials": 126,
+            "unscreened_only": 0
+          },
+          "mannequin_1": {
+            "both": 21,
+            "neither": 226,
+            "screened_only": 12,
+            "trials": 264,
+            "unscreened_only": 5
+          },
+          "sfm_bench": {
+            "both": 26,
+            "neither": 304,
+            "screened_only": 12,
+            "trials": 360,
+            "unscreened_only": 18
+          },
+          "sfm_lab_room_1": {
+            "both": 23,
+            "neither": 103,
+            "screened_only": 16,
+            "trials": 147,
+            "unscreened_only": 5
+          }
+        }
+      },
+      "30": {
+        "all": {
+          "both": 87,
+          "neither": 778,
+          "screened_only": 24,
+          "trials": 897,
+          "unscreened_only": 8
+        },
+        "by_scene": {
+          "cables_3": {
+            "both": 0,
+            "neither": 126,
+            "screened_only": 0,
+            "trials": 126,
+            "unscreened_only": 0
+          },
+          "mannequin_1": {
+            "both": 29,
+            "neither": 226,
+            "screened_only": 7,
+            "trials": 264,
+            "unscreened_only": 2
+          },
+          "sfm_bench": {
+            "both": 21,
+            "neither": 325,
+            "screened_only": 8,
+            "trials": 360,
+            "unscreened_only": 6
+          },
+          "sfm_lab_room_1": {
+            "both": 37,
+            "neither": 101,
+            "screened_only": 9,
+            "trials": 147,
+            "unscreened_only": 0
+          }
+        }
+      }
+    },
+    "sfm_bench_2_9ms_support_by_outcome": {
+      "screened_only": {
+        "mean_mutual_inlier_rate": 0.13308425271185578,
+        "mean_mutual_inliers": 5.25,
+        "mean_top1_inliers": 35.916666666666664,
+        "trials": 12
+      },
+      "unscreened_only": {
+        "mean_mutual_inlier_rate": 0.12413894548628732,
+        "mean_mutual_inliers": 5.333333333333333,
+        "mean_top1_inliers": 33.333333333333336,
+        "trials": 18
+      }
+    }
+  },
+  "total_policy_rows": 3588,
+  "trials_per_policy": 897,
+  "work": {
+    "screened12": {
+      "finalists_total": 10619,
+      "fit_attempts_total": 229374,
+      "raw_draws_median": 2986.0,
+      "raw_draws_total": 4109269,
+      "trials": 897,
+      "valid_poses_total": 229374
+    },
+    "screened3": {
+      "finalists_total": 2679,
+      "fit_attempts_total": 229374,
+      "raw_draws_median": 2986.0,
+      "raw_draws_total": 4109269,
+      "trials": 897,
+      "valid_poses_total": 229374
+    },
+    "screened_split": {
+      "finalists_total": 10540,
+      "fit_attempts_total": 229374,
+      "raw_draws_median": 2986.0,
+      "raw_draws_total": 4109269,
+      "trials": 897,
+      "valid_poses_total": 229374
+    },
+    "unscreened12": {
+      "finalists_total": 10746,
+      "fit_attempts_total": 229632,
+      "raw_draws_median": 273.0,
+      "raw_draws_total": 252261,
+      "trials": 897,
+      "valid_poses_total": 229632
+    }
+  }
+}

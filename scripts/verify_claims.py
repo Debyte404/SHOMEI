@@ -24,12 +24,13 @@ from scripts.verify_external_baseline import check_pass as check_external_pass
 from scripts.verify_open3d_calibration import load_folder, pooled, recommendation
 from scripts.verify_paired_results import DEADLINE_MS, checked_passes
 from scripts.verify_unseen_scenes import check_pass as check_unseen_pass
+from shomei.blind_benchmark import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CLAIMS_PATH = DOCS / "CLAIMS.md"
 EVIDENCE_PATH = DOCS / "EVIDENCE.md"
-EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 27))
+EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 30))
 NATIVE_METHODS = (
     "mutual", "fast_filter", "certificate_refit", "native_filter",
     "native_shortlist_refit_unscreened", "native_shortlist_refit_three",
@@ -718,6 +719,123 @@ def check_blind_fcgf(claims):
     check_tokens(claims, "C26", "three slots: " + " / ".join(three))
 
 
+def check_blind_fcgf_fixedcap(claims):
+    folder = ROOT / "results/blind_fcgf_fixedcap"
+    report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+    protocol = json.loads((folder / "protocol.json").read_text(encoding="utf-8"))
+    manifest = json.loads((folder / "score_manifest.json").read_text(encoding="utf-8"))
+    for filename, protocol_key in (("predictions.csv.gz", "predictions_sha256"),
+                                   ("candidate_poses.npz", "candidates_sha256"),
+                                   ("finalist_poses.npz", "finalists_sha256"),
+                                   ("candidate_index.csv", "candidate_index_sha256"),
+                                   ("finalist_index.csv", "finalist_index_sha256")):
+        if digest(folder / filename) != protocol[protocol_key]:
+            fail(f"C27: frozen prediction artifact changed: {filename}")
+    for filename, manifest_key in (("predictions.csv.gz", "predictions_sha256"),
+                                   ("candidate_poses.npz", "candidate_poses_sha256"),
+                                   ("finalist_poses.npz", "finalist_poses_sha256"),
+                                   ("scored_predictions.csv.gz", "scored_predictions_sha256"),
+                                   ("correspondence_support.csv", "correspondence_support_sha256"),
+                                   ("report.json", "report_sha256")):
+        if digest(folder / filename) != manifest[manifest_key]:
+            fail(f"C27: scored artifact changed: {filename}")
+    if (protocol["pairs"], protocol["seeds"], protocol["fit_cap"], protocol["raw_prefix_triplets"]) != (
+            299, [42, 43, 44], 256, 256):
+        fail("C27: fixed-cap protocol changed")
+    if report["pairs"] != 299 or report["trials_per_policy"] != 897 or report["total_policy_rows"] != 3588:
+        fail("C27: fixed-cap trial coverage changed")
+    with gzip.open(folder / "scored_predictions.csv.gz", "rt", encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    key_fields = ("scene", "source", "target", "seed", "policy")
+    keys = [tuple(row[name] for name in key_fields) for row in rows]
+    if len(rows) != 3588 or len(set(keys)) != len(rows):
+        fail("C27: duplicate or missing pair-seed-policy rows")
+    stages = ("fitcap_generated_correct", "rawprefix_generated_correct", "retained_correct",
+              "forward_correct", "ranked_correct", "refit_correct")
+    policies = ("screened12", "unscreened12", "screened3", "screened_split")
+    computed = {}
+    for policy in policies:
+        subset = [r for r in rows if r["policy"] == policy]
+        if len(subset) != 897:
+            fail(f"C27: wrong trial count for {policy}")
+        for stage in stages:
+            computed[policy, stage, "all"] = sum(r[stage] == "True" for r in subset)
+            for scene in ("cables_3", "mannequin_1", "sfm_bench", "sfm_lab_room_1"):
+                computed[policy, stage, scene] = sum(r[stage] == "True" for r in subset if r["scene"] == scene)
+                stored = next(g["successes"] for g in report["groups"]
+                              if g["policy"] == policy and g["stage"] == stage and g["scene"] == scene)
+                if stored != computed[policy, stage, scene]:
+                    fail(f"C27: per-scene summary disagrees for {policy}/{stage}/{scene}")
+            stored = next(g["successes"] for g in report["groups"]
+                          if g["policy"] == policy and g["stage"] == stage and g["scene"] == "all")
+            if stored != computed[policy, stage, "all"]:
+                fail(f"C27: pooled summary disagrees for {policy}/{stage}")
+
+    screened, unscreened = "screened12", "unscreened12"
+    for stage in stages:
+        left = {(r["scene"], r["source"], r["target"], r["seed"]): r[stage] == "True"
+                for r in rows if r["policy"] == screened}
+        right = {(r["scene"], r["source"], r["target"], r["seed"]): r[stage] == "True"
+                 for r in rows if r["policy"] == unscreened}
+        gain = sum(value and not right[key] for key, value in left.items())
+        loss = sum(value and not left[key] for key, value in right.items())
+        stored = report["paired"][stage]["screened12_vs_unscreened12"]
+        if (gain, loss, gain - loss) != (stored["left_only"], stored["right_only"], stored["net"]):
+            fail(f"C27: paired summary disagrees for {stage}")
+    generation = (computed[screened, "fitcap_generated_correct", "all"],
+                  computed[unscreened, "fitcap_generated_correct", "all"])
+    retained = (computed[screened, "retained_correct", "all"],
+                computed[unscreened, "retained_correct", "all"])
+    refit = (computed[screened, "refit_correct", "all"],
+             computed[unscreened, "refit_correct", "all"])
+    check_tokens(claims, "C27", "299 pairs", "897 trials per policy",
+                 f"correct generated {generation[0]} vs {generation[1]}",
+                 f"correct retained {retained[0]} vs {retained[1]}",
+                 f"after refit {refit[0]} vs {refit[1]}",
+                 f"three screened {computed['screened3', 'refit_correct', 'all']}",
+                 f"split screened {computed['screened_split', 'refit_correct', 'all']}")
+
+    raw_work = report["raw_prefix_work"]
+    raw_screen, raw_unscreen = (raw_work["rawprefix_screened"], raw_work["rawprefix_unscreened"])
+    if (raw_screen["trials"], raw_unscreen["trials"]) != (897, 897):
+        fail("C28: raw-prefix trial count changed")
+    support = report["correspondence_support"]
+    cable = support["cables_3"]
+    cable_generated = (computed[screened, "fitcap_generated_correct", "cables_3"],
+                       computed[unscreened, "fitcap_generated_correct", "cables_3"])
+    if (cable["queries"], cable["top1_inliers"], cable["mutual_matches"], cable["mutual_inliers"],
+            cable["pairs_with_zero_mutual_inliers"]) != (29841, 378, 1320, 20, 33):
+        fail("C28: cable correspondence support changed")
+    if cable_generated != (1, 5) or computed[screened, "refit_correct", "cables_3"] != 0 \
+            or computed[unscreened, "refit_correct", "cables_3"] != 0:
+        fail("C28: cable fixed-cap outcomes changed")
+    check_tokens(claims, "C28", f"{raw_screen['accepted_fit_attempts']:,} screened",
+                 f"{raw_unscreen['accepted_fit_attempts']:,} unscreened",
+                 f"correct generated {computed[screened, 'rawprefix_generated_correct', 'all']} vs "
+                 f"{computed[unscreened, 'rawprefix_generated_correct', 'all']}",
+                 "378/29,841", "20/1,320", "33/42", "1/126 vs 5/126")
+
+    bench = "sfm_bench"
+    bench_generated = (computed[screened, "fitcap_generated_correct", bench],
+                       computed[unscreened, "fitcap_generated_correct", bench])
+    bench_retained = (computed[screened, "retained_correct", bench],
+                      computed[unscreened, "retained_correct", bench])
+    bench_refit = (computed[screened, "refit_correct", bench],
+                   computed[unscreened, "refit_correct", bench])
+    timed = report["timed_screening_diagnostics"]["by_budget_ms"]
+    changes = [(timed[budget]["by_scene"][bench]["screened_only"],
+                timed[budget]["by_scene"][bench]["unscreened_only"]) for budget in ("2.9", "10", "30")]
+    support_wins = report["timed_screening_diagnostics"]["sfm_bench_2_9ms_support_by_outcome"]
+    check_tokens(claims, "C29", f"correct generated {bench_generated[0]} vs {bench_generated[1]}",
+                 f"retained {bench_retained[0]} vs {bench_retained[1]}",
+                 f"after refit {bench_refit[0]} vs {bench_refit[1]}",
+                 "2.9 ms 12/18", "10 ms 6/13", "30 ms 8/6",
+                 f"top-1 support {support_wins['screened_only']['mean_top1_inliers']:.1f} vs "
+                 f"{support_wins['unscreened_only']['mean_top1_inliers']:.1f}",
+                 f"mutual inlier rate {100*support_wins['screened_only']['mean_mutual_inlier_rate']:.2f}% vs "
+                 f"{100*support_wins['unscreened_only']['mean_mutual_inlier_rate']:.2f}%")
+
+
 def main():
     claims = parse_claims()
     sections = parse_evidence_sections()
@@ -740,6 +858,7 @@ def main():
     check_unseen(claims)
     check_blind_eth(claims)
     check_blind_fcgf(claims)
+    check_blind_fcgf_fixedcap(claims)
     check_lean(claims)
     check_blender_room(claims)
     print(f"{len(claims)} claims, {len(sections)} evidence sections, links and values checked")

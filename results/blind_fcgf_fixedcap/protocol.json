@@ -1,0 +1,41 @@
+{
+  "base_protocol_sha256": "a255ce72f0fd63a93ed39b2849bda5e7a49d064dcb08e1c0f2ce00b47d5baaf3",
+  "candidate_index_sha256": "fc1c6d0c99213850209f6e6ba965c346abbb1c3dd6c15fe7e42a7a65d1d8da53",
+  "candidates_sha256": "011214e1a7ca6b18bdb25cf9264332b45b82dcd7f75ec51f830f3b307e11c97e",
+  "cpu_affinity": [
+    4
+  ],
+  "epsilon_m": 0.1,
+  "finalist_index_sha256": "a9827db22ed9e223599040c15d2f571472c5316a55ba286d53bd0b7a5cacf1ea",
+  "finalists_sha256": "74d7399aadd7eca06ca6cb449b10fab64d3780772c45e5914f18101474ae84c7",
+  "fit_cap": 256,
+  "labels_read_during_prediction": false,
+  "native_library_sha256": "7a23e84ea40cebc394744e78f36f56da5213964f766d7e27577270c0eda6891c",
+  "pair_seed_trials": 897,
+  "pairs": 299,
+  "predictions_sha256": "e417b2b166530f47d137f860011fde805aaa17fcc2b387f10e1bd826801e92ea",
+  "profile": "fcgf",
+  "raw_prefix_triplets": 256,
+  "runner_sha256": "a7454c9b98a90c5f3a2ace9f4cbd34a07039868546f5c913d441186eabb1dd45",
+  "screened_stream": "native geometric conflict test, on demand",
+  "seed_stream_sha256": "b71612d0d542bc629a7ae000d0e15e7fdc3cdf79d7012fe35d69f942200d9bf9",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "success_rotation_degrees": 15.0,
+  "success_translation_m": 0.3,
+  "test_features_sha256": "a0965e4ee0318883b8d29723f26c0515ce6f81ba3d0d528f8c934aee426ac7ee",
+  "test_labels_sha256_commitment": "21e09edb1467d1c45c78f88622e2107f10ae8ae8ec6c21aa502942ccca480783",
+  "test_roster_sha256": "afbd0bd90340333d72ac262f6ab51a487b4c22fbcdcaeb6aa3c1dee3a137b5bc",
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "unscreened_stream": "first 256 distinct-index draws from the same seed stream",
+  "version": 1
+}

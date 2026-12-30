@@ -37,10 +37,12 @@ on the same pairs. The second changes both scenes and descriptors.
 | Retention vs selection gap | **Supported** | 235 extra retained, +10 S winners, +12 after refit; split 1,861 vs 1,855 winners, 1,956 vs 1,957 after refit |
 | Timed split vs mutual | **Supported for this whole pipeline on reused scenes** | 3,884 vs 3,073 on-time in 7,536 calls; +1,022/-211 paired; 1 late call; not component-isolated |
 | Matched native screening gain | **Supported within the shared native controls** | 3,170 -> 3,832 on-time; +872/-210; same solver, schedule and margins; gains of 8.24–9.19 pp omitting each scene in turn; 1 late per policy |
+| Blind FCGF fixed-cap replay | **Supported for this roster and cap** | On the same 299 ETH3D pairs, screened generation 353 vs 265 and after-refit success 115 vs 90; a common 256-raw-draw prefix gives 176 vs 255. The fixed cap does not charge screening's longer draw stream. |
+| Cable and bench failures | **Mechanism partly diagnosed; not fully isolated** | Cable has 20/1,320 true mutual matches and 33/42 pairs with none. On the bench, screening generates and retains more correct fits at fixed cap, but after-refit is 38 vs 39. Timed losses depend on the budget; the timed archive lacks candidate traces. |
 | Split shortlist beats three forward slots under time? | **Not established** | Timed split 50.38% vs three forward 50.88%; fixed-cap near-tie; paper reports this as no evidence for split over a forward list |
 | Zero deadline misses or hard deadline | **Not claimed** | One split miss (4.745 ms) and one per matched policy in 7,536 calls; soft target on a general-purpose OS |
 | Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
-| Generalization / blind test | **External FPFH and FCGF evidence** | ETH uses published overlapping laser pairs with FPFH. ETH3D uses 299 derived low-overlap FCGF pairs and four RGB-D scenes. The main 3DLoMatch scenes were reused during development. |
+| Generalization / blind test | **External FPFH and FCGF evidence** | ETH uses published overlapping laser pairs with FPFH. ETH3D uses 299 derived low-overlap FCGF pairs and four RGB-D scenes. Its roster is selected using reference geometry; predictions are label-blind after the roster is frozen. The main 3DLoMatch scenes were reused during development. |
 | Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.32° / 0.0174 m vs mutual 0.95° / 0.0533 m; no real-sensor or 2.9 ms deadline claim |
 | Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
 
@@ -100,11 +102,13 @@ proof of the implementation.
 
 ## High-priority attacks that remain open
 
-1. **Broader FCGF replication.** The [ETH3D replication](BLIND_FCGF.md)
-   repeats the timed screening and shortlist comparisons under frozen
-   FCGF on four RGB-D scenes. At 2.9 ms screening loses six net successes
-   on the bench, and every solver fails on cable clutter. The fixed-cap
-   generation and retention analysis still lacks an independent replication.
+1. **Broader FCGF replication.** The [ETH3D studies](BLIND_FCGF.md)
+   repeat the timed screening and shortlist comparisons and add a fixed-cap
+   replay under frozen FCGF on four RGB-D scenes. At 2.9 ms screening loses
+   six net successes on the bench, and no method succeeds on cable clutter at
+   2.9 or 10 ms. At 30 ms, Open3D all-forward RANSAC succeeds once in 126
+   trials. The fixed-cap replay is one run on this roster, not an independent
+   replication, and its extra draw work is not timed.
 2. **Broader solver comparison.** The ETH comparison uses one logical CPU
    and equal wall-clock targets, with public Open3D and upstream SC2-PCR
    implementations. It leaves larger correspondence sets, GPU solver

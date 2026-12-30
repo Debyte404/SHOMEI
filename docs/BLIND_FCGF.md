@@ -61,8 +61,8 @@ variates are excluded from verification. Exact timer boundaries, warmup
 and call ordering follow the ETH experiment. The success thresholds are
 15 degrees and 0.30 m. We freeze the protocol and predict with seeds 42,
 43 and 44. Prediction produces poses and times before the scorer reads
-the reference transforms. Public data make this a label-blind execution
-protocol.
+the reference transforms. This makes prediction label-blind after the
+reference-informed roster is frozen.
 
 ## Reproduction
 
@@ -110,3 +110,13 @@ python -m scripts.verify_blind_benchmark --directory "$work/scoring" --write
 The two extraction stages can also use the same CPU backend. A new timing
 run can yield different calibration and deadline outcomes. Verification of
 the archived poses uses the saved timings and the regenerated references.
+
+The [fixed-cap replay](FCGF_FIXED_CAP.md) reuses the locked pair roster,
+features and seeds. Its prediction step saves candidate poses before the
+reference scorer runs. With the prepared cache and staged labels, reproduce it
+from the repository root with:
+
+```powershell
+python -m scripts.fcgf_fixed_cap predict --output .cache/fcgf_fixedcap
+python -m scripts.fcgf_fixed_cap score --directory .cache/fcgf_fixedcap
+```

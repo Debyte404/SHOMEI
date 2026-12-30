@@ -542,3 +542,48 @@ shared matching median is 18.627 ms. The nine configurations produce
 24,219 verification trials in total. The
 [archived report](../results/blind_fcgf/report.json) includes all
 comparators, per-sequence results and latency tails.
+
+## 15. Fixed-cap FCGF replay and failure audit
+
+Protocol and interpretation: [FCGF_FIXED_CAP.md](FCGF_FIXED_CAP.md). The
+label-blind prediction run uses the same 299-pair roster, frozen FCGF features,
+CPU and seeds as section 14. Each of four policies has 897 pair--seed trials.
+The primary comparison gives each arm up to 256 fit opportunities. The
+screened arm consumes more random draws until it reaches the cap; the
+unscreened arm uses the first 256 distinct-index triples. A separate diagnostic
+fixes the first 256 raw triples, so the number of accepted fits can differ.
+
+| Policy | Correct generated | Correct retained | Forward winner | Combined-score winner | After refit |
+|---|---:|---:|---:|---:|---:|
+| 12 forward, screened | 353 | 231 | 101 | 99 | 115 |
+| 12 forward, unscreened | 265 | 175 | 75 | 75 | 90 |
+| 3 forward, screened | 353 | 150 | 101 | 100 | 116 |
+| 6 forward + 6 alternate, screened | 353 | 209 | 101 | 106 | 120 |
+
+The 12-slot screened arm gains 119 and loses 31 trials with a correct fit,
+gains 80 and loses 24 with a correct retained pose, and gains 46 and loses 21
+after refitting. It consumes a median 2,986 raw draws per pair--seed; the
+unscreened arm consumes 273. Over the shared 256-draw prefix, the screened arm
+accepts 31,808 fit opportunities and generates a correct pose in 176 trials;
+the unscreened arm accepts 210,977 and generates one in 255.
+
+On `cables_3`, the reference-aligned top-1 match is within 10 cm for 378 of
+29,841 queries; only 20 of 1,320 mutual matches pass, and 33 of 42 pairs have
+no such mutual match. The first four choices support 892 queries. At the
+fixed-fit cap, screened and unscreened generation succeeds in 1 and 5 of 126
+pair--seed trials; neither final estimate succeeds. The selected overlap
+median is 18.53% (range 10.09--29.95%).
+
+On `sfm_bench`, screening changes candidate generation from 113 to 139 and
+retention from 74 to 93, but the after-refit counts are 39 unscreened and 38
+screened. In the timed archive, screened-only versus unscreened-only successes
+are 12/18 at 2.9 ms, 6/13 at 10 ms and 8/6 at 30 ms. The differing 2.9 ms
+trials have mean top-1 support 35.9 for screened-only and 33.3 for
+unscreened-only wins; mean mutual inlier rates are 13.31% and 12.41%. The
+timed archive contains final poses and latencies but not candidate-level
+traces, so it does not identify a single mechanism for the short-budget loss.
+
+Records: [`results/blind_fcgf_fixedcap`](../results/blind_fcgf_fixedcap),
+including the frozen protocol, label-blind candidate poses, per-trial scored
+outcomes and report. Verification and reproduction commands are in
+[FCGF_FIXED_CAP.md](FCGF_FIXED_CAP.md).

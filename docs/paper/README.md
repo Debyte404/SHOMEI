@@ -60,6 +60,11 @@ from archived timing records and pose errors, install NumPy and run
 The [low-overlap FCGF replication](../BLIND_FCGF.md) uses the same CPU budgets
 and compares screened and unscreened native controls on ETH3D. Verify it with
 `python -m scripts.verify_blind_archive --directory results/blind_fcgf`.
+The separate [fixed-cap replay](../FCGF_FIXED_CAP.md) records candidate poses
+before reference scoring and checks the cable and bench outcomes. With the
+prepared feature cache and staged local labels, rerun it with
+`python -m scripts.fcgf_fixed_cap predict` followed by
+`python -m scripts.fcgf_fixed_cap score`.
 
 ## Controlled Blender room figures
 
