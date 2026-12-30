@@ -51,7 +51,7 @@ Manipal University Jaipur, India \quad\texttt{ankit.byte.404@gmail.com}}
 \viewpanel{.245}{hotel-mutual}{(b) Mutual RANSAC}{$179.77^\circ$ / 2.220 m}\hfill
 \viewpanel{.245}{hotel-split}{(c) Split shortlist}{$1.89^\circ$ / 0.045 m}\hfill
 \viewpanel{.245}{hotel-reference}{(d) Reference}{Evaluation only}
-\caption{Two views of Hotel UMD 1, fragments 42 and 55. The \textcolor{rust}{orange source} moves relative to the
+\caption{Fragments 42 and 55 of Hotel UMD 1. The \textcolor{rust}{orange source} moves relative to the
 \textcolor{petrol}{blue target}. The baseline flips the broad surface to the top of the target. The split shortlist places it
 beneath the central ledge, close to the reference. Labels give rotation and translation errors for seed 42 in the first timing pass.
 Blender renders show the sampled clouds at a common scale, recentered for each panel.}
@@ -68,14 +68,14 @@ Expanding the forward-only shortlist from three to twelve poses retains a correc
 The final score selects a correct pose in only 19 of those trials. Across all 3,768 trials the wider list yields 12 net
 additional successes after refitting. Under a soft 2.9 ms CPU verification budget excluding
 matching, screening raises on-time success from 42.06\% to 50.85\% with twelve forward slots.
-Each matched policy overruns once in 7,536 calls. With label-blind prediction
-on 299 low-overlap ETH3D pairs and frozen FCGF, screening raises the twelve-slot
-control from 98 to 110 on-time successes in 897 trials at 2.9 ms. Three screened
-slots give 115 on-time successes in the timed run. At a fixed 256-fit cap,
-screening generates a correct pose in
-353 rather than 265 trials; on a shared 256-draw prefix, the unscreened arm leads
-255 to 176. We formalize a bound on geometric outliers in Lean 4
-and check the verifier against a known camera motion in a synthetic room.
+Each matched native policy overruns once in 7,536 calls. On a reference-defined
+299-pair low-overlap ETH3D roster with label-blind predictions and frozen FCGF,
+screening raises the twelve-slot control from 98 to 110 on-time successes in 897
+trials at 2.9 ms. Three screened slots give 115 on-time successes in the timed
+run. At an untimed 256-fit cap with extra draws uncharged, screening generates a
+correct pose in 353 rather than 265 trials; on a shared 256-draw prefix, the
+unscreened arm leads 255 to 176. We formalize a bound on geometric outliers in
+Lean 4 and check the verifier against a known camera motion in a synthetic room.
 \begin{classification}
 Computing methodologies $\rightarrow$ Point-based models, matching, reconstruction.
 \end{classification}
@@ -366,7 +366,7 @@ used only to score saved predictions, and no clock applies.
 \begin{table*}[t]
 \caption{Timed verification on 1,256 pairs, three seeds and two passes. Each row contains 7,536 calls.
 The scored column gives the median number of valid hypotheses scored in completed batches. Late counts include
-incorrect estimates. Times are in milliseconds. The final column starts from cached descriptors.}
+incorrect estimates. Times are in milliseconds. The final column starts from cached descriptors and is outside the 2.9 ms verification budget.}
 \label{tab:timed}
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
@@ -593,7 +593,7 @@ Native split + refit & \textbf{19.57} & \textbf{40.96} & \textbf{51.54}\\
 
 Translation accounts for much of this drop. Tightening only the translation threshold to 0.10 m
 at $15^\circ$ leaves 1,566 successful split calls (20.78\%). Tightening rotation alone to $5^\circ$
-at 0.30 m leaves 2,764 (36.68\%). Even a pair that passes the primary criterion can produce a double wall when fused.
+at 0.30 m leaves 2,764 (36.68\%).
 
 \subsection{Controlled rendered-room check}
 The two cameras in Figure~\ref{fig:room} give an exact reference motion.
@@ -805,12 +805,14 @@ short-budget loss in the pipeline.
 
 \section{Conclusion}
 Screening improves pose generation, but retention and timing do not guarantee
-final success. On reused 3DLoMatch, three slots edge twelve by two; on ETH3D,
-the bench result changes sign with budget and cable support is sparse.
+final success. On reused 3DLoMatch, three slots edge twelve by two under matched
+timing, while twelve slots gain 12 fixed-cap post-refit successes; on ETH3D, the
+bench result changes sign with budget and cable support is sparse.
 
 \section*{Reproducibility}
-Code, proof sources, figures and trial records accompany this paper; the
-claim ledger maps results to evidence.
+Code, proofs, figures and trial records are available at
+\href{https://github.com/Debyte404/SHOMEI}{github.com/Debyte404/SHOMEI}.
+The claim ledger maps results to evidence.
 
 \bibliographystyle{eg-alpha}
 \bibliography{refs}

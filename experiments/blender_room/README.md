@@ -23,11 +23,12 @@ the materials have distinct textures, normal maps and lighting.
 
 ## Run
 
-From the repository root (Windows path to Blender shown for this machine):
+From the repository root, with `blender` on `PATH` (or replace it with the full
+path to your Blender executable):
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\blender_room\make_textures.py
-& 'E:\SteamLibrary\steamapps\common\Blender\blender.exe' --background --factory-startup `
+blender --background --factory-startup `
     --python experiments\blender_room\build_scene.py -- --output results\blender_room --samples 256
 .\.venv\Scripts\python.exe experiments\blender_room\register_views.py `
     --input results\blender_room --output results\blender_room

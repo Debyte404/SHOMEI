@@ -44,7 +44,7 @@ on the same pairs. The second changes both scenes and descriptors.
 | Official 3DMatch recall | **Not claimed** | Custom 15 deg / 0.30 m pose criterion and paired protocol; not the official metric |
 | Generalization / blind test | **External FPFH and FCGF evidence** | ETH uses published overlapping laser pairs with FPFH. ETH3D uses 299 derived low-overlap FCGF pairs and four RGB-D scenes. Its roster is selected using reference geometry; predictions are label-blind after the roster is frozen. The main 3DLoMatch scenes were reused during development. |
 | Controlled Blender room demo | **Illustration / sanity check only** | Simple textured room, exact Blender camera reference, synthetic clouds with 2.5 mm noise, FPFH and a 1 s demo budget; native 0.32° / 0.0174 m vs mutual 0.95° / 0.0533 m; no real-sensor or 2.9 ms deadline claim |
-| Implementation correctness | **Tested, not formally proved** | 69 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
+| Implementation correctness | **Tested, not formally proved** | 77 tests, native differential tests, fuzzing, audit fixes; Lean covers real arithmetic only, not the floating-point guard or C/Python code |
 
 ## Code and evidence audit
 
@@ -74,8 +74,9 @@ fuzzing (500 bounded-noise cases plus zero-epsilon cases). It found and fixed:
   checked against its report/CSV, links were checked, and the paired verifier
   was rerun; CI also runs the standard-library verifiers and tests.
 
-Current test status: 69 tests pass locally with the native Windows DLL; 13
-native tests skip in an extracted package without the DLL. The full audit's
+Current test status: 77 tests pass locally with the native Windows DLL; in an
+extracted package without the DLL, 13 native tests and one optional-data test
+skip. The full audit's
 randomized differential campaign was not repeated after every follow-up; the
 remaining claim boundary is the recorded test coverage, not a machine-checked
 proof of the implementation.

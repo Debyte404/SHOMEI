@@ -91,3 +91,7 @@ The [timed solver](shomei/deadline_refit.py) checks the same distance rule on sa
 ## Attribution
 
 Teerth Sharma's [*π₀ Does Not Lie*](https://arxiv.org/abs/2612.32432) and [Caustic](https://github.com/teerthsharma/caustic) informed the count-based certificate. [TEASER](https://arxiv.org/abs/2001.07715) and [MAC](https://arxiv.org/abs/2305.10854) are prior work on geometric compatibility and clique-based registration. The [data protocol](docs/FRAGMENT_BENCHMARK.md) credits 3DMatch, OverlapPredator, FCGF, and the SC²-PCR++ feature archive.
+
+## License
+
+Code, manuscript source, author-created figures and trial records are released under the [MIT License](LICENSE). The Eurographics style files in `docs/paper` retain their original notices.

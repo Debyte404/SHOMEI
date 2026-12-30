@@ -1,0 +1,33 @@
+{
+  "title": "SHOMEI — Geometric Screening and Pose Retention for Low-Overlap 3D Registration",
+  "description": "<p>Author preprint and reproducibility bundle for SHOMEI, a geometric-consistency screen and time-bounded pose verifier for rigid registration of low-overlap 3D point clouds. The manuscript is not peer reviewed.</p><p>It studies 1,256 3DLoMatch pairs from seven scenes reused during development, a reference-defined 299-pair ETH3D roster whose predictions are label-blind after the roster is frozen, a controlled synthetic Blender room, and includes a Lean 4 formalization of the exact-arithmetic conflict-certificate bounds. The bundle contains the manuscript PDF, LaTeX source, proof sources, figures, trial records, verification scripts and reproduction instructions. Third-party Eurographics style files retain their original notices.</p><p>Code and source: https://github.com/Debyte404/SHOMEI</p>",
+  "creators": [
+    {
+      "name": "Chetri, Ankit",
+      "affiliation": "Manipal University Jaipur, India",
+      "orcid": "0009-0004-2672-3503"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "3D registration",
+    "RANSAC",
+    "geometric consistency",
+    "pose verification",
+    "point cloud registration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Debyte404/SHOMEI",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
