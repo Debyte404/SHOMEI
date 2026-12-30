@@ -4,7 +4,11 @@ We study rigid alignment between 3D scans when they share little area and many p
 
 [Read the preprint](docs/paper/SHOMEI.pdf) | [Figures, source and replication](docs/paper/README.md) | [Latest GitHub release](https://github.com/Debyte404/SHOMEI/releases/latest)
 
-Version 1.0.0 is the first public preprint release. The work has not been peer reviewed. The project also includes a [proof](docs/MATH.md) of a lower bound on inconsistent matches and a [Lean 4 formalization](lean/README.md) of the exact-arithmetic statements. The current claims and supporting records are indexed in [CLAIMS.md](docs/CLAIMS.md), [EVIDENCE.md](docs/EVIDENCE.md), [CRITIQUE.md](docs/CRITIQUE.md), and [docs/README.md](docs/README.md).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25778253.svg)](https://doi.org/10.5281/zenodo.25778253)
+
+The public preprint is version 1.0.1 and has not been peer reviewed. The project also includes a [proof](docs/MATH.md) of a lower bound on inconsistent matches and a [Lean 4 formalization](lean/README.md) of the exact-arithmetic statements. The current claims and supporting records are indexed in [CLAIMS.md](docs/CLAIMS.md), [EVIDENCE.md](docs/EVIDENCE.md), [CRITIQUE.md](docs/CRITIQUE.md), and [docs/README.md](docs/README.md).
+
+**Citation:** Chetri, A. (2026). *SHOMEI - Geometric Screening and Pose Retention for Low-Overlap 3D Registration* (Version v1.0.1). Zenodo. [https://doi.org/10.5281/zenodo.25778253](https://doi.org/10.5281/zenodo.25778253)
 
 ## Examples
 
