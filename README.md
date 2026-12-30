@@ -1,74 +1,55 @@
-# SHOMEI · 証明
+# SHOMEI: low-overlap 3D registration
 
-**Finding a rigid alignment between two 3D scans when most point matches are wrong.**
+We study rigid alignment between 3D scans when they share little area and many proposed feature matches are wrong. SHOMEI combines a geometric consistency test with a time-bounded pose solver that keeps several plausible hypotheses in play.
 
-[Read the preprint](docs/paper/SHOMEI.pdf) · [Figures, source and replication](docs/paper/README.md)
+[Read the preprint](docs/paper/SHOMEI.pdf) | [Figures, source and replication](docs/paper/README.md) | [GitHub release v1.0.0](https://github.com/Debyte404/SHOMEI/releases/tag/v1.0.0)
 
-SHOMEI uses a simple geometric test to reject inconsistent triples of matches before spending
-time fitting a pose. A Python experiment harness pairs a C11 solver with frozen
-FCGF point descriptors. The project also includes a [proof](docs/MATH.md) of
-a lower bound on the number of inconsistent matches and a [Lean 4 formalization](lean/README.md)
-of the exact-arithmetic statements. Current claims are indexed in
-[CLAIMS.md](docs/CLAIMS.md), measured in [EVIDENCE.md](docs/EVIDENCE.md), and
-audited in [CRITIQUE.md](docs/CRITIQUE.md); [docs/README.md](docs/README.md)
-maps the record.
+Version 1.0.0 is the first public preprint release. The work has not been peer reviewed. The project also includes a [proof](docs/MATH.md) of a lower bound on inconsistent matches and a [Lean 4 formalization](lean/README.md) of the exact-arithmetic statements. The current claims and supporting records are indexed in [CLAIMS.md](docs/CLAIMS.md), [EVIDENCE.md](docs/EVIDENCE.md), [CRITIQUE.md](docs/CRITIQUE.md), and [docs/README.md](docs/README.md).
 
-## Low-overlap registration
+## Examples
 
-On **1,256 3DLoMatch scan pairs**, the split shortlist raised on-time pose success
-by **10.76 percentage points** over this project's mutual-neighbor RANSAC baseline.
-Median CPU verification time fell by **54%**. Both methods received the same
-forward matches and mutual seed pool.
+![Rendered room pair with correspondences used for the illustrated registration](docs/paper/figures/readme_room_registration.png)
 
-![On-time success improved in all seven scenes, by 4.4 to 14.9 percentage points](docs/paired_success.png)
+*An example registration between two views of the rendered room. Green lines show the illustrated correspondences.*
 
-| Method | On-time successes | Rate | Median verification | Over 2.9 ms |
+![Input fragments, Mutual RANSAC result, split shortlist result, and reference](docs/paper/figures/readme_fragment_comparison.png)
+
+*On this fragment example, Mutual RANSAC has 179.77° rotation error and 2.220 m translation error. The split shortlist has 1.89° and 0.045 m error. The reference is used for evaluation.*
+
+## Main measured result
+
+On 1,256 3DLoMatch scan pairs, the split shortlist increased on-time pose success by 10.76 percentage points over this project's mutual-neighbor RANSAC baseline. Median CPU verification time was 1.088 ms, compared with 2.363 ms for the baseline. Both methods received the same forward matches and mutual seed pool.
+
+| Method | On-time successes | Rate | Median verification | Runs over 2.9 ms |
 |---|---:|---:|---:|---:|
 | Mutual-neighbor RANSAC | 3,073 / 7,536 | 40.78% | 2.363 ms | 19 |
 | Geometric filter, Python | 3,697 / 7,536 | 49.06% | 2.360 ms | 19 |
 | Three finalists, native | 3,731 / 7,536 | 49.51% | 1.193 ms | 0 |
 | **Split shortlist + refit, native** | **3,884 / 7,536** | **51.54%** | **1.088 ms** | **1** |
 
-A success requires rotation error ≤ 15°, translation error ≤ 0.30 m, and
-verification within 2.9 ms. Each pair ran with three seeds in two timing passes.
-The deadline applies to verification only. Median GPU matching plus CPU
-verification took **5.606 ms** for the split shortlist, starting from cached
-features. The slowest verification took 4.745 ms.
+A success requires rotation error at most 15°, translation error at most 0.30 m, and CPU verification within 2.9 ms. Each pair was run with three seeds in two timing passes. The deadline applies to verification; with cached features, median GPU matching plus CPU verification for the split shortlist was 5.606 ms. Its slowest verification took 4.745 ms.
 
-The seven scenes were reused during development. These measurements describe
-this protocol and machine. They use a different metric from official 3DMatch
-registration recall. [All seven methods, timings, limitations and reproduction](docs/PAIRED_RESULTS.md)
+These seven scenes were reused during development, so this benchmark does not establish generalization to unseen scenes. The metric also differs from official 3DMatch registration recall. See [all methods, timing details, limitations, and reproduction steps](docs/PAIRED_RESULTS.md).
 
-Follow-up checks compare the native verifier with [Open3D correspondence RANSAC and FGR](docs/EXTERNAL_BASELINE.md)
-on the same matches and deadline, and test [unseen training-split scenes](docs/UNSEEN_SCENES.md)
-with FPFH descriptors. The [label-blind ETH study](docs/BLIND_ETH.md) uses
-the same FPFH front end for all solvers and tests three CPU time budgets
-with process affinity to one logical CPU.
-The [low-overlap FCGF replication](docs/BLIND_FCGF.md) uses those budgets
-on distinct RGB-D sequences and repeats the matched screening comparison.
+## Further evaluations
 
-With at most 256 fits, twelve forward slots retained a correct pose in 235
-trials where three slots retained none. The reranker picked a correct pose
-in only 19 of those trials. Across all 3,768 trials the wider list gained 23
-successes after refitting and lost 11. [Fixed-cap evidence](docs/EVIDENCE.md#32-retention-and-selection)
+- [External baselines](docs/EXTERNAL_BASELINE.md) compare the native verifier with Open3D correspondence RANSAC and FGR using the same matches and deadline.
+- [Unseen scenes](docs/UNSEEN_SCENES.md) evaluate the pipeline on five 3DMatch training-split scenes with FPFH descriptors.
+- The [label-blind ETH study](docs/BLIND_ETH.md) uses a shared FPFH front end and three CPU budgets. Its pair roster was selected using reference information; predictions were frozen before labels were used to score results.
+- The [low-overlap FCGF replication](docs/BLIND_FCGF.md) tests distinct RGB-D sequences and includes a fixed-cap comparison. It reports where screening helped and where it did not.
+- [Fixed-cap shortlist evidence](docs/EVIDENCE.md#32-retention-and-selection) records both retained poses and downstream reranking outcomes.
+- The [matched native ablation](docs/paper/README.md#repeat-the-matched-native-timing-comparison) compares screening and shortlist policies under a shared timing protocol.
 
-In the preprint's matched native ablation, screening improved on-time success
-from 42.06% to 50.85% with the same twelve-slot shortlist and refit. Three
-forward slots reached 50.88%. The split shortlist reached 50.38% in these
-passes. [Matched timing protocol and records](docs/paper/README.md#repeat-the-matched-native-timing-comparison)
+## Run the lightweight checks
 
-## Try it without scan data
-
-From the checkout, run the following with Python 3.10 or newer. The first
-command checks the archived results using only the Python standard library.
+These commands check the archived results and run the synthetic CPU example without downloading scan data or model weights. Use Python 3.10 or newer.
 
 ```sh
 python -m scripts.verify_paired_results
 python -m venv .venv
 ```
 
-On Windows PowerShell, run the following commands. On Linux or macOS, use
-`.venv/bin/python` in place of `.\.venv\Scripts\python.exe`.
+On Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .
@@ -76,16 +57,11 @@ On Windows PowerShell, run the following commands. On Linux or macOS, use
 .\.venv\Scripts\python.exe -m shomei.benchmark --output .cache/synthetic
 ```
 
-The synthetic benchmark runs 240 checks with NumPy. Native tests skip until
-you [build the Windows x64 scorer](docs/PAIRED_RESULTS.md#run-the-timed-benchmark).
-The CPU examples need neither a GPU nor model weights.
+On Linux or macOS, use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`. Native tests skip until you [build the Windows x64 scorer](docs/PAIRED_RESULTS.md#run-the-timed-benchmark).
 
-## How the geometry helps
+## The geometric test
 
-A rigid motion preserves distances. If two proposed matches each land within
-ε of their targets, the distance between their source points and the distance
-between their target points can differ by at most 2ε. A larger discrepancy
-proves at least one match must fail.
+A rigid motion preserves distances. If two proposed matches each land within ε of their targets, the distance between the source points and the distance between the target points can differ by at most 2ε. A larger discrepancy proves that at least one match must fail.
 
 ```python
 import numpy as np
@@ -99,52 +75,19 @@ result = certify_residuals(source, matched, epsilon=0.10)
 print(result.bound, result.inlier_upper)  # 1 3
 ```
 
-The [certificate](shomei/certificate.py) finds disjoint groups of mutually
-incompatible matches. At most one match in each group can be correct.
-The example proves at least one outlier and at most three inliers under
-any single rigid pose. Symmetry can still make a wrong alignment look consistent.
+The [certificate](shomei/certificate.py) finds disjoint groups of mutually incompatible matches. At most one match in each group can be correct. This example proves at least one outlier and at most three inliers under any single rigid pose; symmetry can still make a wrong alignment look consistent.
 
-The [timed solver](shomei/deadline_refit.py) checks this same distance rule on
-sampled triples as needed. The [C kernel](shomei/native/rigid_batch.c) fits and
-scores surviving poses. Six shortlist slots favor the forward score and six
-consider alternate descriptor matches. The solver reranks finalists using the
-top four target choices and tries one refit when time permits. The distance
-rule and certificate bounds are machine-checked in [Lean 4](lean/README.md) in
-exact real arithmetic. The sampling, ranking and refit policies are empirical.
+The [timed solver](shomei/deadline_refit.py) checks the same distance rule on sampled triples. The [C kernel](shomei/native/rigid_batch.c) fits and scores surviving poses. Six shortlist slots favor the forward score and six consider alternate descriptor matches. The solver reranks finalists using the top four target choices and attempts one refit when time permits. The distance rule and certificate bounds are machine-checked in [Lean 4](lean/README.md) in exact real arithmetic. Sampling, ranking, and refit policies are empirical.
 
-## Explore the experiments
+## Project records
 
-- [Synthetic trials](results/synthetic_summary.json) test exact target identities.
-  With 32 swapped identities out of 128, duplicate counting detected zero errors.
-  The combined bound detected all 32 on average across 20 seeds.
-- [RGB-D pilot](docs/RGBD_PILOT.md) and [results](docs/PILOT_RESULTS.md) use
-  reference-filtered correspondences. The [fragment study](docs/FRAGMENT_RESULTS.md)
-  evaluates partial overlap on 7,119 candidate maps.
-- [Experiment plan](docs/EXPERIMENT_PLAN.md), [mutual sampling](docs/MUTUAL_RANSAC.md),
-  [time budgets](docs/TIMED_RANSAC.md), [adaptive sampling](docs/ADAPTIVE_RANSAC.md),
-  [native refitting](docs/DEADLINE_REFIT.md) and [extended search](docs/EXTENDED_SEARCH.md)
-  document the early design decisions.
-- [Ranking](docs/HYPOTHESIS_RANKING.md), [failure replay](docs/FAILURE_AUDIT.md),
-  [denser matching](docs/DENSE_STREAM_SEARCH.md), [finalist evidence](docs/REVERSE_FINALIST_RANK.md)
-  and [shortlist expansion](docs/SHORTLIST_EXPANSION.md) explain why the solver
-  keeps multiple plausible poses.
-- [External solvers](docs/EXTERNAL_BASELINE.md) compare the native verifier with
-  Open3D 0.20 correspondence RANSAC variants and FGR on the same matches and deadline.
-  [Unseen scenes](docs/UNSEEN_SCENES.md) evaluate the pipeline on five 3DMatch
-  training-split scenes with FPFH descriptors.
-- [Lean 4 formalization](lean/README.md) machine-checks 25 exact-arithmetic
-  theorems: the distance-conflict Proposition, clique-packing and collision
-  bounds, the combined witness, the skip rule and the sampling identities.
-  `scripts/check_lean.py` builds the project and checks axioms.
-- [Controlled Blender room demo](docs/BLENDER_ROOM.md) renders a simple textured
-  room from two angles at 2400 x 1800 and overlays SHOMEI's registration on the
-  Cycles renders (native split shortlist 0.32° / 0.0174 m on 768 FPFH queries).
+- [Synthetic trials](results/synthetic_summary.json) test exact target identities. With 32 swapped identities out of 128, duplicate counting detected zero errors; the combined bound detected all 32 on average across 20 seeds.
+- [RGB-D pilot](docs/RGBD_PILOT.md), [pilot results](docs/PILOT_RESULTS.md), and the [fragment study](docs/FRAGMENT_RESULTS.md) document reference-filtered correspondences and partial-overlap experiments.
+- [Experiment plan](docs/EXPERIMENT_PLAN.md), [mutual sampling](docs/MUTUAL_RANSAC.md), [time budgets](docs/TIMED_RANSAC.md), [adaptive sampling](docs/ADAPTIVE_RANSAC.md), [native refitting](docs/DEADLINE_REFIT.md), and [extended search](docs/EXTENDED_SEARCH.md) record earlier design choices.
+- [Ranking](docs/HYPOTHESIS_RANKING.md), [failure replay](docs/FAILURE_AUDIT.md), [denser matching](docs/DENSE_STREAM_SEARCH.md), [finalist evidence](docs/REVERSE_FINALIST_RANK.md), and [shortlist expansion](docs/SHORTLIST_EXPANSION.md) explain how the solver handles competing pose hypotheses.
+- The [Lean 4 formalization](lean/README.md) machine-checks 25 exact-arithmetic theorems. `scripts/check_lean.py` builds the project and checks axioms.
+- The [Blender room demo](docs/BLENDER_ROOM.md) renders two views at 2400 × 1800 and overlays registration on the Cycles renders. The native split shortlist measured 0.32° rotation error and 0.0174 m translation error on 768 FPFH queries.
 
 ## Attribution
 
-Teerth Sharma's [*π₀ Does Not Lie*](https://arxiv.org/abs/2612.32432) and
-[Caustic](https://github.com/teerthsharma/caustic) inspired the count-based
-certificate. [TEASER](https://arxiv.org/abs/2001.07715) and
-[MAC](https://arxiv.org/abs/2305.10854) are prior work on geometric
-compatibility and clique-based registration. The [data protocol](docs/FRAGMENT_BENCHMARK.md)
-credits 3DMatch, OverlapPredator, FCGF and the SC²-PCR++ feature archive.
+Teerth Sharma's [*π₀ Does Not Lie*](https://arxiv.org/abs/2612.32432) and [Caustic](https://github.com/teerthsharma/caustic) informed the count-based certificate. [TEASER](https://arxiv.org/abs/2001.07715) and [MAC](https://arxiv.org/abs/2305.10854) are prior work on geometric compatibility and clique-based registration. The [data protocol](docs/FRAGMENT_BENCHMARK.md) credits 3DMatch, OverlapPredator, FCGF, and the SC²-PCR++ feature archive.
