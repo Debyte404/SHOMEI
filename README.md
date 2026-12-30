@@ -1,4 +1,4 @@
-# SHOMEI: low-overlap 3D registration
+# SHOMEI · 証明
 
 We study rigid alignment between 3D scans when they share little area and many proposed feature matches are wrong. SHOMEI combines a geometric consistency test with a time-bounded pose solver that keeps several plausible hypotheses in play.
 
