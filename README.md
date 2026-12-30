@@ -2,7 +2,7 @@
 
 We study rigid alignment between 3D scans when they share little area and many proposed feature matches are wrong. SHOMEI combines a geometric consistency test with a time-bounded pose solver that keeps several plausible hypotheses in play.
 
-[Read the preprint](docs/paper/SHOMEI.pdf) | [Figures, source and replication](docs/paper/README.md) | [GitHub release v1.0.0](https://github.com/Debyte404/SHOMEI/releases/tag/v1.0.0)
+[Read the preprint](docs/paper/SHOMEI.pdf) | [Figures, source and replication](docs/paper/README.md) | [Latest GitHub release](https://github.com/Debyte404/SHOMEI/releases/latest)
 
 Version 1.0.0 is the first public preprint release. The work has not been peer reviewed. The project also includes a [proof](docs/MATH.md) of a lower bound on inconsistent matches and a [Lean 4 formalization](lean/README.md) of the exact-arithmetic statements. The current claims and supporting records are indexed in [CLAIMS.md](docs/CLAIMS.md), [EVIDENCE.md](docs/EVIDENCE.md), [CRITIQUE.md](docs/CRITIQUE.md), and [docs/README.md](docs/README.md).
 
