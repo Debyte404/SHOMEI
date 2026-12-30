@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import json
 import math
 import re
@@ -24,13 +25,22 @@ from scripts.verify_external_baseline import check_pass as check_external_pass
 from scripts.verify_open3d_calibration import load_folder, pooled, recommendation
 from scripts.verify_paired_results import DEADLINE_MS, checked_passes
 from scripts.verify_unseen_scenes import check_pass as check_unseen_pass
-from shomei.blind_benchmark import digest
-
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CLAIMS_PATH = DOCS / "CLAIMS.md"
 EVIDENCE_PATH = DOCS / "EVIDENCE.md"
 EXPECTED_CLAIMS = tuple(f"C{i:02d}" for i in range(1, 30))
+
+
+def digest(path):
+    """Return a SHA-256 digest without importing optional runtime dependencies."""
+    with path.open("rb") as stream:
+        checksum = hashlib.sha256()
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+
 NATIVE_METHODS = (
     "mutual", "fast_filter", "certificate_refit", "native_filter",
     "native_shortlist_refit_unscreened", "native_shortlist_refit_three",
